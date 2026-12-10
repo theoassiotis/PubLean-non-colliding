@@ -1,0 +1,1495 @@
+structure CollisionTail.Bounds : Type
+number of parameters: 0
+fields:
+  CollisionTail.Bounds.L : ℝ
+  CollisionTail.Bounds.B₁ : ℝ
+  CollisionTail.Bounds.B₂ : ℝ
+  CollisionTail.Bounds.U : ℝ
+  CollisionTail.Bounds.L_pos : 0 < self.L
+  CollisionTail.Bounds.L_lt_B₁ : self.L < self.B₁
+  CollisionTail.Bounds.B₁_lt_B₂ : self.B₁ < self.B₂
+  CollisionTail.Bounds.B₂_lt_U : self.B₂ < self.U
+constructor:
+  CollisionTail.Bounds.mk (L B₁ B₂ U : ℝ) (L_pos : 0 < L) (L_lt_B₁ : L < B₁) (B₁_lt_B₂ : B₁ < B₂) (B₂_lt_U : B₂ < U) :
+    CollisionTail.Bounds
+structure CollisionTail.Spatial : Type
+number of parameters: 0
+fields:
+  CollisionTail.Spatial.bounds : CollisionTail.Bounds
+  CollisionTail.Spatial.rate : ℕ → ℝ
+  CollisionTail.Spatial.rate_lower : ∀ (n : ℕ), self.bounds.L < self.rate n
+  CollisionTail.Spatial.rate_upper : ∀ (n : ℕ), self.rate n < self.bounds.B₁
+constructor:
+  CollisionTail.Spatial.mk (bounds : CollisionTail.Bounds) (rate : ℕ → ℝ) (rate_lower : ∀ (n : ℕ), bounds.L < rate n)
+    (rate_upper : ∀ (n : ℕ), rate n < bounds.B₁) : CollisionTail.Spatial
+structure CollisionTail.Discrete : Type
+number of parameters: 0
+parents:
+  CollisionTail.Discrete.toSpatial : CollisionTail.Spatial
+fields:
+  CollisionTail.Spatial.bounds : CollisionTail.Bounds
+  CollisionTail.Spatial.rate : ℕ → ℝ
+  CollisionTail.Spatial.rate_lower : ∀ (n : ℕ), self.bounds.L < self.rate n
+  CollisionTail.Spatial.rate_upper : ∀ (n : ℕ), self.rate n < self.bounds.B₁
+  CollisionTail.Discrete.alpha : ℕ → ℝ
+  CollisionTail.Discrete.beta : ℕ → ℝ
+  CollisionTail.Discrete.geometric : ℕ → Bool
+  CollisionTail.Discrete.alpha_inv_lower : ∀ (t : ℕ), self.bounds.B₂ < (self.alpha t)⁻¹
+  CollisionTail.Discrete.alpha_inv_upper : ∀ (t : ℕ), (self.alpha t)⁻¹ < self.bounds.U
+  CollisionTail.Discrete.beta_lower : ∀ (t : ℕ), self.bounds.L < self.beta t
+  CollisionTail.Discrete.beta_upper : ∀ (t : ℕ), self.beta t < self.bounds.U
+constructor:
+  CollisionTail.Discrete.mk (toSpatial : CollisionTail.Spatial) (alpha beta : ℕ → ℝ) (geometric : ℕ → Bool)
+    (alpha_inv_lower : ∀ (t : ℕ), toSpatial.bounds.B₂ < (alpha t)⁻¹)
+    (alpha_inv_upper : ∀ (t : ℕ), (alpha t)⁻¹ < toSpatial.bounds.U)
+    (beta_lower : ∀ (t : ℕ), toSpatial.bounds.L < beta t) (beta_upper : ∀ (t : ℕ), beta t < toSpatial.bounds.U) :
+    CollisionTail.Discrete
+field notation resolution order:
+  CollisionTail.Discrete, CollisionTail.Spatial
+structure CollisionTail.Cesaro (rate : ℕ → ℝ) : Type
+number of parameters: 1
+fields:
+  CollisionTail.Cesaro.Λ : ℝ
+  CollisionTail.Cesaro.Λ_pos : 0 < self.Λ
+  CollisionTail.Cesaro.limit : Filter.Tendsto (CollisionTail.reciprocalAverage rate) Filter.atTop (nhds self.Λ)
+constructor:
+  CollisionTail.Cesaro.mk {rate : ℕ → ℝ} (Λ : ℝ) (Λ_pos : 0 < Λ)
+    (limit : Filter.Tendsto (CollisionTail.reciprocalAverage rate) Filter.atTop (nhds Λ)) : CollisionTail.Cesaro rate
+structure CollisionTail.ScaleData (T : Type) : Type
+number of parameters: 1
+fields:
+  CollisionTail.ScaleData.spatial : CollisionTail.Spatial
+  CollisionTail.ScaleData.cesaro : CollisionTail.Cesaro self.spatial.rate
+  CollisionTail.ScaleData.mean : T → ℝ
+  CollisionTail.ScaleData.correction : T → ℝ
+  CollisionTail.ScaleData.mean_nonneg : ∀ (t : T), 0 ≤ self.mean t
+  CollisionTail.ScaleData.correction_lower : ∀ (t : T), -self.spatial.bounds.U * self.mean t ≤ self.correction t
+  CollisionTail.ScaleData.correction_upper : ∀ (t : T), self.correction t ≤ self.mean t / self.spatial.bounds.B₂
+constructor:
+  CollisionTail.ScaleData.mk {T : Type} (spatial : CollisionTail.Spatial) (cesaro : CollisionTail.Cesaro spatial.rate)
+    (mean correction : T → ℝ) (mean_nonneg : ∀ (t : T), 0 ≤ mean t)
+    (correction_lower : ∀ (t : T), -spatial.bounds.U * mean t ≤ correction t)
+    (correction_upper : ∀ (t : T), correction t ≤ mean t / spatial.bounds.B₂) : CollisionTail.ScaleData T
+def CollisionTail.ScaleData.centre : {T : Type} → CollisionTail.ScaleData T → T → ℕ :=
+fun {T} S t => ⌊S.centreReal t + 1 / 2⌋₊
+def CollisionTail.ScaleData.variance : {T : Type} → CollisionTail.ScaleData T → T → ℝ :=
+fun {T} S t => S.spatial.secondSum (S.centre t) - S.correction t
+def CollisionTail.ScaleData.sigma : {T : Type} → CollisionTail.ScaleData T → T → ℝ :=
+fun {T} S t => √(S.variance t)
+def CollisionTail.ScaleData.gamma : {T : Type} → [Preorder T] → CollisionTail.ScaleData T → T → ℝ :=
+fun {T} [Preorder T] S t =>
+  max
+    (CollisionTail.ScaleData.tailSup
+      (fun s => |CollisionTail.reciprocalAverage S.spatial.rate (S.centre s) - S.cesaro.Λ|) t)
+    (CollisionTail.ScaleData.tailSup (fun s => S.sigma s ^ (-(1 / 2))) t)
+def CollisionTail.ScaleData.psiG : {T : Type} → [Preorder T] → CollisionTail.ScaleData T → T → ℝ :=
+fun {T} [Preorder T] S t => (1 + Real.log (S.gamma t)⁻¹) ^ (-(1 / 4))
+def CollisionTail.Discrete.shift : CollisionTail.Discrete → ℕ → CollisionTail.Discrete :=
+fun E r =>
+  let __Spatial := E.toSpatial;
+  { toSpatial := __Spatial, alpha := fun n => E.alpha (r + n), beta := fun n => E.beta (r + n),
+    geometric := fun n => E.geometric (r + n), alpha_inv_lower := ⋯, alpha_inv_upper := ⋯, beta_lower := ⋯,
+    beta_upper := ⋯ }
+def CollisionTail.Spatial.shiftedScales : (E : CollisionTail.Spatial) →
+  CollisionTail.Cesaro E.rate → NNReal → CollisionTail.ScaleData NNReal :=
+fun E C r => (E.scales C).reindex fun s => s - r
+def CollisionTail.Discrete.shiftedScales : (E : CollisionTail.Discrete) →
+  CollisionTail.Cesaro E.rate → ℕ → CollisionTail.ScaleData ℕ :=
+fun E C r => ((E.shift r).scales C).reindex fun s => s - r
+def CollisionTail.ShiftedScaleComparison : {T : Type} →
+  [SemilatticeSup T] → [Nonempty T] → CollisionTail.ScaleData T → CollisionTail.ScaleData T → ℝ → Prop :=
+fun {T} [SemilatticeSup T] [Nonempty T] S R D =>
+  (∃ T₀, ∀ s > T₀, |R.sigma s ^ 2 - S.sigma s ^ 2| ≤ D ∧ |R.sigma s / S.sigma s - 1| ≤ D / S.sigma s ^ 2) ∧
+    Filter.Tendsto (fun s => R.sigma s / S.sigma s) Filter.atTop (nhds 1) ∧
+      Filter.Tendsto R.gamma Filter.atTop (nhds 0) ∧ Filter.Tendsto R.psiG Filter.atTop (nhds 0)
+def Inhomogeneous.rho : (ℕ → ℝ) → ℕ → ℂ → ℂ :=
+fun rate x w => ∏ k ∈ Finset.range x, (1 - w / ↑(rate k))
+def Inhomogeneous.h : {N : ℕ} → (ℕ → ℝ) → (Fin N → ℕ) → ℝ :=
+fun {N} rate x => (Matrix.of fun i j => (Inhomogeneous.positivePolynomial rate (x i)).coeff ↑j).det
+def CollisionTail.realChamber : (N : ℕ) → Set (EuclideanSpace ℝ (Fin N)) :=
+fun N => {u | StrictMono fun i => u.ofLp i}
+def CollisionTail.vandermonde : {N : ℕ} → EuclideanSpace ℝ (Fin N) → ℝ :=
+fun {N} u => (Matrix.vandermonde fun i => u.ofLp i).det
+def CollisionTail.goeMeasure : (N : ℕ) → MeasureTheory.Measure (EuclideanSpace ℝ (Fin N)) :=
+fun N => (CollisionTail.standardGaussianMeasure N).withDensity fun u => ENNReal.ofReal (CollisionTail.goeDensity N u)
+structure CollisionTail.Spatial.PathRealization.{u_1} (E : CollisionTail.Spatial) {N : ℕ} (T : NNReal) (x : Fin N → ℕ)
+  (Ω : Type u_1) [MeasurableSpace Ω] : Type u_1
+number of parameters: 6
+fields:
+  CollisionTail.Spatial.PathRealization.law : MeasureTheory.Measure Ω
+  CollisionTail.Spatial.PathRealization.law_probability : MeasureTheory.IsProbabilityMeasure self.law
+  CollisionTail.Spatial.PathRealization.endpoint : Ω → Fin N → ℕ
+  CollisionTail.Spatial.PathRealization.endpoint_measurable : Measurable self.endpoint
+  CollisionTail.Spatial.PathRealization.survives : Set Ω
+  CollisionTail.Spatial.PathRealization.survives_measurable : MeasurableSet self.survives
+  CollisionTail.Spatial.PathRealization.ordered : ∀ ω ∈ self.survives, StrictMono (self.endpoint ω)
+  CollisionTail.Spatial.PathRealization.joint : ∀ (y : Fin N → ℕ),
+      self.law (self.survives ∩ self.endpoint ⁻¹' {y}) = ENNReal.ofReal (PureBirth.killed E.toPureBirth T x y)
+constructor:
+  CollisionTail.Spatial.PathRealization.mk.{u_1} {E : CollisionTail.Spatial} {N : ℕ} {T : NNReal} {x : Fin N → ℕ}
+    {Ω : Type u_1} [MeasurableSpace Ω] (law : MeasureTheory.Measure Ω)
+    (law_probability : MeasureTheory.IsProbabilityMeasure law) (endpoint : Ω → Fin N → ℕ)
+    (endpoint_measurable : Measurable endpoint) (survives : Set Ω) (survives_measurable : MeasurableSet survives)
+    (ordered : ∀ ω ∈ survives, StrictMono (endpoint ω))
+    (joint :
+      ∀ (y : Fin N → ℕ), law (survives ∩ endpoint ⁻¹' {y}) = ENNReal.ofReal (PureBirth.killed E.toPureBirth T x y)) :
+    E.PathRealization T x Ω
+structure CollisionTail.Spatial.ConditioningRealization.{u_1, u_2} (E : CollisionTail.Spatial) {N : ℕ} (T : NNReal)
+  (x : Fin N → ℕ) (Ω : Type u_1) (Ξ : Type u_2) [MeasurableSpace Ω] [MeasurableSpace Ξ] : Type (max u_1 u_2)
+number of parameters: 8
+parents:
+  CollisionTail.Spatial.ConditioningRealization.toPathRealization : E.PathRealization T x Ω
+fields:
+  CollisionTail.Spatial.PathRealization.law : MeasureTheory.Measure Ω
+  CollisionTail.Spatial.PathRealization.law_probability : MeasureTheory.IsProbabilityMeasure self.law
+  CollisionTail.Spatial.PathRealization.endpoint : Ω → Fin N → ℕ
+  CollisionTail.Spatial.PathRealization.endpoint_measurable : Measurable self.endpoint
+  CollisionTail.Spatial.PathRealization.survives : Set Ω
+  CollisionTail.Spatial.PathRealization.survives_measurable : MeasurableSet self.survives
+  CollisionTail.Spatial.PathRealization.ordered : ∀ ω ∈ self.survives, StrictMono (self.endpoint ω)
+  CollisionTail.Spatial.PathRealization.joint : ∀ (y : Fin N → ℕ),
+      self.law (self.survives ∩ self.endpoint ⁻¹' {y}) = ENNReal.ofReal (PureBirth.killed E.toPureBirth T x y)
+  CollisionTail.Spatial.ConditioningRealization.fullLaw : MeasureTheory.Measure Ξ
+  CollisionTail.Spatial.ConditioningRealization.full_probability : MeasureTheory.IsProbabilityMeasure self.fullLaw
+  CollisionTail.Spatial.ConditioningRealization.projection : Ξ → Ω
+  CollisionTail.Spatial.ConditioningRealization.projection_measurable : Measurable self.projection
+  CollisionTail.Spatial.ConditioningRealization.prefix_law : self.law =
+      MeasureTheory.Measure.map self.projection self.fullLaw
+  CollisionTail.Spatial.ConditioningRealization.futureSurvives : NNReal → Set Ξ
+  CollisionTail.Spatial.ConditioningRealization.future_measurable : ∀ (s : NNReal),
+      MeasurableSet (self.futureSurvives s)
+  CollisionTail.Spatial.ConditioningRealization.future_mass : ∀ (s : NNReal),
+      T ≤ s → self.fullLaw (self.futureSurvives s) = ENNReal.ofReal (PureBirth.survivalProbability E.toPureBirth s x)
+  CollisionTail.Spatial.ConditioningRealization.markov_survival : ∀ (s : NNReal),
+      T ≤ s →
+        ∀ (B : Set Ω),
+          MeasurableSet B →
+            self.fullLaw (self.futureSurvives s ∩ self.projection ⁻¹' B) =
+              ∫⁻ (ω : Ω) in B,
+                if ω ∈ self.survives then
+                  ENNReal.ofReal (PureBirth.survivalProbability E.toPureBirth (s - T) (self.endpoint ω))
+                else 0 ∂self.law
+constructor:
+  CollisionTail.Spatial.ConditioningRealization.mk.{u_1, u_2} {E : CollisionTail.Spatial} {N : ℕ} {T : NNReal}
+    {x : Fin N → ℕ} {Ω : Type u_1} {Ξ : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ξ]
+    (toPathRealization : E.PathRealization T x Ω) (fullLaw : MeasureTheory.Measure Ξ)
+    (full_probability : MeasureTheory.IsProbabilityMeasure fullLaw) (projection : Ξ → Ω)
+    (projection_measurable : Measurable projection)
+    (prefix_law : toPathRealization.law = MeasureTheory.Measure.map projection fullLaw)
+    (futureSurvives : NNReal → Set Ξ) (future_measurable : ∀ (s : NNReal), MeasurableSet (futureSurvives s))
+    (future_mass :
+      ∀ (s : NNReal),
+        T ≤ s → fullLaw (futureSurvives s) = ENNReal.ofReal (PureBirth.survivalProbability E.toPureBirth s x))
+    (markov_survival :
+      ∀ (s : NNReal),
+        T ≤ s →
+          ∀ (B : Set Ω),
+            MeasurableSet B →
+              fullLaw (futureSurvives s ∩ projection ⁻¹' B) =
+                ∫⁻ (ω : Ω) in B,
+                  if ω ∈ toPathRealization.survives then
+                    ENNReal.ofReal (PureBirth.survivalProbability E.toPureBirth (s - T) (toPathRealization.endpoint ω))
+                  else 0 ∂toPathRealization.law) :
+    E.ConditioningRealization T x Ω Ξ
+field notation resolution order:
+  CollisionTail.Spatial.ConditioningRealization, CollisionTail.Spatial.PathRealization
+def CollisionTail.Spatial.paperStationaryPoint : CollisionTail.Spatial → NNReal → ℕ → ℂ :=
+fun E t m => Stationary.selectedZero (LogPhase.stationaryEquation (-↑t) (fun k => E.rate ↑k) fun x => -1)
+def CollisionTail.Discrete.paperStationaryPoint : CollisionTail.Discrete → ℕ → ℕ → ℂ :=
+fun E t m =>
+  Stationary.selectedZero
+    (LogPhase.stationaryEquation 0 (Sum.elim (fun k => E.rate ↑k) fun k => E.temporalPole ↑k)
+      (Sum.elim (fun x => -1) fun k => E.temporalWeight ↑k))
+structure Mixed.Environment : Type
+number of parameters: 0
+parents:
+  Mixed.Environment.toEnvironment : Bernoulli.Environment
+fields:
+  Bernoulli.Environment.rate : ℕ → ℝ
+  Bernoulli.Environment.alpha : ℕ → ℝ
+  Bernoulli.Environment.rate_pos : ∀ (x : ℕ), 0 < self.rate x
+  Bernoulli.Environment.alpha_nonneg : ∀ (t : ℕ), 0 ≤ self.alpha t
+  Bernoulli.Environment.admissible : ∀ (x t : ℕ), self.rate x * self.alpha t ≤ 1
+  Mixed.Environment.beta : ℕ → ℝ
+  Mixed.Environment.geometric : ℕ → Bool
+  Mixed.Environment.beta_nonneg : ∀ (t : ℕ), 0 ≤ self.beta t
+  Mixed.Environment.bounded_rates : ∃ M, ∀ (x : ℕ), self.rate x ≤ M
+constructor:
+  Mixed.Environment.mk (toEnvironment : Bernoulli.Environment) (beta : ℕ → ℝ) (geometric : ℕ → Bool)
+    (beta_nonneg : ∀ (t : ℕ), 0 ≤ beta t) (bounded_rates : ∃ M, ∀ (x : ℕ), toEnvironment.rate x ≤ M) : Mixed.Environment
+field notation resolution order:
+  Mixed.Environment, Bernoulli.Environment
+def Mixed.SurvivesStep : Mixed.Environment → {N : ℕ} → ℕ → Mixed.Config N → Mixed.Config N → Prop :=
+fun E {N} t x y => StrictMono x ∧ if E.geometric t = true then Geometric.Interlaces x y else StrictMono y
+def Mixed.killed : Mixed.Environment → {N : ℕ} → ℕ → ℕ → Mixed.Config N → Mixed.Config N → ℝ :=
+fun E {N} r n x y => WeightedPaths.full (Mixed.independentStep E) StrictMono (Mixed.SurvivesStep E) r n x y
+def Mixed.transition : Mixed.Environment → ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun E r s x y => if r ≤ s then Mixed.kernel E r (s - r) x y else 0
+structure PureBirth.Environment : Type
+number of parameters: 0
+fields:
+  PureBirth.Environment.rate : ℕ → ℝ
+  PureBirth.Environment.rate_pos : ∀ (x : ℕ), 0 < self.rate x
+  PureBirth.Environment.ceiling : ℝ
+  PureBirth.Environment.ceiling_pos : 0 < self.ceiling
+  PureBirth.Environment.rate_le : ∀ (x : ℕ), self.rate x ≤ self.ceiling
+constructor:
+  PureBirth.Environment.mk (rate : ℕ → ℝ) (rate_pos : ∀ (x : ℕ), 0 < rate x) (ceiling : ℝ) (ceiling_pos : 0 < ceiling)
+    (rate_le : ∀ (x : ℕ), rate x ≤ ceiling) : PureBirth.Environment
+def PureBirth.killed : PureBirth.Environment → {N : ℕ} → NNReal → PureBirth.Config N → PureBirth.Config N → ℝ :=
+fun E {N} t x y => (PureBirth.killedLaw E t x y).real {true}
+def PureBirth.transition : PureBirth.Environment → NNReal → NNReal → ℕ → ℕ → ℝ :=
+fun E r s x y => if r ≤ s then PureBirth.kernel E (s - r) x y else 0
+def PureBirth.killedLaw : PureBirth.Environment →
+  {N : ℕ} → NNReal → PureBirth.Config N → PureBirth.Config N → MeasureTheory.Measure Bool :=
+fun E {N} t x y =>
+  MeasureTheory.Measure.sum fun n =>
+    ENNReal.ofReal (PureBirth.poissonWeight (PureBirth.jointClock E N * t) n) •
+      (PureBirth.killedEventLaw E n x y).toMeasure
+def PureBirth.jointPathLaw : PureBirth.Environment →
+  {N : ℕ} → (n : ℕ) → PureBirth.Config N → PMF (Bernoulli.History (PureBirth.Config N) n) :=
+fun E {N} n x => WeightedPaths.pathLaw (fun x => PureBirth.scanStep E) ⋯ ⋯ 0 n x
+Bernoulli.proposition_3_1 : ∀ (E : Bernoulli.Environment) (s x : ℕ) (w : ℂ),
+  (Bernoulli.expectation E 0 s x fun y => Bernoulli.rho E y w) =
+    Bernoulli.rho E x w * ∏ t ∈ Finset.range s, (1 - ↑(E.alpha t) * w)
+'Bernoulli.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bernoulli.proposition_3_1_kernel : ∀ (E : Bernoulli.Environment) (s x : ℕ) (w : ℂ),
+  ∑ y ∈ Finset.range (x + s + 1), ↑(Bernoulli.kernel E 0 s x y) * Bernoulli.rho E y w =
+    Bernoulli.rho E x w * ∏ t ∈ Finset.range s, (1 - ↑(E.alpha t) * w)
+'Bernoulli.proposition_3_1_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bernoulli.lemma_3_8 : ∀ (E : Bernoulli.Environment) {N : ℕ} (r s : ℕ),
+  r ≤ s →
+    ∀ (x y : Bernoulli.Config N),
+      Bernoulli.InChamber x →
+        Bernoulli.InChamber y →
+          Bernoulli.killedTransition E r s x y = Matrix.det fun i j => Bernoulli.transition E r s (x i) (y j)
+'Bernoulli.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometric.one_step_lemma_3_8 : ∀ (E : Geometric.Environment) {N : ℕ} (t : ℕ) (x y : Geometric.Config N),
+  StrictMono x →
+    StrictMono y →
+      ∀ (M : ℝ),
+        (∀ (z : ℕ), E.rate z ≤ M) →
+          (Geometric.killedLaw E t x).real {y} = (Matrix.of fun i j => Geometric.step E t (x i) (y j)).det
+'Geometric.one_step_lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.survives_iff_collision_rules : ∀ (E : Mixed.Environment) {N n : ℕ} (r : ℕ) (x : Mixed.Config N)
+  (p : Bernoulli.History (Mixed.Config N) n),
+  WeightedPaths.Survives StrictMono (Mixed.SurvivesStep E) id r x p ↔
+    (∀ k ≤ n, StrictMono (WeightedPaths.stateAt id x p k)) ∧
+      ∀ k < n,
+        E.geometric (r + k) = true →
+          Geometric.StaircaseSurvives (WeightedPaths.stateAt id x p k) (WeightedPaths.stateAt id x p (k + 1))
+'Mixed.survives_iff_collision_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.lemma_3_8 : ∀ (E : Mixed.Environment) {N : ℕ} (r s : ℕ),
+  r ≤ s →
+    ∀ (x y : Mixed.Config N),
+      StrictMono x →
+        StrictMono y → Mixed.killedTransition E r s x y = (Matrix.of fun i j => Mixed.transition E r s (x i) (y j)).det
+'Mixed.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.lemma_3_8_probability : ∀ (E : Mixed.Environment) {N : ℕ} (r s : ℕ),
+  r ≤ s →
+    ∀ (x y : Mixed.Config N),
+      StrictMono x →
+        StrictMono y →
+          (Mixed.killedEventLaw E r (s - r) x y).toMeasure.real {true} =
+            (Matrix.of fun i j => Mixed.transition E r s (x i) (y j)).det
+'Mixed.lemma_3_8_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.proposition_3_1 : ∀ (E : Mixed.Environment) (s x : ℕ) (w : ℂ) (L M U : ℝ),
+  0 < U →
+    (∀ (z : ℕ), L ≤ E.rate z) →
+      (∀ (z : ℕ), E.rate z ≤ M) →
+        (∀ (t : ℕ), E.beta t ≤ U) →
+          ‖w - ↑L‖ < L + U⁻¹ →
+            ∫ (y : ℕ), Inhomogeneous.rho E.rate y w ∂(Mixed.endpointLaw E 0 s x).toMeasure =
+              Inhomogeneous.rho E.rate x w * ∏ t ∈ Finset.range s, Mixed.multiplier E t w
+'Mixed.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.proposition_3_1_paper : ∀ (E : Mixed.Environment) (s x : ℕ) (w : ℂ) (L M U : ℝ),
+  0 < U →
+    (∀ (z : ℕ), L ≤ E.rate z) →
+      (∀ (z : ℕ), E.rate z ≤ M) →
+        (∀ (t : ℕ), E.beta t ≤ U) →
+          ‖w - ↑L‖ < L + U⁻¹ →
+            ∫ (y : ℕ), Inhomogeneous.rho E.rate y w ∂(Mixed.endpointLaw E 0 s x).toMeasure =
+              Inhomogeneous.rho E.rate x w *
+                ∏ t ∈ Finset.range s,
+                  (1 - ↑(E.alpha t) * w) ^ (1 - Mixed.tau E t) / (1 + ↑(E.beta t) * w) ^ Mixed.tau E t
+'Mixed.proposition_3_1_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.proposition_3_1 : ∀ (E : PureBirth.Environment) (t : NNReal) (x : ℕ) (w : ℂ),
+  ∫ (y : ℕ), Inhomogeneous.rho E.rate y w ∂PureBirth.law E t x = Inhomogeneous.rho E.rate x w * Complex.exp (-↑↑t * w)
+'PureBirth.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.flow_hasDerivAt_zero : ∀ (E : PureBirth.Environment) (B : ℕ),
+  HasDerivAt (PureBirth.flow E B) (PureBirth.generatorMatrix E B) 0
+'PureBirth.flow_hasDerivAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.generatorMatrix_apply : ∀ (E : PureBirth.Environment) (B : ℕ) (i j : Fin B),
+  PureBirth.generatorMatrix E B i j = if i = j then -E.rate ↑i else if ↑j = ↑i + 1 then E.rate ↑i else 0
+'PureBirth.generatorMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.kernel_ceiling_independent : ∀ (E F : PureBirth.Environment),
+  E.rate = F.rate → ∀ (t : NNReal) (x y : ℕ), PureBirth.kernel E t x y = PureBirth.kernel F t x y
+'PureBirth.kernel_ceiling_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PureBirth.survives_iff_all_real_times : ∀ {N n : ℕ} (r s : ℝ) (x : PureBirth.Config N)
+  (p : Bernoulli.History (PureBirth.Config N) n) (epoch : Fin (n + 1) → ℝ),
+  StrictMono epoch →
+    epoch 0 = r →
+      epoch (Fin.last n) ≤ s →
+        (PureBirth.Survives x p ↔ ∀ (u : ℝ), r ≤ u → u ≤ s → StrictMono (PureBirth.stateAtTime x p epoch u))
+'PureBirth.survives_iff_all_real_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.lemma_3_8 : ∀ (E : PureBirth.Environment) {N : ℕ} (r s : NNReal),
+  r ≤ s →
+    ∀ (x y : PureBirth.Config N),
+      StrictMono x →
+        StrictMono y →
+          PureBirth.killedTransition E r s x y = (Matrix.of fun i j => PureBirth.transition E r s (x i) (y j)).det
+'PureBirth.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.lemma_3_8_probability : ∀ (E : PureBirth.Environment) {N : ℕ} (r s : NNReal),
+  r ≤ s →
+    ∀ (x y : PureBirth.Config N),
+      StrictMono x →
+        StrictMono y →
+          (PureBirth.killedLaw E (s - r) x y).real {true} =
+            (Matrix.of fun i j => PureBirth.transition E r s (x i) (y j)).det
+'PureBirth.lemma_3_8_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.jointLaw_eq_pi : ∀ (E : PureBirth.Environment) {N : ℕ} (t : NNReal) (x : PureBirth.Config N),
+  PureBirth.jointLaw E t x = MeasureTheory.Measure.pi fun i => PureBirth.law E t (x i)
+'PureBirth.jointLaw_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Inhomogeneous.h_eq_derivative_determinant : ∀ {N : ℕ} (rate : ℕ → ℝ) (x : Fin N → ℕ),
+  ↑(Inhomogeneous.h rate x) =
+    (Matrix.of fun i j =>
+        (-1) ^ ↑j * iteratedDeriv (↑j) (fun w => Inhomogeneous.rho rate (x i) w) 0 / ↑(↑j).factorial).det
+'Inhomogeneous.h_eq_derivative_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Inhomogeneous.h_pos : ∀ (rate : ℕ → ℝ),
+  (∀ (k : ℕ), 0 < rate k) → ∀ {N : ℕ} (x : Fin N → ℕ), StrictMono x → 0 < Inhomogeneous.h rate x
+'Inhomogeneous.h_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.proposition_2_1 : ∀ (E : Mixed.Environment) (C : Mixed.Contour E) (r n x y : ℕ),
+  ↑(Mixed.kernel E r n x y) = Contour.kernel E.rate C.toRateCircle (Mixed.spectralProduct E r n) x y
+'Mixed.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.proposition_2_1_probability : ∀ (E : Mixed.Environment) (C : Mixed.Contour E) (r n x y : ℕ),
+  ↑((Mixed.endpointLaw E r n x).toMeasure.real {y}) =
+    Contour.kernel E.rate C.toRateCircle (Mixed.spectralProduct E r n) x y
+'Mixed.proposition_2_1_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PureBirth.proposition_2_1 : ∀ (E : PureBirth.Environment) (C : Contour.RateCircle E.rate) (t : NNReal) (x y : ℕ),
+  ↑(PureBirth.kernel E t x y) = Contour.kernel E.rate C (fun w => Complex.exp (-↑↑t * w)) x y
+'PureBirth.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_1_circle : ∀ (E : CollisionTail.Discrete) (C : Contour.RateCircle E.rate),
+  (∀ w ∈ Metric.closedBall C.center C.radius, -E.bounds.U⁻¹ < w.re) →
+    ∀ (r n x m : ℕ),
+      ↑(Mixed.kernel E.toMixed r n x m) =
+        -1 / (↑(E.rate m) * 2 * ↑Real.pi * Complex.I) *
+          ∮ (w : ℂ) in C(C.center, C.radius),
+            Inhomogeneous.rho E.rate x w *
+              ((∏ k ∈ Finset.range n,
+                  (1 - ↑(E.alpha (r + k)) * w) ^ (1 - Mixed.tau E.toMixed (r + k)) /
+                    (1 + ↑(E.beta (r + k)) * w) ^ Mixed.tau E.toMixed (r + k)) /
+                Inhomogeneous.rho E.rate (m + 1) w)
+'CollisionTail.Discrete.proposition_2_1_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_1 : ∀ (E : CollisionTail.Discrete) (μ : ℝ),
+  0 < μ →
+    μ < 1 →
+      ∀ (r n x m : ℕ),
+        ↑(Mixed.kernel E.toMixed r n x m) =
+          -(↑(E.rate m))⁻¹ * (2 * ↑Real.pi * Complex.I)⁻¹ *
+            ∮ (w : ℂ) in C(↑(E.bounds.contourCenter μ), E.bounds.contourRadius μ),
+              Inhomogeneous.rho E.rate x w / Inhomogeneous.rho E.rate (m + 1) w *
+                ∏ k ∈ Finset.range n,
+                  (1 - ↑(E.alpha (r + k)) * w) ^ (1 - Mixed.tau E.toMixed (r + k)) /
+                    (1 + ↑(E.beta (r + k)) * w) ^ Mixed.tau E.toMixed (r + k)
+'CollisionTail.Discrete.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_2_1 : ∀ (E : CollisionTail.Spatial) (μ : ℝ),
+  0 < μ →
+    ∀ (t : NNReal) (x m : ℕ),
+      ↑(PureBirth.kernel E.toPureBirth t x m) =
+        -(↑(E.rate m))⁻¹ * (2 * ↑Real.pi * Complex.I)⁻¹ *
+          ∮ (w : ℂ) in C(↑(E.bounds.contourCenter μ), E.bounds.contourRadius μ),
+            Inhomogeneous.rho E.rate x w / Inhomogeneous.rho E.rate (m + 1) w * Complex.exp (-↑↑t * w)
+'CollisionTail.Spatial.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_1_contour : ∀ (E : CollisionTail.Discrete)
+  (Γ : CollisionTail.AdmissibleCurve E.toSpatial) (r n x m : ℕ),
+  ↑(Mixed.kernel E.toMixed r n x m) =
+    -1 / (↑(E.rate m) * 2 * ↑Real.pi * Complex.I) *
+      Γ.curve.integral fun w =>
+        Inhomogeneous.rho E.rate x w *
+          ((∏ k ∈ Finset.range n,
+              (1 - ↑(E.alpha (r + k)) * w) ^ (1 - Mixed.tau E.toMixed (r + k)) /
+                (1 + ↑(E.beta (r + k)) * w) ^ Mixed.tau E.toMixed (r + k)) /
+            Inhomogeneous.rho E.rate (m + 1) w)
+'CollisionTail.Discrete.proposition_2_1_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_1_probability : ∀ (E : CollisionTail.Discrete)
+  (Γ : CollisionTail.AdmissibleCurve E.toSpatial) (r n x m : ℕ),
+  ↑((Mixed.endpointLaw E.toMixed r n x).toMeasure.real {m}) =
+    Γ.curve.kernel E.rate (Mixed.spectralProduct E.toMixed r n) x m
+'CollisionTail.Discrete.proposition_2_1_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_2_1_contour : ∀ (E : CollisionTail.Spatial) (Γ : CollisionTail.AdmissibleCurve E)
+  (t : NNReal) (x m : ℕ),
+  ↑(PureBirth.kernel E.toPureBirth t x m) =
+    -1 / (↑(E.rate m) * 2 * ↑Real.pi * Complex.I) *
+      Γ.curve.integral fun w =>
+        Inhomogeneous.rho E.rate x w * (Complex.exp (-↑↑t * w) / Inhomogeneous.rho E.rate (m + 1) w)
+'CollisionTail.Spatial.proposition_2_1_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.PhaseFamily.proposition_2_3 : ∀ {T : Type} [inst : SemilatticeSup T] [inst_1 : Nonempty T]
+  {S : CollisionTail.ScaleData T} {clock : T → ℝ} (F : CollisionTail.PhaseFamily S clock),
+  Filter.Tendsto S.mean Filter.atTop Filter.atTop →
+    ∀ (a : ℝ), 0 < a → (∀ (t : T), a * clock t ≤ S.mean t) → CollisionTail.PhaseProperties S F.phase
+'CollisionTail.PhaseFamily.proposition_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_2_3 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.PhaseProperties (E.scales C) E.phase
+'CollisionTail.Spatial.proposition_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_3 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.PhaseProperties (E.scales C) E.phase
+'CollisionTail.Discrete.proposition_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.PhaseFamily.proposition_2_4 : ∀ {T : Type} [inst : SemilatticeSup T] [Nonempty T]
+  {S : CollisionTail.ScaleData T} {clock : T → ℝ} (F : CollisionTail.PhaseFamily S clock),
+  Filter.Tendsto S.mean Filter.atTop Filter.atTop →
+    ∀ (a : ℝ),
+      0 < a →
+        (∀ (t : T), a * clock t ≤ S.mean t) →
+          (∀ (t : T) (m : ℕ) (x : ℝ), (F.jet t m 0 ↑x).im = 0) → CollisionTail.StationaryProperties S F.phase
+'CollisionTail.PhaseFamily.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_2_4 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.StationaryProperties (E.scales C) E.phase
+'CollisionTail.Spatial.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_4 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.StationaryProperties (E.scales C) E.phase
+'CollisionTail.Discrete.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Descent.proposition_2_6 : ∀ {I : Set ℝ} {Ω : Set ℂ} {F : ℂ → ℂ} {Φ : ℝ → ℂ} {φ : ℝ},
+  Descent.IsCurve I Ω F Φ φ →
+    ∀ (J : Set ℝ),
+      IsCompact J →
+        J.Nonempty →
+          J ⊆ Descent.segment I Ω Φ φ →
+            (Descent.candidates J φ).Nonempty ∧
+              (Descent.candidates J φ).Finite ∧
+                Descent.candidates J φ ⊆ J ∧
+                  IsGreatest (Descent.height F Φ '' J) (sSup (Descent.height F Φ '' Descent.candidates J φ)) ∧
+                    sSup (Descent.height F Φ '' J) = sSup (Descent.height F Φ '' Descent.candidates J φ)
+'Descent.proposition_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Descent.proposition_2_6_both : ∀ {I : Set ℝ} {Ω : Set ℂ} {F : ℂ → ℂ} {Φ : ℝ → ℂ} {φ : ℝ},
+  Descent.IsCurve I Ω F Φ φ →
+    ∀ (J : Set ℝ),
+      IsCompact J →
+        J ⊆ Descent.segment I Ω Φ φ →
+          (J ∩ Set.Iic φ).Nonempty →
+            (J ∩ Set.Ici φ).Nonempty →
+              sSup (Descent.height F Φ '' J) =
+                max (Descent.height F Φ (sSup (J ∩ Set.Iic φ))) (Descent.height F Φ (sInf (J ∩ Set.Ici φ)))
+'Descent.proposition_2_6_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Descent.proposition_2_6_left_only : ∀ {I : Set ℝ} {Ω : Set ℂ} {F : ℂ → ℂ} {Φ : ℝ → ℂ} {φ : ℝ},
+  Descent.IsCurve I Ω F Φ φ →
+    ∀ (J : Set ℝ),
+      IsCompact J →
+        J ⊆ Descent.segment I Ω Φ φ →
+          (J ∩ Set.Iic φ).Nonempty →
+            ¬(J ∩ Set.Ici φ).Nonempty → sSup (Descent.height F Φ '' J) = Descent.height F Φ (sSup (J ∩ Set.Iic φ))
+'Descent.proposition_2_6_left_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Descent.proposition_2_6_right_only : ∀ {I : Set ℝ} {Ω : Set ℂ} {F : ℂ → ℂ} {Φ : ℝ → ℂ} {φ : ℝ},
+  Descent.IsCurve I Ω F Φ φ →
+    ∀ (J : Set ℝ),
+      IsCompact J →
+        J ⊆ Descent.segment I Ω Φ φ →
+          ¬(J ∩ Set.Iic φ).Nonempty →
+            (J ∩ Set.Ici φ).Nonempty → sSup (Descent.height F Φ '' J) = Descent.height F Φ (sInf (J ∩ Set.Ici φ))
+'Descent.proposition_2_6_right_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_2_7 : ∀ (E : CollisionTail.Spatial) (t : NNReal) (m : ℕ) (u : ℝ),
+  |u| < E.bounds.shiftRadius → CollisionTail.CircleDescentProperties (E.phase t m) E.descentDomain u E.bounds.Rcircle
+'CollisionTail.Spatial.proposition_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_7 : ∀ (E : CollisionTail.Discrete) (t m : ℕ) (u : ℝ),
+  |u| < E.bounds.shiftRadius → CollisionTail.CircleDescentProperties (E.phase t m) E.descentDomain u E.bounds.Rcircle
+'CollisionTail.Discrete.proposition_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.PhaseFamily.proposition_2_8 : ∀ {T : Type} [inst : SemilatticeSup T] [Nonempty T]
+  {S : CollisionTail.ScaleData T} {clock : T → ℝ} (F : CollisionTail.PhaseFamily S clock),
+  Filter.Tendsto S.mean Filter.atTop Filter.atTop →
+    ∀ (a : ℝ),
+      0 < a →
+        (∀ (t : T), a * clock t ≤ S.mean t) →
+          (∀ (t : T) (m n : ℕ) (x : ℝ), (F.jet t m n ↑x).im = 0) → CollisionTail.LocalDescentProperties S F.phase
+'CollisionTail.PhaseFamily.proposition_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_2_8 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.LocalDescentProperties (E.scales C) E.phase
+'CollisionTail.Spatial.proposition_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_8 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.LocalDescentProperties (E.scales C) E.phase
+'CollisionTail.Discrete.proposition_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.corollary_2_9 : ∀ {T : Type} [inst : SemilatticeSup T] [Nonempty T] {S : CollisionTail.ScaleData T}
+  {phase : T → ℕ → ℂ → ℂ} {Ω : Set ℂ},
+  CollisionTail.LocalDescentProperties S phase →
+    CollisionTail.StationaryProperties S phase →
+      Filter.Tendsto S.mean Filter.atTop Filter.atTop →
+        (∀ (t : T) (m : ℕ), CollisionTail.SpliceAnalyticData S.spatial Ω (phase t m)) →
+          CollisionTail.SpliceProperties S phase Ω
+'CollisionTail.corollary_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.corollary_2_9 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.SpliceProperties (E.scales C) E.phase E.descentDomain
+'CollisionTail.Spatial.corollary_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.corollary_2_9 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.SpliceProperties (E.scales C) E.phase E.descentDomain
+'CollisionTail.Discrete.corollary_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.lemma_2_10_certificate : ∀ (E : CollisionTail.Spatial) (t : NNReal) (m : ℕ) (u θ v : ℝ),
+  CollisionTail.SpliceCertificate E E.descentDomain (E.phase t m) u θ →
+    0 < θ →
+      θ < Real.pi →
+        0 < v →
+          v < Splice.phi E.bounds.Rcircle θ →
+            EndpointReduction.Certificate E.descentDomain (E.phase t m) (E.phaseWeight t m)
+              (Splice.curve (E.phase t m) u E.bounds.Rcircle θ) (Splice.extent E.bounds.Rcircle θ) v
+'CollisionTail.Spatial.lemma_2_10_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.lemma_2_10 : ∀ (E : CollisionTail.Spatial) (t : NNReal) (m : ℕ) (u θ v : ℝ),
+  CollisionTail.SpliceCertificate E E.descentDomain (E.phase t m) u θ →
+    0 < θ →
+      θ < Real.pi →
+        0 < v →
+          v < Splice.phi E.bounds.Rcircle θ →
+            IsGreatest
+              ((fun z => (E.phase t m z).re) ''
+                EndpointReduction.longTrace (Splice.curve (E.phase t m) u E.bounds.Rcircle θ)
+                  (Splice.extent E.bounds.Rcircle θ) v)
+              (EndpointReduction.endpointMax (E.phase t m) (Splice.curve (E.phase t m) u E.bounds.Rcircle θ) v)
+'CollisionTail.Spatial.lemma_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.lemma_2_10 : ∀ (E : CollisionTail.Discrete) (t m : ℕ) (u θ v : ℝ),
+  CollisionTail.SpliceCertificate E.toSpatial E.descentDomain (E.phase t m) u θ →
+    0 < θ →
+      θ < Real.pi →
+        0 < v →
+          v < Splice.phi E.bounds.Rcircle θ →
+            EndpointReduction.Certificate E.descentDomain (E.phase t m) (E.phaseWeight t m)
+              (Splice.curve (E.phase t m) u E.bounds.Rcircle θ) (Splice.extent E.bounds.Rcircle θ) v
+'CollisionTail.Discrete.lemma_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.lemma_2_10_regular : ∀ (E : CollisionTail.Discrete) (t m : ℕ) (u θ v : ℝ),
+  CollisionTail.SpliceCertificate E.toSpatial E.descentDomain (E.phase t m) u θ →
+    0 < θ →
+      θ < Real.pi →
+        0 < v →
+          v < Splice.phi E.bounds.Rcircle θ →
+            Splice.curve (E.phase t m) u E.bounds.Rcircle θ (Splice.extent E.bounds.Rcircle θ) ∈ E.descentDomain →
+              IsGreatest
+                ((fun z => (E.phase t m z).re) ''
+                  EndpointReduction.longTrace (Splice.curve (E.phase t m) u E.bounds.Rcircle θ)
+                    (Splice.extent E.bounds.Rcircle θ) v)
+                (EndpointReduction.endpointMax (E.phase t m) (Splice.curve (E.phase t m) u E.bounds.Rcircle θ) v)
+'CollisionTail.Discrete.lemma_2_10_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.lemma_2_10_eventually : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  ∃ θC,
+    0 < θC ∧
+      ∀ᶠ (t : NNReal) in Filter.atTop,
+        ∀ (m : ℕ),
+          (E.scales C).inWindow t m →
+            ∀ (θ : ℝ),
+              0 < θ →
+                θ < θC →
+                  ∀ (v : ℝ),
+                    0 < v →
+                      v < Splice.phi E.bounds.Rcircle θ →
+                        IsGreatest ((fun z => (E.phase t m z).re) '' E.complementaryContour t m θ v)
+                          (EndpointReduction.endpointMax (E.phase t m)
+                            (Splice.curve (E.phase t m) (E.stationaryPoint t m).re E.bounds.Rcircle θ) v)
+'CollisionTail.Spatial.lemma_2_10_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.lemma_2_10_eventually : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  ∃ θC,
+    0 < θC ∧
+      ∀ᶠ (t : ℕ) in Filter.atTop,
+        ∀ (m : ℕ),
+          (E.scales C).inWindow t m →
+            ∀ (θ : ℝ),
+              0 < θ →
+                θ < θC →
+                  ∀ (v : ℝ),
+                    0 < v →
+                      v < Splice.phi E.bounds.Rcircle θ →
+                        EndpointReduction.Certificate E.descentDomain (E.phase t m) (E.phaseWeight t m)
+                          (Splice.curve (E.phase t m) (E.stationaryPoint t m).re E.bounds.Rcircle θ)
+                          (Splice.extent E.bounds.Rcircle θ) v
+'CollisionTail.Discrete.lemma_2_10_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.DecouplingModel.proposition_2_11 : ∀ {T : Type} [inst : SemilatticeSup T] [inst_1 : Nonempty T]
+  (M : CollisionTail.DecouplingModel T),
+  CollisionTail.CurvatureReplacementProperties M.scales M.phase → CollisionTail.Proposition211 M
+'CollisionTail.DecouplingModel.proposition_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_2_11 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.Proposition211 (E.decouplingModel C)
+'CollisionTail.Spatial.proposition_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_2_11 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.Proposition211 (E.decouplingModel C)
+'CollisionTail.Discrete.proposition_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_2 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.OneTimeTailLocalization (E.scales C) (PureBirth.law E.toPureBirth)
+'CollisionTail.Spatial.proposition_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_2 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  CollisionTail.OneTimeTailLocalization (E.scales C) fun t x => (Mixed.endpointLaw E.toMixed 0 t x).toMeasure
+'CollisionTail.Discrete.proposition_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Discrete.proposition_3_3_ae : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Discrete)
+  (C : CollisionTail.Cesaro E.rate) (x : ℕ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (X : ℕ → Ω → ℕ),
+  (CollisionTail.HasEndpointLaws μ X fun n => (Mixed.endpointLaw E.toMixed 0 n x).toMeasure) →
+    ∀ᵐ (ω : Ω) ∂μ, ∃ T₀, ∀ n ≥ T₀, (E.scales C).inWindow n (X n ω)
+'CollisionTail.Discrete.proposition_3_3_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Spatial.proposition_3_3_ae : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Spatial)
+  (C : CollisionTail.Cesaro E.rate) (x : ℕ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (X : NNReal → Ω → ℕ),
+  (CollisionTail.HasEndpointLaws μ X fun t => PureBirth.law E.toPureBirth t x) →
+    CollisionTail.HasUnitBirthTransitions E μ X →
+      (∀ᵐ (ω : Ω) ∂μ, Monotone fun t => X t ω) → ∀ᵐ (ω : Ω) ∂μ, ∃ T₀, ∀ s ≥ T₀, (E.scales C).inWindow s (X s ω)
+'CollisionTail.Spatial.proposition_3_3_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Discrete.proposition_3_3 : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Discrete)
+  (C : CollisionTail.Cesaro E.rate) (x : ℕ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (X : ℕ → Ω → ℕ),
+  (CollisionTail.HasEndpointLaws μ X fun n => (Mixed.endpointLaw E.toMixed 0 n x).toMeasure) →
+    μ {ω | ∃ T₀, ∀ n ≥ T₀, (E.scales C).inWindow n (X n ω)} = 1
+'CollisionTail.Discrete.proposition_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Spatial.proposition_3_3 : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Spatial)
+  (C : CollisionTail.Cesaro E.rate) (x : ℕ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (X : NNReal → Ω → ℕ),
+  (CollisionTail.HasEndpointLaws μ X fun t => PureBirth.law E.toPureBirth t x) →
+    CollisionTail.HasUnitBirthTransitions E μ X →
+      (∀ᵐ (ω : Ω) ∂μ, Monotone fun t => X t ω) → μ {ω | ∃ T₀, ∀ s ≥ T₀, (E.scales C).inWindow s (X s ω)} = 1
+'CollisionTail.Spatial.proposition_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_4_183 : ∀ (E : CollisionTail.Spatial) (N : ℕ) (x : Fin N → ℕ) (p : ℝ),
+  2 ≤ p →
+    ∃ C,
+      0 < C ∧
+        ∀ (t : NNReal) {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (Y : Ω → Fin N → ℕ),
+          (CollisionTail.HasCoordinateLaws μ Y fun i => PureBirth.law E.toPureBirth t (x i)) →
+            ∀ (i : Fin N),
+              MeasureTheory.Integrable (fun ω => ‖iteratedDeriv 1 (E.phase t (Y ω i)) 0‖ ^ p) μ ∧
+                ∫ (ω : Ω), ‖iteratedDeriv 1 (E.phase t (Y ω i)) 0‖ ^ p ∂μ ≤ C * (1 + ↑t) ^ (p / 2)
+'CollisionTail.Spatial.proposition_3_4_183' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_4_183 : ∀ (E : CollisionTail.Discrete) (N : ℕ) (x : Fin N → ℕ) (p : ℝ),
+  2 ≤ p →
+    ∃ C,
+      0 < C ∧
+        ∀ (t : ℕ) {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (Y : Ω → Fin N → ℕ),
+          (CollisionTail.HasCoordinateLaws μ Y fun i => (Mixed.endpointLaw E.toMixed 0 t (x i)).toMeasure) →
+            ∀ (i : Fin N),
+              MeasureTheory.Integrable (fun ω => ‖iteratedDeriv 1 (E.phase t (Y ω i)) 0‖ ^ p) μ ∧
+                ∫ (ω : Ω), ‖iteratedDeriv 1 (E.phase t (Y ω i)) 0‖ ^ p ∂μ ≤ C * (1 + ↑t) ^ (p / 2)
+'CollisionTail.Discrete.proposition_3_4_183' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_4_184 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) (N : ℕ)
+  (p : ℝ),
+  2 ≤ p →
+    ∃ T₀,
+      ∀ (x : Fin N → ℕ),
+        ∃ K,
+          0 < K ∧
+            ∀ t ≥ T₀,
+              ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (Y : Ω → Fin N → ℕ),
+                (CollisionTail.HasCoordinateLaws μ Y fun i => PureBirth.law E.toPureBirth t (x i)) →
+                  MeasureTheory.Integrable (fun ω => CollisionTail.windowMoment (E.scales C) E.phase p t (Y ω)) μ ∧
+                    ∫ (ω : Ω), CollisionTail.windowMoment (E.scales C) E.phase p t (Y ω) ∂μ ≤ K
+'CollisionTail.Spatial.proposition_3_4_184' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_4_184 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) (N : ℕ)
+  (p : ℝ),
+  2 ≤ p →
+    ∃ T₀,
+      ∀ (x : Fin N → ℕ),
+        ∃ K,
+          0 < K ∧
+            ∀ t ≥ T₀,
+              ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (Y : Ω → Fin N → ℕ),
+                (CollisionTail.HasCoordinateLaws μ Y fun i => (Mixed.endpointLaw E.toMixed 0 t (x i)).toMeasure) →
+                  MeasureTheory.Integrable (fun ω => CollisionTail.windowMoment (E.scales C) E.phase p t (Y ω)) μ ∧
+                    ∫ (ω : Ω), CollisionTail.windowMoment (E.scales C) E.phase p t (Y ω) ∂μ ≤ K
+'CollisionTail.Discrete.proposition_3_4_184' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_4_183_paper : ∀ (E : CollisionTail.Spatial) (N : ℕ) (x : Fin N → ℕ) (p : ℝ),
+  2 ≤ p →
+    ∃ K,
+      0 < K ∧
+        ∀ (t : NNReal) (i : Fin N),
+          MeasureTheory.Integrable (fun y => ‖iteratedDeriv 1 (E.phase t (y i)) 0‖ ^ p)
+              (MeasureTheory.Measure.pi fun j => PureBirth.law E.toPureBirth t (x j)) ∧
+            (∫ (y : Fin N → ℕ),
+                ‖iteratedDeriv 1 (E.phase t (y i)) 0‖ ^
+                  p ∂MeasureTheory.Measure.pi fun j => PureBirth.law E.toPureBirth t (x j)) ≤
+              K * (1 + ↑t) ^ (p / 2)
+'CollisionTail.Spatial.proposition_3_4_183_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_4_183_paper : ∀ (E : CollisionTail.Discrete) (N : ℕ) (x : Fin N → ℕ) (p : ℝ),
+  2 ≤ p →
+    ∃ K,
+      0 < K ∧
+        ∀ (t : ℕ) (i : Fin N),
+          MeasureTheory.Integrable (fun y => ‖iteratedDeriv 1 (E.phase t (y i)) 0‖ ^ p)
+              (MeasureTheory.Measure.pi fun j => (Mixed.endpointLaw E.toMixed 0 t (x j)).toMeasure) ∧
+            (∫ (y : Fin N → ℕ),
+                ‖iteratedDeriv 1 (E.phase t (y i)) 0‖ ^
+                  p ∂MeasureTheory.Measure.pi fun j => (Mixed.endpointLaw E.toMixed 0 t (x j)).toMeasure) ≤
+              K * (1 + ↑t) ^ (p / 2)
+'CollisionTail.Discrete.proposition_3_4_183_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_4_184_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate)
+  (N : ℕ) (p : ℝ),
+  2 ≤ p →
+    ∃ T₀,
+      ∀ (x : Fin N → ℕ),
+        ∃ K,
+          0 < K ∧
+            ∀ t ≥ T₀,
+              MeasureTheory.Integrable (CollisionTail.windowMoment (E.scales C) E.phase p t)
+                  (MeasureTheory.Measure.pi fun j => PureBirth.law E.toPureBirth t (x j)) ∧
+                (∫ (y : Fin N → ℕ),
+                    CollisionTail.windowMoment (E.scales C) E.phase p t
+                      y ∂MeasureTheory.Measure.pi fun j => PureBirth.law E.toPureBirth t (x j)) ≤
+                  K
+'CollisionTail.Spatial.proposition_3_4_184_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_4_184_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate)
+  (N : ℕ) (p : ℝ),
+  2 ≤ p →
+    ∃ T₀,
+      ∀ (x : Fin N → ℕ),
+        ∃ K,
+          0 < K ∧
+            ∀ t ≥ T₀,
+              MeasureTheory.Integrable (CollisionTail.windowMoment (E.scales C) E.phase p t)
+                  (MeasureTheory.Measure.pi fun j => (Mixed.endpointLaw E.toMixed 0 t (x j)).toMeasure) ∧
+                (∫ (y : Fin N → ℕ),
+                    CollisionTail.windowMoment (E.scales C) E.phase p t
+                      y ∂MeasureTheory.Measure.pi fun j => (Mixed.endpointLaw E.toMixed 0 t (x j)).toMeasure) ≤
+                  K
+'CollisionTail.Discrete.proposition_3_4_184_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.GaussianModel.proposition_3_5 : ∀ {T : Type} [inst : SemilatticeSup T] [inst_1 : Nonempty T]
+  (M : CollisionTail.GaussianModel T) {N : ℕ} (x : Fin N → ℕ) (H : EuclideanSpace ℝ (Fin N) → ℂ)
+  (hH : CollisionTail.GaussianTest H), CollisionTail.QuantitativeGaussianLimit M.toCharacteristicModel x H
+'CollisionTail.GaussianModel.proposition_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_5 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) (N : ℕ)
+  (x : Fin N → ℕ) (H : EuclideanSpace ℝ (Fin N) → ℂ) (hH : CollisionTail.GaussianTest H),
+  CollisionTail.QuantitativeGaussianLimit (E.characteristicModel C) x H
+'CollisionTail.Spatial.proposition_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_5 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) (N : ℕ)
+  (x : Fin N → ℕ) (H : EuclideanSpace ℝ (Fin N) → ℂ) (hH : CollisionTail.GaussianTest H),
+  CollisionTail.QuantitativeGaussianLimit (E.characteristicModel C) x H
+'CollisionTail.Discrete.proposition_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_6 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  ∃ T₀,
+    ∀ t > T₀,
+      ∀ (N : ℕ) (y : Fin N → ℕ),
+        (∀ (i : Fin N), (E.scales C).inWindow t (y i)) →
+          ((StrictMono fun i => (CollisionTail.stationaryVector (E.scales C) E.phase t y).ofLp i) ↔ StrictMono y)
+'CollisionTail.Spatial.proposition_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_6 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  ∃ T₀,
+    ∀ t > T₀,
+      ∀ (N : ℕ) (y : Fin N → ℕ),
+        (∀ (i : Fin N), (E.scales C).inWindow t (y i)) →
+          ((StrictMono fun i => (CollisionTail.stationaryVector (E.scales C) E.phase t y).ofLp i) ↔ StrictMono y)
+'CollisionTail.Discrete.proposition_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_6_events : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate)
+  {Ω : Type u_1} (N : ℕ) (X : NNReal → Ω → Fin N → ℕ),
+  ∃ T₀,
+    ∀ t > T₀,
+      {ω |
+          (StrictMono fun i => (CollisionTail.stationaryVector (E.scales C) E.phase t (X t ω)).ofLp i) ∧
+            ∀ (i : Fin N), (E.scales C).inWindow t (X t ω i)} =
+        {ω | StrictMono (X t ω) ∧ ∀ (i : Fin N), (E.scales C).inWindow t (X t ω i)}
+'CollisionTail.Spatial.proposition_3_6_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_6_events : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate)
+  {Ω : Type u_1} (N : ℕ) (X : ℕ → Ω → Fin N → ℕ),
+  ∃ T₀,
+    ∀ t > T₀,
+      {ω |
+          (StrictMono fun i => (CollisionTail.stationaryVector (E.scales C) E.phase t (X t ω)).ofLp i) ∧
+            ∀ (i : Fin N), (E.scales C).inWindow t (X t ω i)} =
+        {ω | StrictMono (X t ω) ∧ ∀ (i : Fin N), (E.scales C).inWindow t (X t ω i)}
+'CollisionTail.Discrete.proposition_3_6_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Inhomogeneous.lemma_3_9_finite : ∀ {N : ℕ} (rate : ℕ → ℝ) (x : Fin N → ℕ) (M : ℕ),
+  (∀ (i : Fin N), x i ≤ M) →
+    ∀ (u : Fin N → ℂ) (η : ℕ → Fin N → ℂ) (σ : ℂ),
+      σ ≠ 0 →
+        (Matrix.of fun i j =>
+              ∑ n ∈ Finset.range (x i + 1),
+                iteratedDeriv n (Inhomogeneous.rho rate (x i)) (u j) / ↑n.factorial * η n j).det =
+          (↑N.factorial)⁻¹ *
+            ∑ n, ∑ k, Inhomogeneous.expansionTerm rate x (fun j => -σ * u j) η σ (fun i => ↑(n i)) fun i => ↑(k i)
+'Inhomogeneous.lemma_3_9_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Inhomogeneous.lemma_3_9 : ∀ {N : ℕ} (rate : ℕ → ℝ) (x : Fin N → ℕ) (u : Fin N → ℂ) (η : ℕ → Fin N → ℂ) (σ : ℂ),
+  σ ≠ 0 →
+    (Matrix.of fun i j =>
+          ∑ n ∈ Finset.range (x i + 1),
+            iteratedDeriv n (Inhomogeneous.rho rate (x i)) (u j) / ↑n.factorial * η n j).det =
+      (↑N.factorial)⁻¹ *
+        ∑' (n : Fin N → ℕ) (k : Fin N → ℕ), Inhomogeneous.expansionTerm rate x (fun j => -σ * u j) η σ n k
+'Inhomogeneous.lemma_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.DecouplingModel.lemma_3_9 : ∀ {T : Type} [inst : SemilatticeSup T] [inst_1 : Nonempty T]
+  (M : CollisionTail.DecouplingModel T) (t : T), 0 < M.scales.sigma t → CollisionTail.DeterminantExpansion M t
+'CollisionTail.DecouplingModel.lemma_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.lemma_3_9 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  ∃ T₀, ∀ t > T₀, CollisionTail.DeterminantExpansion (E.decouplingModel C) t
+'CollisionTail.Spatial.lemma_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.lemma_3_9 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  ∃ T₀, ∀ t > T₀, CollisionTail.DeterminantExpansion (E.decouplingModel C) t
+'CollisionTail.Discrete.lemma_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.KarlinMcGregorModel.proposition_3_10 : ∀ {T : Type} [inst : SemilatticeSup T] [inst_1 : Nonempty T]
+  [NoMaxOrder T] (M : CollisionTail.KarlinMcGregorModel T) {N : ℕ} (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ C,
+              0 < C ∧
+                ∀ t > T₀,
+                  0 < M.scales.sigma t ∧
+                    0 < M.leadingScale t x ∧
+                      ‖M.killedExpectation t x F / ↑(M.leadingScale t x) - CollisionTail.gaussianChamberExpectation F‖ ≤
+                        C * M.scales.psiG t
+'CollisionTail.KarlinMcGregorModel.proposition_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_3_10 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  0 < (E.scales C).sigma t ∧
+                    0 < (E.karlinMcGregorModel C).leadingScale t x ∧
+                      ‖(E.karlinMcGregorModel C).killedExpectation t x F /
+                              ↑((E.karlinMcGregorModel C).leadingScale t x) -
+                            CollisionTail.gaussianChamberExpectation F‖ ≤
+                        K * (E.scales C).psiG t
+'CollisionTail.Spatial.proposition_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_10 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  0 < (E.scales C).sigma t ∧
+                    0 < (E.karlinMcGregorModel C).leadingScale t x ∧
+                      ‖(E.karlinMcGregorModel C).killedExpectation t x F /
+                              ↑((E.karlinMcGregorModel C).leadingScale t x) -
+                            CollisionTail.gaussianChamberExpectation F‖ ≤
+                        K * (E.scales C).psiG t
+'CollisionTail.Discrete.proposition_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.KarlinMcGregorModel.proposition_3_10_with : ∀ {T : Type} [inst : SemilatticeSup T] [inst_1 : Nonempty T]
+  [NoMaxOrder T] (M : CollisionTail.KarlinMcGregorModel T) {N : ℕ} (V : T → (Fin N → ℕ) → EuclideanSpace ℝ (Fin N)),
+  (∀ᶠ (t : T) in Filter.atTop,
+      ∀ (y : Fin N → ℕ),
+        (∀ (i : Fin N), M.scales.inWindow t (y i)) →
+          V t y = CollisionTail.stationaryVector M.scales M.family.phase t y) →
+    ∀ (x : Fin N → ℕ),
+      StrictMono x →
+        ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+          0 ≤ B →
+            (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+              LipschitzWith L F →
+                ∃ T₀ C,
+                  0 < C ∧
+                    ∀ t > T₀,
+                      0 < M.scales.sigma t ∧
+                        0 < M.leadingScale t x ∧
+                          ‖M.killedExpectationWith V t x F / ↑(M.leadingScale t x) -
+                                CollisionTail.gaussianChamberExpectation F‖ ≤
+                            C * M.scales.psiG t
+'CollisionTail.KarlinMcGregorModel.proposition_3_10_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.KarlinMcGregorModel.proposition_3_10_real_with : ∀ {T : Type} [inst : SemilatticeSup T]
+  [inst_1 : Nonempty T] (M : CollisionTail.KarlinMcGregorModel T) [NoMaxOrder T] {N : ℕ}
+  (V : T → (Fin N → ℕ) → EuclideanSpace ℝ (Fin N)),
+  (∀ᶠ (t : T) in Filter.atTop,
+      ∀ (y : Fin N → ℕ),
+        (∀ (i : Fin N), M.scales.inWindow t (y i)) →
+          V t y = CollisionTail.stationaryVector M.scales M.family.phase t y) →
+    ∀ (x : Fin N → ℕ),
+      StrictMono x →
+        ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+          0 ≤ B →
+            (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+              LipschitzWith L F →
+                ∃ T₀ C,
+                  0 < C ∧
+                    ∀ t > T₀,
+                      0 < M.scales.sigma t ∧
+                        |M.killedExpectationReal V t x F /
+                                (Inhomogeneous.h M.scales.spatial.rate x *
+                                  M.scales.sigma t ^ (-↑(CollisionTail.collisionDegree N))) -
+                              CollisionTail.gaussianChamberExpectationReal F| ≤
+                          C * M.scales.psiG t
+'CollisionTail.KarlinMcGregorModel.proposition_3_10_real_with' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionTail.Spatial.proposition_3_10_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  0 < (E.scales C).sigma t ∧
+                    |(E.karlinMcGregorModel C).killedExpectationReal (E.paperStationaryVector C) t x F /
+                            (Inhomogeneous.h E.rate x * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))) -
+                          CollisionTail.gaussianChamberExpectationReal F| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Spatial.proposition_3_10_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_3_10_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  0 < (E.scales C).sigma t ∧
+                    |(E.karlinMcGregorModel C).killedExpectationReal (E.paperStationaryVector C) t x F /
+                            (Inhomogeneous.h E.rate x * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))) -
+                          CollisionTail.gaussianChamberExpectationReal F| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Discrete.proposition_3_10_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.gaussianCollisionConstant_eq_collisionConstant_of_le_two : ∀ N ≤ 2,
+  CollisionTail.gaussianCollisionConstant N = CollisionTail.collisionConstant N
+'CollisionTail.gaussianCollisionConstant_eq_collisionConstant_of_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionTail.Spatial.theorem_1_13_of_le_two : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ},
+  N ≤ 2 →
+    ∀ (x : Fin N → ℕ),
+      StrictMono x →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              0 < (E.scales C).sigma t ∧
+                |PureBirth.survivalProbability E.toPureBirth t x -
+                      CollisionTail.collisionConstant N * Inhomogeneous.h E.rate x *
+                        (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))| ≤
+                  K * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N)) * (E.scales C).psiG t
+'CollisionTail.Spatial.theorem_1_13_of_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.theorem_1_13_of_le_two : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate)
+  {N : ℕ},
+  N ≤ 2 →
+    ∀ (x : Fin N → ℕ),
+      StrictMono x →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              0 < (E.scales C).sigma t ∧
+                |Mixed.survivalProbability E.toMixed 0 t x -
+                      CollisionTail.collisionConstant N * Inhomogeneous.h E.rate x *
+                        (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))| ≤
+                  K * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N)) * (E.scales C).psiG t
+'CollisionTail.Discrete.theorem_1_13_of_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.gaussianCollisionConstant_eq_collisionConstant : ∀ (N : ℕ),
+  CollisionTail.gaussianCollisionConstant N = CollisionTail.collisionConstant N
+'CollisionTail.gaussianCollisionConstant_eq_collisionConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionTail.Spatial.theorem_1_13 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∃ T₀ K,
+      0 < K ∧
+        ∀ t > T₀,
+          0 < (E.scales C).sigma t ∧
+            |PureBirth.survivalProbability E.toPureBirth t x -
+                  CollisionTail.collisionConstant N * Inhomogeneous.h E.rate x *
+                    (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))| ≤
+              K * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N)) * (E.scales C).psiG t
+'CollisionTail.Spatial.theorem_1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.theorem_1_13 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∃ T₀ K,
+      0 < K ∧
+        ∀ t > T₀,
+          0 < (E.scales C).sigma t ∧
+            |Mixed.survivalProbability E.toMixed 0 t x -
+                  CollisionTail.collisionConstant N * Inhomogeneous.h E.rate x *
+                    (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))| ≤
+              K * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N)) * (E.scales C).psiG t
+'CollisionTail.Discrete.theorem_1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.theorem_1_13_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∃ T₀ K,
+      0 < K ∧
+        ∀ t > T₀,
+          |PureBirth.survivalProbability E.toPureBirth t x -
+                CollisionTail.collisionConstant N * Inhomogeneous.h E.rate x *
+                  (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))| ≤
+            K * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N)) * (E.scales C).psiG t
+'CollisionTail.Spatial.theorem_1_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.theorem_1_13_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∃ T₀ K,
+      0 < K ∧
+        ∀ t > T₀,
+          |Mixed.survivalProbability E.toMixed 0 t x -
+                CollisionTail.collisionConstant N * Inhomogeneous.h E.rate x *
+                  (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N))| ≤
+            K * (E.scales C).sigma t ^ (-↑(CollisionTail.collisionDegree N)) * (E.scales C).psiG t
+'CollisionTail.Discrete.theorem_1_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.goeExpectation_eq_paper : ∀ {N : ℕ} (F : EuclideanSpace ℝ (Fin N) → ℝ),
+  CollisionTail.goeExpectation F =
+    (↑N.factorial / (2 * Real.pi) ^ (↑N / 2) * ∏ i, Real.Gamma (3 / 2) / Real.Gamma (1 + ↑(↑i + 1) / 2)) *
+      ∫ (u : EuclideanSpace ℝ (Fin N)) in CollisionTail.realChamber N,
+        F u * CollisionTail.vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)
+'CollisionTail.goeExpectation_eq_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.KarlinMcGregorModel.proposition_4_2_with : ∀ {T : Type} [inst : SemilatticeSup T] [inst_1 : Nonempty T]
+  [NoMaxOrder T] (M : CollisionTail.KarlinMcGregorModel T) {N : ℕ} (V : T → (Fin N → ℕ) → EuclideanSpace ℝ (Fin N)),
+  (∀ᶠ (t : T) in Filter.atTop,
+      ∀ (y : Fin N → ℕ),
+        (∀ (i : Fin N), M.scales.inWindow t (y i)) →
+          V t y = CollisionTail.stationaryVector M.scales M.family.phase t y) →
+    ∀ (x : Fin N → ℕ),
+      StrictMono x →
+        ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+          0 ≤ B →
+            (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+              LipschitzWith L F →
+                ∃ T₀ K,
+                  0 < K ∧
+                    ∀ t > T₀,
+                      0 < M.killedMass t x ∧
+                        |M.conditionedExpectationReal V t x F - CollisionTail.goeExpectation F| ≤ K * M.scales.psiG t
+'CollisionTail.KarlinMcGregorModel.proposition_4_2_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_4_2 : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  0 < PureBirth.survivalProbability E.toPureBirth t x ∧
+                    |(E.karlinMcGregorModel C).conditionedExpectationReal (E.paperStationaryVector C) t x F -
+                          CollisionTail.goeExpectation F| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Spatial.proposition_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_4_2 : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  0 < Mixed.survivalProbability E.toMixed 0 t x ∧
+                    |(E.karlinMcGregorModel C).conditionedExpectationReal (E.paperStationaryVector C) t x F -
+                          CollisionTail.goeExpectation F| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Discrete.proposition_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.KarlinMcGregorModel.conditionedEndpointMeasure_eq_cond_map : ∀ {T : Type} [inst : SemilatticeSup T]
+  [inst_1 : Nonempty T] (M : CollisionTail.KarlinMcGregorModel T) {N : ℕ} (t : T) (x : Fin N → ℕ) {Ω : Type u_1}
+  [inst_2 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (X : Ω → Fin N → ℕ) (S : Set Ω),
+  Measurable X →
+    μ S = ENNReal.ofReal (M.killedMass t x) →
+      (∀ (y : Fin N → ℕ), μ (S ∩ X ⁻¹' {y}) = ENNReal.ofReal (M.killed t x y)) →
+        M.conditionedEndpointMeasure t x = MeasureTheory.Measure.map X μ[|S]
+'CollisionTail.KarlinMcGregorModel.conditionedEndpointMeasure_eq_cond_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionTail.Spatial.proposition_4_2_probability : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate)
+  {N : ℕ} (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  MeasureTheory.IsProbabilityMeasure ((E.karlinMcGregorModel C).conditionedEndpointMeasure t x) ∧
+                    |∫ (y : Fin N → ℕ),
+                            F
+                              (E.paperStationaryVector C t
+                                y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                          ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.goeMeasure N| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Spatial.proposition_4_2_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_4_2_probability : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate)
+  {N : ℕ} (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  MeasureTheory.IsProbabilityMeasure ((E.karlinMcGregorModel C).conditionedEndpointMeasure t x) ∧
+                    |∫ (y : Fin N → ℕ),
+                            F
+                              (E.paperStationaryVector C t
+                                y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                          ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.goeMeasure N| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Discrete.proposition_4_2_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.proposition_4_2_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  |∫ (y : Fin N → ℕ),
+                          F (E.paperStationaryVector C t y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                        (↑N.factorial / (2 * Real.pi) ^ (↑N / 2) *
+                            ∏ i, Real.Gamma (3 / 2) / Real.Gamma (1 + ↑(↑i + 1) / 2)) *
+                          ∫ (u : EuclideanSpace ℝ (Fin N)) in CollisionTail.realChamber N,
+                            F u * CollisionTail.vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                    K * (E.scales C).psiG t
+'CollisionTail.Spatial.proposition_4_2_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.proposition_4_2_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  |∫ (y : Fin N → ℕ),
+                          F (E.paperStationaryVector C t y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                        (↑N.factorial / (2 * Real.pi) ^ (↑N / 2) *
+                            ∏ i, Real.Gamma (3 / 2) / Real.Gamma (1 + ↑(↑i + 1) / 2)) *
+                          ∫ (u : EuclideanSpace ℝ (Fin N)) in CollisionTail.realChamber N,
+                            F u * CollisionTail.vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                    K * (E.scales C).psiG t
+'CollisionTail.Discrete.proposition_4_2_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Spatial.theorem_1_20_ae : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Spatial)
+  (C : CollisionTail.Cesaro E.rate) {N : ℕ} (x : Fin N → ℕ) (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (X : NNReal → Ω → Fin N → ℕ),
+  (∀ (i : Fin N), CollisionTail.HasEndpointLaws μ (fun t ω => X t ω i) fun t => PureBirth.law E.toPureBirth t (x i)) →
+    (∀ (i : Fin N), CollisionTail.HasUnitBirthTransitions E μ fun t ω => X t ω i) →
+      (∀ (i : Fin N), ∀ᵐ (ω : Ω) ∂μ, Monotone fun t => X t ω i) →
+        ∀ᵐ (ω : Ω) ∂μ, ∃ T₀, ∀ t ≥ T₀, ∀ (i : Fin N), E.uniquePaperStationaryPoint t (X t ω i)
+'CollisionTail.Spatial.theorem_1_20_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Discrete.theorem_1_20_ae : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Discrete)
+  (C : CollisionTail.Cesaro E.rate) {N : ℕ} (x : Fin N → ℕ) (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (X : ℕ → Ω → Fin N → ℕ),
+  (∀ (i : Fin N),
+      CollisionTail.HasEndpointLaws μ (fun t ω => X t ω i) fun t => (Mixed.endpointLaw E.toMixed 0 t (x i)).toMeasure) →
+    ∀ᵐ (ω : Ω) ∂μ, ∃ T₀, ∀ t ≥ T₀, ∀ (i : Fin N), E.uniquePaperStationaryPoint t (X t ω i)
+'CollisionTail.Discrete.theorem_1_20_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.theorem_1_20_free : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ) (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+  0 ≤ B →
+    (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+      LipschitzWith L F →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              |∫ (y : Fin N → ℕ), F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                    ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.standardGaussianMeasure N| ≤
+                K * (E.scales C).psiG t
+'CollisionTail.Spatial.theorem_1_20_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.theorem_1_20_free_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ) (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+  0 ≤ B →
+    (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+      LipschitzWith L F →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              |∫ (y : Fin N → ℕ), F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                    1 / (2 * Real.pi) ^ (↑N / 2) * ∫ (u : EuclideanSpace ℝ (Fin N)), F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                K * (E.scales C).psiG t
+'CollisionTail.Spatial.theorem_1_20_free_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.theorem_1_20_free : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ) (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+  0 ≤ B →
+    (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+      LipschitzWith L F →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              |∫ (y : Fin N → ℕ), F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                    ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.standardGaussianMeasure N| ≤
+                K * (E.scales C).psiG t
+'CollisionTail.Discrete.theorem_1_20_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.theorem_1_20_free_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate)
+  {N : ℕ} (x : Fin N → ℕ) (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+  0 ≤ B →
+    (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+      LipschitzWith L F →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              |∫ (y : Fin N → ℕ), F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                    1 / (2 * Real.pi) ^ (↑N / 2) * ∫ (u : EuclideanSpace ℝ (Fin N)), F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                K * (E.scales C).psiG t
+'CollisionTail.Discrete.theorem_1_20_free_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Spatial.theorem_1_20_paper : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Spatial)
+  (C : CollisionTail.Cesaro E.rate) {N : ℕ} (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (X : NNReal → Ω → Fin N → ℕ),
+      (∀ (i : Fin N),
+          CollisionTail.HasEndpointLaws μ (fun t ω => X t ω i) fun t => PureBirth.law E.toPureBirth t (x i)) →
+        (∀ (i : Fin N), CollisionTail.HasUnitBirthTransitions E μ fun t ω => X t ω i) →
+          (∀ (i : Fin N), ∀ᵐ (ω : Ω) ∂μ, Monotone fun t => X t ω i) →
+            ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+              0 ≤ B →
+                (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+                  LipschitzWith L F →
+                    μ {ω | ∃ T₀, ∀ t ≥ T₀, ∀ (i : Fin N), E.uniquePaperStationaryPoint t (X t ω i)} = 1 ∧
+                      (∃ T₀ K,
+                          0 < K ∧
+                            ∀ t > T₀,
+                              |∫ (y : Fin N → ℕ),
+                                      F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                                    1 / (2 * Real.pi) ^ (↑N / 2) *
+                                      ∫ (u : EuclideanSpace ℝ (Fin N)), F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                                K * (E.scales C).psiG t) ∧
+                        ∃ T₀ K,
+                          0 < K ∧
+                            ∀ t > T₀,
+                              |∫ (y : Fin N → ℕ),
+                                      F
+                                        (E.paperStationaryVector C t
+                                          y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                                    (↑N.factorial / (2 * Real.pi) ^ (↑N / 2) *
+                                        ∏ i, Real.Gamma (3 / 2) / Real.Gamma (1 + ↑(↑i + 1) / 2)) *
+                                      ∫ (u : EuclideanSpace ℝ (Fin N)) in CollisionTail.realChamber N,
+                                        F u * CollisionTail.vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                                K * (E.scales C).psiG t
+'CollisionTail.Spatial.theorem_1_20_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionTail.Discrete.theorem_1_20_paper : ∀ {Ω : Type} [inst : MeasurableSpace Ω] (E : CollisionTail.Discrete)
+  (C : CollisionTail.Cesaro E.rate) {N : ℕ} (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (X : ℕ → Ω → Fin N → ℕ),
+      (∀ (i : Fin N),
+          CollisionTail.HasEndpointLaws μ (fun t ω => X t ω i) fun t =>
+            (Mixed.endpointLaw E.toMixed 0 t (x i)).toMeasure) →
+        ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+          0 ≤ B →
+            (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+              LipschitzWith L F →
+                μ {ω | ∃ T₀, ∀ t ≥ T₀, ∀ (i : Fin N), E.uniquePaperStationaryPoint t (X t ω i)} = 1 ∧
+                  (∃ T₀ K,
+                      0 < K ∧
+                        ∀ t > T₀,
+                          |∫ (y : Fin N → ℕ), F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                                1 / (2 * Real.pi) ^ (↑N / 2) *
+                                  ∫ (u : EuclideanSpace ℝ (Fin N)), F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                            K * (E.scales C).psiG t) ∧
+                    ∃ T₀ K,
+                      0 < K ∧
+                        ∀ t > T₀,
+                          |∫ (y : Fin N → ℕ),
+                                  F
+                                    (E.paperStationaryVector C t
+                                      y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                                (↑N.factorial / (2 * Real.pi) ^ (↑N / 2) *
+                                    ∏ i, Real.Gamma (3 / 2) / Real.Gamma (1 + ↑(↑i + 1) / 2)) *
+                                  ∫ (u : EuclideanSpace ℝ (Fin N)) in CollisionTail.realChamber N,
+                                    F u * CollisionTail.vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                            K * (E.scales C).psiG t
+'CollisionTail.Discrete.theorem_1_20_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.corollary_1_21_free : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ) (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+  0 ≤ B →
+    (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+      LipschitzWith L F →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              |∫ (y : Fin N → ℕ), F (E.reciprocalVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                    ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.standardGaussianMeasure N| ≤
+                K * (E.scales C).psiG t
+'CollisionTail.Spatial.corollary_1_21_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.corollary_1_21_conditioned : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate)
+  {N : ℕ} (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  MeasureTheory.IsProbabilityMeasure ((E.karlinMcGregorModel C).conditionedEndpointMeasure t x) ∧
+                    |∫ (y : Fin N → ℕ),
+                            F (E.reciprocalVector C t y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                          ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.goeMeasure N| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Spatial.corollary_1_21_conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.corollary_1_21_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            (∃ T₀ K,
+                0 < K ∧
+                  ∀ t > T₀,
+                    |∫ (y : Fin N → ℕ), F (E.reciprocalVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                          1 / (2 * Real.pi) ^ (↑N / 2) *
+                            ∫ (u : EuclideanSpace ℝ (Fin N)), F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                      K * (E.scales C).psiG t) ∧
+              ∃ T₀ K,
+                0 < K ∧
+                  ∀ t > T₀,
+                    |∫ (y : Fin N → ℕ),
+                            F (E.reciprocalVector C t y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                          (↑N.factorial / (2 * Real.pi) ^ (↑N / 2) *
+                              ∏ i, Real.Gamma (3 / 2) / Real.Gamma (1 + ↑(↑i + 1) / 2)) *
+                            ∫ (u : EuclideanSpace ℝ (Fin N)) in CollisionTail.realChamber N,
+                              F u * CollisionTail.vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Spatial.corollary_1_21_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.corollary_1_21_free : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ) (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+  0 ≤ B →
+    (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+      LipschitzWith L F →
+        ∃ T₀ K,
+          0 < K ∧
+            ∀ t > T₀,
+              |∫ (y : Fin N → ℕ), F (E.reciprocalVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                    ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.standardGaussianMeasure N| ≤
+                K * (E.scales C).psiG t
+'CollisionTail.Discrete.corollary_1_21_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.corollary_1_21_conditioned : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate)
+  {N : ℕ} (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            ∃ T₀ K,
+              0 < K ∧
+                ∀ t > T₀,
+                  MeasureTheory.IsProbabilityMeasure ((E.karlinMcGregorModel C).conditionedEndpointMeasure t x) ∧
+                    |∫ (y : Fin N → ℕ),
+                            F (E.reciprocalVector C t y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                          ∫ (u : EuclideanSpace ℝ (Fin N)), F u ∂CollisionTail.goeMeasure N| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Discrete.corollary_1_21_conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.corollary_1_21_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ (F : EuclideanSpace ℝ (Fin N) → ℝ) (B : ℝ) (L : NNReal),
+      0 ≤ B →
+        (∀ (u : EuclideanSpace ℝ (Fin N)), ‖F u‖ ≤ B) →
+          LipschitzWith L F →
+            (∃ T₀ K,
+                0 < K ∧
+                  ∀ t > T₀,
+                    |∫ (y : Fin N → ℕ), F (E.reciprocalVector C t y) ∂(E.gaussianModel C).productLaw t x -
+                          1 / (2 * Real.pi) ^ (↑N / 2) *
+                            ∫ (u : EuclideanSpace ℝ (Fin N)), F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                      K * (E.scales C).psiG t) ∧
+              ∃ T₀ K,
+                0 < K ∧
+                  ∀ t > T₀,
+                    |∫ (y : Fin N → ℕ),
+                            F (E.reciprocalVector C t y) ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x -
+                          (↑N.factorial / (2 * Real.pi) ^ (↑N / 2) *
+                              ∏ i, Real.Gamma (3 / 2) / Real.Gamma (1 + ↑(↑i + 1) / 2)) *
+                            ∫ (u : EuclideanSpace ℝ (Fin N)) in CollisionTail.realChamber N,
+                              F u * CollisionTail.vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤
+                      K * (E.scales C).psiG t
+'CollisionTail.Discrete.corollary_1_21_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.lemma_4_1_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate),
+  ∃ K, 0 < K ∧ ∀ (r : NNReal), CollisionTail.ShiftedScaleComparison (E.scales C) (E.shiftedScales C r) (K * (1 + ↑r))
+'CollisionTail.Spatial.lemma_4_1_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.lemma_4_1_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate),
+  ∃ K, 0 < K ∧ ∀ (r : ℕ), CollisionTail.ShiftedScaleComparison (E.scales C) (E.shiftedScales C r) (K * (1 + ↑r))
+'CollisionTail.Discrete.lemma_4_1_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.survival_ratio_tendsto : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (r : NNReal) (x y : Fin N → ℕ),
+  StrictMono x →
+    StrictMono y →
+      Filter.Tendsto
+        (fun s =>
+          PureBirth.survivalProbability E.toPureBirth (s - r) y / PureBirth.survivalProbability E.toPureBirth s x)
+        Filter.atTop (nhds (Inhomogeneous.h E.rate y / Inhomogeneous.h E.rate x))
+'CollisionTail.Spatial.survival_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.survival_ratio_tendsto : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (r : ℕ) (x y : Fin N → ℕ),
+  StrictMono x →
+    StrictMono y →
+      Filter.Tendsto
+        (fun s => Mixed.survivalProbability E.toMixed r (s - r) y / Mixed.survivalProbability E.toMixed 0 s x)
+        Filter.atTop (nhds (Inhomogeneous.h E.rate y / Inhomogeneous.h E.rate x))
+'CollisionTail.Discrete.survival_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.exact_saddle_local_limit : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate)
+  (x : ℕ),
+  ∃ T₀ K,
+    0 < K ∧
+      ∀ t > T₀,
+        ∀ (m : ℕ),
+          (E.scales C).inWindow t m →
+            ‖↑(PureBirth.kernel E.toPureBirth t x m) -
+                  Inhomogeneous.rho E.rate x ↑(CollisionTail.saddle (E.phase t m)) *
+                    (E.decouplingModel C).leading t m‖ ≤
+              K / (E.scales C).sigma t ^ 2
+'CollisionTail.Spatial.exact_saddle_local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.corollary_2_13_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) (x : ℕ),
+  ∃ T₀ K,
+    0 < K ∧
+      ∀ t > T₀,
+        ∀ (m : ℕ),
+          (E.scales C).inWindow t m →
+            E.uniquePaperStationaryPoint t m ∧
+              E.paperStationaryPoint t m = ↑(CollisionTail.saddle (E.phase t m)) ∧
+                |PureBirth.kernel E.toPureBirth t x m -
+                      CollisionTail.realRho E.rate x (E.paperStationaryPoint t m).re /
+                          (E.rate m * √(2 * Real.pi) * (E.scales C).sigma t) *
+                        Real.exp (-(-(E.scales C).sigma t * (E.paperStationaryPoint t m).re) ^ 2 / 2)| ≤
+                  K * √((E.scales C).gamma t) / (E.scales C).sigma t
+'CollisionTail.Spatial.corollary_2_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.exact_saddle_local_limit : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate)
+  (x : ℕ),
+  ∃ T₀ K,
+    0 < K ∧
+      ∀ t > T₀,
+        ∀ (m : ℕ),
+          (E.scales C).inWindow t m →
+            ‖↑(Mixed.kernel E.toMixed 0 t x m) -
+                  Inhomogeneous.rho E.rate x ↑(CollisionTail.saddle (E.phase t m)) *
+                    (E.decouplingModel C).leading t m‖ ≤
+              K / (E.scales C).sigma t ^ 2
+'CollisionTail.Discrete.exact_saddle_local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.corollary_2_13_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) (x : ℕ),
+  ∃ T₀ K,
+    0 < K ∧
+      ∀ t > T₀,
+        ∀ (m : ℕ),
+          (E.scales C).inWindow t m →
+            E.uniquePaperStationaryPoint t m ∧
+              E.paperStationaryPoint t m = ↑(CollisionTail.saddle (E.phase t m)) ∧
+                |Mixed.kernel E.toMixed 0 t x m -
+                      CollisionTail.realRho E.rate x (E.paperStationaryPoint t m).re /
+                          (E.rate m * √(2 * Real.pi) * (E.scales C).sigma t) *
+                        Real.exp (-(-(E.scales C).sigma t * (E.paperStationaryPoint t m).re) ^ 2 / 2)| ≤
+                  K * √((E.scales C).gamma t) / (E.scales C).sigma t
+'CollisionTail.Discrete.corollary_2_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Discrete.corollary_1_14_paper : ∀ (E : CollisionTail.Discrete) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (T : ℕ) (x : Fin N → ℕ) (hx : StrictMono x) [inst : MeasurableSpace (Bernoulli.History (Fin N → ℕ) T)]
+  [MeasurableSingletonClass (Bernoulli.History (Fin N → ℕ) T)] (F : Bernoulli.History (Fin N → ℕ) T → ℝ) (B : ℝ),
+  (∀ (p : Bernoulli.History (Fin N → ℕ) T), |F p| ≤ B) →
+    ∫ (p : Bernoulli.History (Fin N → ℕ) T), F p ∂(E.doobPathLaw 0 T x hx).toMeasure =
+        ∫ (p : Bernoulli.History (Mixed.Config N) T),
+          if WeightedPaths.Survives StrictMono (Mixed.SurvivesStep E.toMixed) id 0 x p then
+            Inhomogeneous.h E.rate (WeightedPaths.endpoint id x p) / Inhomogeneous.h E.rate x * F p
+          else 0 ∂(Mixed.jointPathLaw E.toMixed 0 T x).toMeasure ∧
+      Filter.Tendsto
+        (fun s => ∫ (p : Bernoulli.History (Fin N → ℕ) T), F p ∂(E.conditionedPrefixLaw 0 T (s - T) x hx).toMeasure)
+        Filter.atTop (nhds (∫ (p : Bernoulli.History (Fin N → ℕ) T), F p ∂(E.doobPathLaw 0 T x hx).toMeasure))
+'CollisionTail.Discrete.corollary_1_14_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionTail.Spatial.corollary_1_14_paper : ∀ (E : CollisionTail.Spatial) (C : CollisionTail.Cesaro E.rate) {N : ℕ}
+  (T : NNReal) (x : Fin N → ℕ),
+  StrictMono x →
+    ∀ {Ω : Type u_1} {Ξ : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Ξ]
+      (P : E.ConditioningRealization T x Ω Ξ) (F : Ω → ℝ),
+      Measurable F →
+        ∀ (B : ℝ),
+          (∀ (ω : Ω), |F ω| ≤ B) →
+            MeasureTheory.IsProbabilityMeasure P.doobMeasure ∧
+              ∫ (ω : Ω), F ω ∂P.doobMeasure =
+                  ∫ (ω : Ω),
+                    if ω ∈ P.survives then Inhomogeneous.h E.rate (P.endpoint ω) / Inhomogeneous.h E.rate x * F ω
+                    else 0 ∂P.law ∧
+                Filter.Tendsto (fun s => ∫ (ω : Ω), F ω ∂P.conditionedLaw s) Filter.atTop
+                  (nhds (∫ (ω : Ω), F ω ∂P.doobMeasure))
+'CollisionTail.Spatial.corollary_1_14_paper' depends on axioms: [propext, Classical.choice, Quot.sound]

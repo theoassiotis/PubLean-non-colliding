@@ -1,0 +1,611 @@
+✔ [3709/3839] Built Bernoulli.Spatial (3.8s)
+✔ [6370/6415] Built Bernoulli.Single (6.2s)
+✔ [6372/6415] Built Bernoulli.Geometric (6.2s)
+✔ [6774/6833] Built Bernoulli.Noncollision (3.6s)
+✔ [6805/6833] Built Bernoulli.FinitePaths (2.9s)
+✔ [7348/7379] Built Bernoulli.GeometricProbability (2.1s)
+✔ [7355/7385] Built Bernoulli.PathProbability (2.3s)
+✔ [7360/7389] Built Bernoulli.GeometricNoncollision (2.9s)
+✔ [7366/7389] Built Bernoulli.PathEigenfunction (2.0s)
+✔ [7367/7409] Built Bernoulli.FiniteCauchyBinet (2.2s)
+✔ [7526/7595] Built Bernoulli.MixedStep (2.5s)
+✔ [7539/7597] Built Bernoulli.CharacteristicPolynomial (2.6s)
+✔ [7546/7605] Built Bernoulli.MixedPaths (2.4s)
+✔ [7558/7667] Built Bernoulli.HarmonicPositivity (2.5s)
+✔ [7604/7711] Built Bernoulli.MixedNoncollision (2.4s)
+✔ [7605/7711] Built Bernoulli.PrefixBounds (2.4s)
+✔ [7606/7711] Built Bernoulli.LogPhase (4.6s)
+✔ [7617/7711] Built Bernoulli.StationarySelection (1.6s)
+✔ [7627/7731] Built Bernoulli.QuantitativeRoot (4.1s)
+✔ [7633/7739] Built Bernoulli.MixedProbability (1.9s)
+✔ [7644/7739] Built Bernoulli.ContourPoles (2.3s)
+✔ [7645/7739] Built Bernoulli.CurveIntegral (2.2s)
+✔ [7646/7817] Built Bernoulli.MixedEndpointProbability (2.2s)
+✔ [7657/7817] Built Bernoulli.MixedEigenfunctionRows (2.9s)
+✔ [7658/7817] Built Bernoulli.LocalCorrection (2.7s)
+✔ [7659/7817] Built Bernoulli.ContourKernel (3.3s)
+✔ [7661/7817] Built Bernoulli.HalfplaneDisk (3.8s)
+✔ [7667/7817] Built Bernoulli.CurvePoles (2.3s)
+✔ [7675/7817] Built Bernoulli.PrefactorTaylor (2.1s)
+✔ [7676/7817] Built Bernoulli.MixedEigenfunction (2.3s)
+✔ [7678/7817] Built Bernoulli.ContourSeries (2.0s)
+✔ [7681/7817] Built Bernoulli.LocalCorrectionBounds (3.3s)
+✔ [7683/7825] Built Bernoulli.CircleCurve (1.8s)
+✔ [7687/7825] Built Bernoulli.CurveComparison (1.8s)
+✔ [7688/7825] Built Bernoulli.ContourRows (2.1s)
+✔ [7693/7833] Built Bernoulli.ContinuousTime (2.0s)
+✔ [7699/7833] Built Bernoulli.TwoPieceCurve (2.5s)
+✔ [7700/7841] Built Bernoulli.CurveKernel (2.4s)
+✔ [7706/7841] Built Bernoulli.MixedContour (3.5s)
+✔ [7707/7905] Built Bernoulli.AsymptoticEnvironment (2.1s)
+✔ [7720/7987] Built Bernoulli.PureBirthSemigroup (3.6s)
+✔ [7727/7987] Built Bernoulli.DeterministicScales (6.7s)
+✔ [7728/7987] Built Bernoulli.DescentCurve (4.4s)
+✔ [7729/7987] Built Bernoulli.PureBirthContour (3.6s)
+✔ [7730/7989] Built Bernoulli.FiniteSemigroup (3.2s)
+✔ [7741/7989] Built Bernoulli.PureBirthPaths (2.6s)
+✔ [7742/7989] Built Bernoulli.ScaleRegimes (3.9s)
+✔ [7743/7989] Built Bernoulli.CompactDescent (2.3s)
+✔ [7744/7989] Built Bernoulli.LocalDescentEstimate (4.7s)
+✔ [7745/7989] Built Bernoulli.AdmissibleContours (2.7s)
+✔ [7747/7989] Built Bernoulli.ProductSemigroup (2.8s)
+✔ [7758/7989] Built Bernoulli.MinorSemigroup (2.7s)
+✔ [7759/7989] Built Bernoulli.GaussianMoments (2.5s)
+✔ [7760/7989] Built Bernoulli.PureBirthTimes (1.9s)
+✔ [7761/7989] Built Bernoulli.PhaseScaleBounds (5.9s)
+✔ [7765/7995] Built Bernoulli.LocalDescentCurve (6.7s)
+✔ [7769/7995] Built Bernoulli.GeneralContours (2.6s)
+✔ [7770/7995] Built Bernoulli.PureBirthMinor (2.3s)
+✔ [7773/8009] Built Bernoulli.PhaseFunctions (2.7s)
+✔ [7778/8009] Built Bernoulli.PureBirthKilled (3.1s)
+✔ [7779/8009] Built Bernoulli.SaddleTaylor (4.4s)
+✔ [7781/8011] Built Bernoulli.DescentCircleGeometry (2.8s)
+✔ [7791/8011] Built Bernoulli.PhaseProperties (4.0s)
+✔ [7792/8011] Built Bernoulli.SurvivalMass (3.1s)
+✔ [7793/8011] Built Bernoulli.PureBirthIndependence (3.1s)
+✔ [7797/8015] Built Bernoulli.GaussianPointwise (3.8s)
+✔ [7803/8015] Built Bernoulli.DescentLogNorm (2.0s)
+✔ [7804/8021] Built Bernoulli.NewtonScale (4.3s)
+✔ [7806/8021] Built Bernoulli.PhaseRegimes (3.2s)
+✔ [7810/8021] Built Bernoulli.GaussianTail (2.5s)
+✔ [7816/8021] Built Bernoulli.GaussianPrefactor (3.4s)
+✔ [7817/8029] Built Bernoulli.CircleDescent (2.2s)
+✔ [7820/8135] Built Bernoulli.PhaseExponential (2.3s)
+✔ [7829/8135] Built Bernoulli.StationaryPoint (4.7s)
+✔ [7830/8135] Built Bernoulli.LocalGaussianIntegral (3.5s)
+✔ [7834/8135] Built Bernoulli.DescentCircleRegimes (3.5s)
+✔ [7835/8135] Built Bernoulli.DeterminantSymmetrization (2.3s)
+✔ [7836/8135] Built Bernoulli.DerivativeTaylor (2.1s)
+✔ [7847/8137] Built Bernoulli.BoundedTupleSum (1.9s)
+✔ [7849/8137] Built Bernoulli.KilledDomination (2.5s)
+✔ [7850/8137] Built Bernoulli.StationaryRegimes (1.9s)
+✔ [7856/8147] Built Bernoulli.DeterminantNormalization (1.8s)
+✔ [7862/8147] Built Bernoulli.StationaryDescentCircle (1.9s)
+✔ [7866/8163] Built Bernoulli.Lemma39 (2.6s)
+✔ [7872/8165] Built Bernoulli.LocalDescentProperties (10s)
+✔ [7882/8165] Built Bernoulli.LeadingIndexFamilies (2.5s)
+✔ [7883/8165] Built Bernoulli.LocalDescentRegimes (2.1s)
+✔ [7893/8169] Built Bernoulli.SaddleProperties (4.4s)
+✔ [7895/8171] Built Bernoulli.LeadingVandermonde (2.1s)
+✔ [7901/8183] Built Bernoulli.SpliceGeometry (4.3s)
+✔ [7908/8183] Built Bernoulli.LocalContourMoments (2.6s)
+✔ [7909/8183] Built Bernoulli.SpliceSegments (2.5s)
+✔ [7916/8185] Built Bernoulli.SplicePatch (2.4s)
+✔ [7922/8197] Built Bernoulli.SpliceWinding (3.0s)
+✔ [7929/8199] Built Bernoulli.SpliceInjective (3.0s)
+✔ [7934/8199] Built Bernoulli.ContourSizeBounds (3.7s)
+✔ [7936/8362] Built Bernoulli.SpliceTrace (5.9s)
+✔ [7948/8362] Built Bernoulli.SpliceDescent (3.6s)
+✔ [7950/8362] Built Bernoulli.ConditionalRatioEstimate (2.2s)
+✔ [7957/8362] Built Bernoulli.CountableCauchyBinet (2.1s)
+✔ [7966/8362] Built Bernoulli.HarmonicPathSum (2.3s)
+✔ [7968/8362] Built Bernoulli.SpliceAnalyticData (2.3s)
+✔ [7977/8362] Built Bernoulli.HistoryConcatenation (2.6s)
+✔ [7988/8362] Built Bernoulli.SurvivalPrefix (2.0s)
+✔ [7990/8362] Built Bernoulli.GrassmannMatrix (2.7s)
+✔ [7992/8362] Built Bernoulli.SpliceBounds (8.4s)
+✔ [7994/8362] Built Bernoulli.GrassmannIntegration (3.9s)
+✔ [7996/8362] Built Bernoulli.SpliceCertificate (3.8s)
+✔ [7998/8362] Built Bernoulli.GrassmannVolume (2.6s)
+✔ [8000/8362] Built Bernoulli.GrassmannDividedPowers (2.6s)
+✔ [8001/8362] Built Bernoulli.SpliceRegimes (2.3s)
+✔ [8004/8362] Built Bernoulli.NilpotentPairPowers (2.2s)
+✔ [8005/8362] Built Bernoulli.GrassmannOrderedIntegrals (3.1s)
+✔ [8006/8362] Built Bernoulli.GlobalPhaseWeight (2.3s)
+✔ [8010/8362] Built Bernoulli.EndpointReduction (2.7s)
+✔ [8012/8362] Built Bernoulli.OrderedChamberIntegral (2.0s)
+✔ [8014/8362] Built Bernoulli.EndpointEnvelope (2.5s)
+✔ [8016/8362] Built Bernoulli.SpliceEndpointReduction (2.5s)
+✔ [8018/8362] Built Bernoulli.DeBruijnIntegral (3.8s)
+✔ [8020/8362] Built Bernoulli.EndpointRegimes (2.2s)
+✔ [8022/8362] Built Bernoulli.SaddleCutoff (3.4s)
+✔ [8024/8362] Built Bernoulli.SaddleRegimes (2.2s)
+✔ [8026/8362] Built Bernoulli.ComplementDecay (2.8s)
+✔ [8028/8362] Built Bernoulli.LocalMomentEstimates (2.0s)
+✔ [8029/8362] Built Bernoulli.ContourDecomposition (2.6s)
+✔ [8032/8362] Built Bernoulli.SpliceComplementParameters (3.3s)
+✔ [8034/8362] Built Bernoulli.SpliceKernelDecomposition (2.6s)
+✔ [8036/8362] Built Bernoulli.DecouplingGeometry (2.8s)
+✔ [8038/8362] Built Bernoulli.SaddleAsymptotics (2.2s)
+✔ [8040/8362] Built Bernoulli.ComplementIntegralBound (2.9s)
+✔ [8042/8362] Built Bernoulli.DecouplingModel (2.4s)
+✔ [8044/8362] Built Bernoulli.DecouplingIdentities (2.4s)
+✔ [8046/8362] Built Bernoulli.Lemma39Regimes (2.4s)
+✔ [8048/8362] Built Bernoulli.MomentNormalization (2.0s)
+✔ [8050/8362] Built Bernoulli.GaussianMomentRatios (3.4s)
+✔ [8052/8362] Built Bernoulli.DecouplingEstimate (8.0s)
+✔ [8054/8362] Built Bernoulli.CurvatureReplacement (5.8s)
+✔ [8056/8362] Built Bernoulli.CurvaturePowers (2.3s)
+✔ [8058/8362] Built Bernoulli.CoefficientCurvatureEstimate (8.4s)
+✔ [8060/8362] Built Bernoulli.CoefficientEstimates (4.9s)
+✔ [8062/8362] Built Bernoulli.Proposition211 (3.0s)
+✔ [8064/8362] Built Bernoulli.RhoMarkov (2.7s)
+✔ [8066/8362] Built Bernoulli.LocalizationScales (3.6s)
+✔ [8068/8362] Built Bernoulli.LocalizationBoundaries (4.4s)
+✔ [8070/8362] Built Bernoulli.LocalizationTaylor (3.2s)
+✔ [8072/8362] Built Bernoulli.LocalizationModel (2.3s)
+✔ [8074/8362] Built Bernoulli.LocalizationChernoff (1.9s)
+✔ [8076/8362] Built Bernoulli.LocalizationPhaseDecay (2.3s)
+✔ [8078/8362] Built Bernoulli.LocalizationEvents (3.4s)
+✔ [8080/8362] Built Bernoulli.Proposition32 (1.9s)
+✔ [8082/8362] Built Bernoulli.LocalizationSummability (3.9s)
+✔ [8084/8362] Built Bernoulli.PathRealization (2.1s)
+✔ [8086/8362] Built Bernoulli.PathLocalizationScales (2.7s)
+✔ [8088/8362] Built Bernoulli.UnitBirthTail (2.3s)
+✔ [8090/8362] Built Bernoulli.UnitInterpolation (6.5s)
+✔ [8092/8362] Built Bernoulli.ContinuousPathLocalization (2.2s)
+✔ [8094/8362] Built Bernoulli.Proposition33 (1.8s)
+✔ [8096/8362] Built Bernoulli.InverseRateExponential (2.9s)
+✔ [8098/8362] Built Bernoulli.SpectralMomentBound (3.6s)
+✔ [8100/8362] Built Bernoulli.InverseRateMomentModel (2.6s)
+✔ [8102/8362] Built Bernoulli.InverseRateExponentialMoment (4.2s)
+✔ [8104/8362] Built Bernoulli.InverseRateMoments (4.1s)
+✔ [8106/8362] Built Bernoulli.StationaryMomentBound (2.5s)
+✔ [8108/8362] Built Bernoulli.StationaryGlobalReality (3.1s)
+✔ [8109/8362] Built Bernoulli.StationaryOrdering (4.8s)
+✔ [8112/8362] Built Bernoulli.JointStationaryMoments (2.5s)
+✔ [8114/8362] Built Bernoulli.StationaryPaperSelection (2.5s)
+✔ [8116/8362] Built Bernoulli.Proposition36 (2.2s)
+✔ [8117/8362] Built Bernoulli.Proposition34 (2.8s)
+✔ [8120/8362] Built Bernoulli.StationaryEventualUniqueness (2.4s)
+✔ [8121/8362] Built Bernoulli.GaussianRateScales (2.3s)
+✔ [8124/8362] Built Bernoulli.CharacteristicPhase (4.7s)
+✔ [8126/8362] Built Bernoulli.CharacteristicExponential (2.9s)
+✔ [8128/8362] Built Bernoulli.CharacteristicModel (2.3s)
+✔ [8130/8362] Built Bernoulli.CharacteristicComparison (3.2s)
+✔ [8132/8362] Built Bernoulli.CharacteristicWindow (2.0s)
+✔ [8134/8362] Built Bernoulli.ImaginaryRho (2.8s)
+✔ [8136/8362] Built Bernoulli.CharacteristicSquareMoment (4.1s)
+✔ [8138/8362] Built Bernoulli.CharacteristicIntegral (3.4s)
+✔ [8140/8362] Built Bernoulli.GaussianLimitStatement (1.9s)
+✔ [8142/8362] Built Bernoulli.GaussianTestIntegrability (2.7s)
+✔ [8144/8362] Built Bernoulli.PolynomialGaussianTest (3.0s)
+✔ [8146/8362] Built Bernoulli.GaussianModel (2.0s)
+✔ [8148/8362] Built Bernoulli.ChamberVandermonde (2.9s)
+✔ [8150/8362] Built Bernoulli.GaussianShiftMoment (3.6s)
+✔ [8152/8362] Built Bernoulli.RhoOriginBound (2.4s)
+✔ [8154/8362] Built Bernoulli.GaussianWindowIntegral (6.4s)
+✔ [8156/8362] Built Bernoulli.GaussianExceptionalProbability (2.4s)
+✔ [8158/8362] Built Bernoulli.GaussianCharacteristicBound (2.9s)
+✔ [8160/8362] Built Bernoulli.GaussianCharacteristicLimit (2.1s)
+✔ [8162/8362] Built Bernoulli.GaussianGrowingScales (2.4s)
+✔ [8164/8362] Built Bernoulli.GaussianGrowingCharacteristic (2.2s)
+✔ [8166/8362] Built Bernoulli.GaussianJointCharacteristic (2.3s)
+✔ [8168/8362] Built Bernoulli.DeterminantError (2.8s)
+✔ [8170/8362] Built Bernoulli.GaussianCutoffTail (2.0s)
+✔ [8172/8362] Built Bernoulli.GaussianDensity (2.7s)
+✔ [8174/8362] Built Bernoulli.GaussianDensityCharacteristic (2.9s)
+✔ [8176/8362] Built Bernoulli.GaussianPhysicalCutoff (2.8s)
+✔ [8178/8362] Built Bernoulli.GaussianSmoothingError (2.6s)
+✔ [8180/8362] Built Bernoulli.GaussianFourierComparison (2.6s)
+✔ [8182/8362] Built Bernoulli.GaussianEndpointLaw (2.3s)
+✔ [8184/8362] Built Bernoulli.GaussianFrequencyTail (3.6s)
+✔ [8186/8362] Built Bernoulli.GaussianSmoothingKernel (3.8s)
+✔ [8188/8362] Built Bernoulli.GaussianQuantitativeSmoothing (3.9s)
+✔ [8190/8362] Built Bernoulli.GaussianExponentialTail (3.6s)
+✔ [8192/8362] Built Bernoulli.GaussianWindowLaw (2.6s)
+✔ [8194/8362] Built Bernoulli.GaussianCutoffScales (3.1s)
+✔ [8196/8362] Built Bernoulli.ScaledCoefficientLimit (2.9s)
+✔ [8198/8362] Built Bernoulli.GaussianCutoffSmoothing (3.5s)
+✔ [8200/8362] Built Bernoulli.NormalizedDeterminantExpansion (2.4s)
+✔ [8202/8362] Built Bernoulli.MinimalDeterminantSum (1.0s)
+✔ [8204/8362] Built Bernoulli.GaussianCutoffConvergence (6.4s)
+✔ [8206/8362] Built Bernoulli.NormalizedTermError (2.0s)
+✔ [8208/8362] Built Bernoulli.GaussianCutoffRemoval (2.7s)
+✔ [8210/8362] Built Bernoulli.FiniteDeterminantAsymptotics (2.0s)
+✔ [8212/8362] Built Bernoulli.Proposition35 (3.3s)
+✔ [8214/8362] Built Bernoulli.LocalDeterminantLimit (3.1s)
+✔ [8216/8362] Built Bernoulli.LocalEntryBounds (2.4s)
+✔ [8218/8362] Built Bernoulli.GaussianVandermondeLimit (2.8s)
+✔ [8220/8362] Built Bernoulli.KernelDeterminantError (2.8s)
+✔ [8222/8362] Built Bernoulli.KernelDeterminantLimit (2.7s)
+✔ [8224/8362] Built Bernoulli.KarlinMcGregorModel (2.2s)
+✔ [8226/8362] Built Bernoulli.KilledExpectation (2.3s)
+✔ [8228/8362] Built Bernoulli.WindowPolynomialMoment (3.4s)
+✔ [8230/8362] Built Bernoulli.WindowKernelComparison (3.8s)
+✔ [8232/8362] Built Bernoulli.KilledWindowTransfer (2.6s)
+✔ [8234/8362] Built Bernoulli.WindowExpectationComparison (2.7s)
+✔ [8236/8362] Built Bernoulli.KilledTailBound (3.4s)
+✔ [8238/8362] Built Bernoulli.Proposition310 (2.9s)
+✔ [8240/8362] Built Bernoulli.KilledExtensionComparison (2.9s)
+✔ [8242/8362] Built Bernoulli.Proposition310Paper (2.3s)
+✔ [8244/8362] Built Bernoulli.CollisionConstant (2.9s)
+✔ [8246/8362] Built Bernoulli.GaussianCollisionConstant (2.7s)
+✔ [8248/8362] Built Bernoulli.GaussianHankelDeterminant (3.0s)
+✔ [8249/8362] Built Bernoulli.SurvivalIntegralAsymptotics (4.3s)
+✔ [8250/8362] Built Bernoulli.GaussianCollisionTwo (4.6s)
+✔ [8254/8362] Built Bernoulli.PochhammerAugmentedDeterminant (3.0s)
+✔ [8256/8362] Built Bernoulli.GaussianSkewMoments (4.3s)
+✔ [8258/8362] Built Bernoulli.Theorem113Small (2.1s)
+✔ [8260/8362] Built Bernoulli.GaussianSkewPairing (2.6s)
+✔ [8262/8362] Built Bernoulli.WeightedGrassmannCurve (3.4s)
+✔ [8264/8362] Built Bernoulli.GaussianExteriorArea (2.5s)
+✔ [8266/8362] Built Bernoulli.GaussianParityBasis (3.1s)
+✔ [8268/8362] Built Bernoulli.PairedCreationDeterminant (2.2s)
+✔ [8270/8362] Built Bernoulli.OrderedGaussianBasis (2.4s)
+✔ [8272/8362] Built Bernoulli.PairedBlockDeterminant (2.3s)
+✔ [8274/8362] Built Bernoulli.GaussianAugmentedDeterminant (2.2s)
+✔ [8276/8362] Built Bernoulli.GaussianChamberEvaluation (2.5s)
+✔ [8278/8362] Built Bernoulli.GaussianVandermondeNormalization (2.9s)
+✔ [8280/8362] Built Bernoulli.Theorem113Paper (2.4s)
+✔ [8282/8362] Built Bernoulli.ConditionedEndpointLaw (2.4s)
+✔ [8284/8362] Built Bernoulli.GOELaw (3.1s)
+✔ [8286/8362] Built Bernoulli.ConditionalPathAtoms (2.5s)
+✔ [8288/8362] Built Bernoulli.Proposition42 (2.4s)
+✔ [8290/8362] Built Bernoulli.Proposition42Paper (2.4s)
+✔ [8292/8362] Built Bernoulli.FreeGaussianLimit (2.7s)
+✔ [8294/8362] Built Bernoulli.Theorem120Paper (2.6s)
+✔ [8296/8362] Built Bernoulli.ReciprocalCoordinates (4.7s)
+✔ [8298/8362] Built Bernoulli.CoordinateKernelTransfer (4.0s)
+✔ [8300/8362] Built Bernoulli.CoordinateLimits (3.5s)
+✔ [8302/8362] Built Bernoulli.Corollary121Paper (2.4s)
+✔ [8304/8362] Built Bernoulli.ShiftedScales (2.5s)
+✔ [8306/8362] Built Bernoulli.ScaleDifference (3.1s)
+✔ [8308/8362] Built Bernoulli.Lemma41 (3.0s)
+✔ [8310/8362] Built Bernoulli.ShiftedKernels (2.0s)
+✔ [8312/8362] Built Bernoulli.SurvivalRatio (2.3s)
+✔ [8314/8362] Built Bernoulli.PhaseHeightComparison (5.1s)
+✔ [8316/8362] Built Bernoulli.LocalPrefactorEstimate (3.1s)
+✔ [8318/8362] Built Bernoulli.ExactSaddleLocalLimit (7.1s)
+✔ [8320/8362] Built Bernoulli.GaussianLocalLimit (4.6s)
+✔ [8322/8362] Built Bernoulli.Corollary213Paper (2.4s)
+✔ [8324/8362] Built Bernoulli.HarmonicPolynomialMoments (3.7s)
+✔ [8326/8362] Built Bernoulli.OneStepHarmonicity (3.2s)
+✔ [8328/8362] Built Bernoulli.HarmonicGenerator (3.6s)
+✔ [8330/8362] Built Bernoulli.DiscreteHarmonicity (3.7s)
+✔ [8332/8362] Built Bernoulli.ScanHarmonicity (3.1s)
+✔ [8334/8362] Built Bernoulli.DiscreteDoobLaw (3.3s)
+✔ [8336/8362] Built Bernoulli.SpatialHarmonicity (2.6s)
+✔ [8337/8362] Built Bernoulli.ProbabilityMassConvergence (2.7s)
+✔ [8340/8362] Built Bernoulli.DiscreteConsistency (2.6s)
+✔ [8342/8362] Built Bernoulli.SpatialDoobLaw (2.6s)
+✔ [8344/8362] Built Bernoulli.DensityConvergence (2.6s)
+✔ [8346/8362] Built Bernoulli.DiscreteConditioning (2.8s)
+✔ [8348/8362] Built Bernoulli.SpatialConditioning (2.7s)
+✔ [8350/8362] Built Bernoulli.DiscreteConditioningLimit (2.5s)
+✔ [8352/8362] Built Bernoulli.SpatialCorollary114 (2.6s)
+✔ [8354/8362] Built Bernoulli.DiscreteCorollary114 (2.3s)
+✔ [8356/8362] Built Bernoulli.SpatialDoobConsistency (2.4s)
+✔ [8358/8362] Built Bernoulli.AxiomAudit (4.7s)
+ℹ [8360/8362] Built Bernoulli (2.6s)
+info: Bernoulli.lean:50:0: 'Bernoulli.one_step_eigenfunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:51:0: 'Bernoulli.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:52:0: 'Bernoulli.proposition_3_1_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:53:0: 'Bernoulli.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:55:0: 'Geometric.step_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:56:0: 'Geometric.eigenfunction_summable_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:57:0: 'Geometric.one_step_eigenfunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:58:0: 'Geometric.one_step_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:59:0: 'Geometric.kernel_isMarkov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:61:0: 'Geometric.one_step_karlin_mcgregor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:62:0: 'Geometric.one_step_killed_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:64:0: 'Geometric.one_step_lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:66:0: 'FiniteCauchyBinet.determinant_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:67:0: 'WeightedPaths.full_hasSum_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:68:0: 'Mixed.survives_iff_collision_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:69:0: 'Mixed.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:71:0: 'WeightedPaths.weight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:72:0: 'Mixed.lemma_3_8_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:74:0: 'WeightedPaths.observable_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:75:0: 'Mixed.rho_history_summable_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:76:0: 'Mixed.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:77:0: 'Mixed.proposition_3_1_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:79:0: 'PureBirth.generator_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:80:0: 'PureBirth.law_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:81:0: 'PureBirth.law_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:82:0: 'PureBirth.rho_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:83:0: 'PureBirth.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:84:0: 'PureBirth.kernel_eq_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:85:0: 'PureBirth.flow_hasDerivAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:86:0: 'PureBirth.generatorMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:87:0: 'PureBirth.kernel_comp_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:88:0: 'PureBirth.kernel_ceiling_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:90:0: 'FiniteSemigroup.eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:91:0: 'FiniteSemigroup.poisson_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:92:0: 'MinorSemigroup.compound_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:93:0: 'ProductSemigroup.product_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:94:0: 'PureBirth.scanStep_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:95:0: 'PureBirth.killedLaw_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:96:0: 'PureBirth.survives_iff_all_real_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:97:0: 'PureBirth.liftGenerator_eq_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:98:0: 'PureBirth.skeleton_hasSum_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:99:0: 'PureBirth.killed_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:100:0: 'PureBirth.lemma_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:101:0: 'PureBirth.lemma_3_8_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:102:0: 'PureBirth.killed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:103:0: 'PureBirth.jointLaw_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:104:0: 'PureBirth.joint_cylinder_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:106:0: 'CollisionTail.Discrete.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:107:0: 'Inhomogeneous.rhoPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:108:0: 'Inhomogeneous.rho_iteratedDeriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:109:0: 'Inhomogeneous.h_eq_derivative_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:110:0: 'Inhomogeneous.h_interlacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:111:0: 'Inhomogeneous.h_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:112:0: 'CollisionTail.ScaleData.variance_lower_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:113:0: 'CollisionTail.ScaleData.centre_sigma_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:114:0: 'CollisionTail.ScaleData.sigma_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:115:0: 'CollisionTail.ScaleData.gamma_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:116:0: 'CollisionTail.ScaleData.psiG_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:117:0: 'CollisionTail.Discrete.deterministic_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:118:0: 'CollisionTail.Spatial.deterministic_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:119:0: 'CollisionTail.Discrete.sigma_sq_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:120:0: 'CollisionTail.Spatial.sigma_sq_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:121:0: 'CollisionTail.Discrete.meanIncrement_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:122:0: 'CollisionTail.Discrete.varianceIncrement_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:123:0: 'Mixed.killed_hasSum_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:124:0: 'PureBirth.killed_hasSum_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:125:0: 'Mixed.survivalProbability_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:126:0: 'PureBirth.survivalProbability_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:128:0: 'Contour.integral_poleProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:130:0: 'Contour.kernel_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:132:0: 'Contour.kernel_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:134:0: 'Contour.kernel_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:136:0: 'Geometric.finite_rho_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:138:0: 'Mixed.contour_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:140:0: 'Mixed.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:142:0: 'Mixed.proposition_2_1_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:144:0: 'Mixed.contour_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:146:0: 'Contour.hasSum_circleIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:148:0: 'PureBirth.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:150:0: 'PureBirth.contour_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:152:0: 'CollisionTail.Bounds.contourCenter_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:154:0: 'CollisionTail.Bounds.contourRadius_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:156:0: 'CollisionTail.Bounds.interval_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:158:0: 'CollisionTail.Bounds.closedDisk_halfplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:160:0: 'CollisionTail.Discrete.denominator_ne_zero_of_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:162:0: 'CollisionTail.Discrete.proposition_2_1_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:164:0: 'CollisionTail.Discrete.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:166:0: 'CollisionTail.Spatial.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:168:0: 'Contour.ClosedCurve.integral_eq_zero_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:170:0: 'Contour.ClosedCurve.integral_eq_zero_of_differentiableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:172:0: 'Contour.compact_halfplane_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:174:0: 'Contour.ClosedCurve.integral_sub_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:176:0: 'Contour.ClosedCurve.integral_poleProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:178:0: 'Contour.ClosedCurve.integral_rational_eq_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:180:0: 'Contour.ClosedCurve.kernel_eq_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:182:0: 'Contour.circleCurve_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:184:0: 'Contour.circleCurve_windingIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:186:0: 'CollisionTail.Spatial.admissibleCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:188:0: 'CollisionTail.Discrete.proposition_2_1_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:190:0: 'CollisionTail.Discrete.proposition_2_1_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:192:0: 'CollisionTail.Spatial.proposition_2_1_contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:194:0: 'CollisionTail.Discrete.contour_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:196:0: 'CollisionTail.Spatial.contour_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:198:0: 'LogPhase.argument_slitPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:200:0: 'LogPhase.iteratedDeriv_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:202:0: 'LogPhase.jet_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:204:0: 'CollisionTail.Spatial.phase_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:206:0: 'CollisionTail.Discrete.phase_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:208:0: 'CollisionTail.Spatial.phase_iteratedDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:210:0: 'CollisionTail.Discrete.phase_iteratedDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:212:0: 'CollisionTail.ScaleData.empirical_le_gamma_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:214:0: 'CollisionTail.ScaleData.slope_bounds_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:216:0: 'CollisionTail.ScaleData.slope_window_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:218:0: 'CollisionTail.ScaleData.curvature_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:220:0: 'CollisionTail.PhaseFamily.curvature_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:222:0: 'CollisionTail.PhaseFamily.proposition_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:224:0: 'CollisionTail.Spatial.proposition_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:226:0: 'CollisionTail.Discrete.proposition_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:228:0: 'CollisionTail.Spatial.exp_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:230:0: 'CollisionTail.Discrete.exp_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:232:0: 'CollisionTail.Spatial.phaseJet_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:234:0: 'CollisionTail.Discrete.phaseJet_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:236:0: 'CollisionTail.Spatial.phaseJet_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:238:0: 'CollisionTail.Discrete.phaseJet_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:240:0: 'QuantitativeRoot.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:242:0: 'QuantitativeRoot.injectiveOn_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:244:0: 'QuantitativeRoot.root_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:246:0: 'QuantitativeRoot.exists_real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:248:0: 'LogPhase.jet_im_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:250:0: 'CollisionTail.ScaleData.curvature_positive_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:252:0: 'CollisionTail.ScaleData.newton_bound_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:254:0: 'CollisionTail.ScaleData.newtonError_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:256:0: 'Stationary.selectedZero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:258:0: 'Stationary.normalized_eq_zero_of_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:260:0: 'Stationary.least_of_unique_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:262:0: 'CollisionTail.PhaseFamily.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:264:0: 'CollisionTail.Spatial.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:266:0: 'CollisionTail.Discrete.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:268:0: 'CollisionTail.StationaryProperties.selected_small_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Bernoulli.lean:270:0: 'CollisionTail.StationaryProperties.shift_real_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:272:0: 'CollisionTail.Spatial.stationaryPoint_real_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:274:0: 'CollisionTail.Discrete.stationaryPoint_real_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:276:0: 'Descent.segment_ordConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:278:0: 'Descent.ac_le_of_deriv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:280:0: 'Descent.IsCurve.left_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:282:0: 'Descent.IsCurve.right_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:284:0: 'Descent.proposition_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:286:0: 'Descent.proposition_2_6_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:288:0: 'Descent.proposition_2_6_left_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:290:0: 'Descent.proposition_2_6_right_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:292:0: 'Descent.circle_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:294:0: 'Descent.circle_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:296:0: 'Descent.distanceSq_eq_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:298:0: 'Descent.atom_real_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:300:0: 'Descent.atom_real_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:302:0: 'Descent.phase_real_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:304:0: 'Descent.phase_real_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:306:0: 'Descent.circle_isCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:308:0: 'CollisionTail.Bounds.shift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:310:0: 'CollisionTail.Spatial.descentDomain_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:312:0: 'CollisionTail.Discrete.descentDomain_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:314:0: 'CollisionTail.Spatial.proposition_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:316:0: 'CollisionTail.Discrete.proposition_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:318:0: 'CollisionTail.Spatial.stationary_circle_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:320:0: 'CollisionTail.Discrete.stationary_circle_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:322:0: 'LocalDescent.oddOrder_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:324:0: 'LocalDescent.oddOrder_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:326:0: 'LocalDescent.oddOrder_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:328:0: 'LocalDescent.oddOrder_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:330:0: 'LocalDescent.coefficient_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:332:0: 'LocalDescent.correction_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:334:0: 'LocalDescent.correction_of_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:336:0: 'LocalDescent.curve_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:338:0: 'LocalDescent.curve_of_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:340:0: 'LocalDescent.correction_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:342:0: 'LocalDescent.correction_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:344:0: 'LocalDescent.curve_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:346:0: 'LocalDescent.curve_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:348:0: 'LocalDescent.curve_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:350:0: 'LocalDescent.curve_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:352:0: 'LocalDescent.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:354:0: 'LocalDescent.polynomial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:356:0: 'LocalDescent.correction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:358:0: 'LocalDescent.first_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:360:0: 'LocalDescent.height_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:362:0: 'LocalDescent.height_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:364:0: 'LocalDescent.curve_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:366:0: 'LocalDescent.curve_isCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:368:0: 'CollisionTail.PhaseFamily.proposition_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:370:0: 'CollisionTail.Spatial.proposition_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:372:0: 'CollisionTail.Discrete.proposition_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:374:0: 'CollisionTail.LocalDescentProperties.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:376:0: 'Splice.center_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:378:0: 'Splice.center_of_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:380:0: 'Splice.correction_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:382:0: 'Splice.join_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:384:0: 'Splice.join_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:386:0: 'Splice.circle_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:388:0: 'Splice.patch_eq_clamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:390:0: 'Splice.patch_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:392:0: 'Splice.patch_AC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:394:0: 'Splice.scaled_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:396:0: 'Splice.curve_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:398:0: 'Splice.curve_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:400:0: 'Splice.curve_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:402:0: 'Splice.curve_isCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:404:0: 'Contour.twoPiece_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:406:0: 'Contour.affine_segment_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:408:0: 'Splice.closedCurve_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:410:0: 'Splice.blue_integral_eq_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:412:0: 'Splice.circle_full_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:414:0: 'Splice.integral_eq_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:416:0: 'Splice.closedCurve_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:418:0: 'Splice.long_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:420:0: 'Splice.trace_eq_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:422:0: 'CollisionTail.Spatial.spliceAnalyticData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:424:0: 'CollisionTail.Discrete.spliceAnalyticData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:426:0: 'CollisionTail.Bounds.spliceAngle_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:428:0: 'Splice.circle_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:430:0: 'Splice.smallAngleData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:432:0: 'Splice.circle_inv_integral_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:434:0: 'CollisionTail.SpliceAnalyticData.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:436:0: 'CollisionTail.corollary_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:438:0: 'CollisionTail.Spatial.corollary_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:440:0: 'CollisionTail.Discrete.corollary_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:442:0: 'CollisionTail.SpliceProperties.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:444:0: 'CollisionTail.SpliceCertificate.admissibleCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:446:0: 'EndpointReduction.longParams_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:448:0: 'EndpointReduction.longParams_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:450:0: 'EndpointReduction.interior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:452:0: 'EndpointReduction.closed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:454:0: 'EndpointReduction.envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:456:0: 'EndpointReduction.greatest_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:458:0: 'LogPhase.argument_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:460:0: 'CollisionTail.Spatial.exp_spatialLog_of_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:462:0: 'CollisionTail.Spatial.exp_phase_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:464:0: 'CollisionTail.Discrete.exp_temporalLog_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:466:0: 'CollisionTail.Discrete.exp_phase_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:468:0: 'CollisionTail.SpliceCertificate.rho_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:470:0: 'CollisionTail.Spatial.phaseWeight_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:472:0: 'CollisionTail.Discrete.phaseWeight_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:474:0: 'EndpointReduction.logModulus_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:476:0: 'EndpointReduction.logModulus_eq_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:478:0: 'EndpointReduction.logModulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:480:0: 'EndpointReduction.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:482:0: 'EndpointReduction.Certificate.real_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:484:0: 'CollisionTail.SpliceCertificate.interior_in_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:486:0: 'CollisionTail.SpliceCertificate.interior_in_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:488:0: 'CollisionTail.SpliceCertificate.endpoint_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:490:0: 'CollisionTail.SpliceCertificate.longTrace_in_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:492:0: 'CollisionTail.SpliceCertificate.closed_in_domain_of_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Bernoulli.lean:494:0: 'CollisionTail.Spatial.lemma_2_10_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:496:0: 'CollisionTail.Spatial.lemma_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:498:0: 'CollisionTail.Discrete.lemma_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:500:0: 'CollisionTail.Discrete.lemma_2_10_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:502:0: 'CollisionTail.Spatial.lemma_2_10_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:504:0: 'CollisionTail.Discrete.lemma_2_10_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:506:0: 'CollisionTail.Spatial.proposition_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:508:0: 'CollisionTail.Discrete.proposition_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:510:0: 'CollisionTail.Spatial.proposition_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:512:0: 'CollisionTail.Discrete.proposition_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:514:0: 'CollisionTail.Discrete.proposition_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:516:0: 'CollisionTail.Spatial.proposition_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:518:0: 'CollisionTail.Spatial.proposition_3_4_183_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:520:0: 'CollisionTail.Spatial.proposition_3_4_184_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:522:0: 'CollisionTail.Discrete.proposition_3_4_183_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:524:0: 'CollisionTail.Discrete.proposition_3_4_184_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:526:0: 'CollisionTail.GaussianModel.proposition_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:528:0: 'CollisionTail.Spatial.proposition_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:530:0: 'CollisionTail.Discrete.proposition_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:532:0: 'CollisionTail.Spatial.proposition_3_6_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:534:0: 'CollisionTail.Discrete.proposition_3_6_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:536:0: 'Inhomogeneous.lemma_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:538:0: 'CollisionTail.Spatial.lemma_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:540:0: 'CollisionTail.Discrete.lemma_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:542:0: 'CollisionTail.KarlinMcGregorModel.proposition_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:544:0: 'CollisionTail.Spatial.proposition_3_10_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:546:0: 'CollisionTail.Discrete.proposition_3_10_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:548:0: 'CollisionTail.gaussianCollisionConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:550:0: 'CollisionTail.gaussianCollisionConstant_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:552:0: 'CollisionTail.Spatial.collision_tail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:554:0: 'CollisionTail.Discrete.collision_tail_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:556:0: 'CollisionTail.Spatial.theorem_1_13_of_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:558:0: 'CollisionTail.Discrete.theorem_1_13_of_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:560:0: 'CollisionTail.gaussianCollisionConstant_eq_collisionConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Bernoulli.lean:562:0: 'CollisionTail.gaussian_vandermonde_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:564:0: 'CollisionTail.Spatial.theorem_1_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:566:0: 'CollisionTail.Discrete.theorem_1_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:568:0: 'CollisionTail.goeMeasure_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:570:0: 'CollisionTail.KarlinMcGregorModel.conditionedExpectationReal_eq_cond_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Bernoulli.lean:572:0: 'CollisionTail.Spatial.proposition_4_2_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:574:0: 'CollisionTail.Discrete.proposition_4_2_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:576:0: 'CollisionTail.Spatial.theorem_1_20_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:578:0: 'CollisionTail.Discrete.theorem_1_20_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:580:0: 'CollisionTail.Spatial.corollary_1_21_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:582:0: 'CollisionTail.Discrete.corollary_1_21_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:584:0: 'CollisionTail.Spatial.lemma_4_1_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:586:0: 'CollisionTail.Discrete.lemma_4_1_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:588:0: 'CollisionTail.Spatial.survival_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:590:0: 'CollisionTail.Discrete.survival_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:592:0: 'CollisionTail.Spatial.corollary_2_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:594:0: 'CollisionTail.Discrete.corollary_2_13_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:596:0: 'CollisionTail.Discrete.geometricPolynomialMoment_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:598:0: 'CollisionTail.Discrete.killedStep_h_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:600:0: 'CollisionTail.Discrete.killed_h_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:602:0: 'CollisionTail.Discrete.doobPathLaw_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:604:0: 'CollisionTail.Discrete.doobPathLaw_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:606:0: 'CollisionTail.Discrete.corollary_1_14_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:608:0: 'CollisionTail.Discrete.doobPathLaw_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:610:0: 'CollisionTail.Spatial.killed_h_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:612:0: 'CollisionTail.Spatial.corollary_1_14_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bernoulli.lean:614:0: 'CollisionTail.Spatial.doobMeasure_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8362 jobs).

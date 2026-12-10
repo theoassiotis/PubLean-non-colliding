@@ -20,11 +20,44 @@ contracts, dependency completeness, documentation links and content checks
 passed. [Source binding](verification/evidence/source-binding.json) ·
 [File hashes](verification/files.sha256)
 
-These are lightweight preparation checks. This packaged snapshot has not
-had a fresh clean build, Comparator run or kernel replay. The source and
-configuration correspondence below binds the historical results to the
-mathematical inputs. The relocated layout and new verification wrappers
-have passed static checks.
+The 6 December checks were lightweight source checks. The clean build below
+adds compilation and interface evidence for the uploaded source snapshot.
+The historical Comparator and independent-kernel results remain bound by
+the source and configuration correspondence described below.
+
+## Clean build · 10 December 2026
+
+Tested source commit `3680e386bb8e5f8629df59eb8f2b7feeee1bafb6` was cloned
+from the release repository into a fresh isolated Cloud checkout. The project
+build directory was initially absent. The run compiled all 290 project
+modules afresh using Linux x86-64 and Lean v4.36.0-rc2, compiler
+`b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`. The nine public dependency
+checkouts matched the fixed manifest and their cached artifacts were mounted
+read-only. No companion projects or prebuilt project artifacts were used.
+The build ran in a network-disabled container with a read-only toolchain,
+two CPU cores and two requested Lean threads.
+
+`bash scripts/verify.sh` completed with exit 0. Its `lake build` step passed
+8362 jobs with no warnings or errors, including the 1248 guarded axiom checks.
+The exact-type interface consumer `lake env lean verification/Check.lean`
+and the axiom-policy parser both exited 0. All 129 focused axiom reports use
+only `propext`, `Classical.choice` and `Quot.sound`.
+[Build output](verification/evidence/clean-build.txt) ·
+[Interface output](verification/evidence/clean-interfaces.txt) ·
+[Exit statuses](verification/evidence/clean-status.tsv) ·
+[Source-bound run record](verification/evidence/clean-build.json)
+
+An initial wrapper run stopped before compilation because its documentation
+scan traversed a dependency cache and checked a dependency's relative link.
+The checker was restricted to the verified release payload inventory, also
+excluding Git metadata. The corrected source was committed before the fresh
+checkout and successful run above. This packaging correction changed no Lean
+source, statement, proof, configuration or dependency pin.
+
+This run covers source checks, compilation and exported-interface/axiom
+checks. Comparator, Nanoda and standalone kernel replay were not rerun.
+The historical results below retain their original scope. The realization
+hypotheses and mathematical limitations in CORRESPONDENCE.md still apply.
 
 ## Historical checks · 5 December 2026
 

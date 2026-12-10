@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "tested_source_commit": "3680e386bb8e5f8629df59eb8f2b7feeee1bafb6",
+  "date": "2026-12-10",
+  "platform": "Linux x86_64",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "lean_revision": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "dependency_manifest_sha256": "d67539ef8641bacda2d3bd4035f3af2c48389486b4db8bc600c11e4c2a15f440",
+  "commands": [
+    {
+      "command": "lake build",
+      "exit_status": 0,
+      "jobs": 8362,
+      "fresh_project_modules": 290
+    },
+    {
+      "command": "lake env lean verification/Check.lean",
+      "exit_status": 0
+    },
+    {
+      "command": "python3 verification/check.py --axiom-log <interface-output>",
+      "exit_status": 0,
+      "focused_axiom_reports": 129
+    }
+  ],
+  "initial_project_build_artifacts": 0,
+  "public_dependency_caches": "Exact pinned public checkouts and artifacts mounted read-only.",
+  "companion_projects": [],
+  "extra_proof_checkers_run": false,
+  "evidence_sha256": {
+    "clean-build.txt": "b656a84ee7f59d9b292ca73dc14fea43c8ad487b3043a1b844ad4bba0cf7b092",
+    "clean-interfaces.txt": "e60b2c6b64db45a09bd95b77e3422a44b79c6b7a0d8136d0572624e19a9a9577",
+    "clean-status.tsv": "6e57fb4899c8ed207ecb6295ca377c8dc5e168a0d645aaef04507021e3eacd4c"
+  }
+}

@@ -63,12 +63,15 @@ def validate():
             text = files[0].read_text(); start = re.search(r'^theorem '+name+r'\b',text,re.M).start()
             signature = text[start:text.index(' :=',start)]
             assert token_hash(signature) == s['signature_token_sha256'], (name, role)
-    for p in ROOT.rglob('*.md'):
+    for name in sorted(actual):
+        p = ROOT/name
+        if p.suffix != '.md':
+            continue
         for link in re.findall(r'\]\(([^)]+)\)',p.read_text()):
             if link.startswith(('https://','http://','#')): continue
             assert (p.parent/link.split('#')[0]).exists(), (p,link)
-    for p in ROOT.rglob('*'):
-        if not p.is_file() or '.lake' in p.parts or '__pycache__' in p.parts: continue
+    for name in sorted(actual):
+        p = ROOT/name
         text=p.read_text()
         if p.suffix == '.py': continue
         assert not re.search(r'/(?:home|Users|work[a-z]+)/',text), p

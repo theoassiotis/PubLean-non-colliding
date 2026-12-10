@@ -1,0 +1,1190 @@
+{
+  "Bernoulli/AdmissibleContours.lean": {
+    "sha256": "2257471cf3e9c917cef68ee82376b34759529d626e8e9676fe9a570767c06632",
+    "executable_token_sha256": "fa234f820d243d20569163a43573962df112831f7c384d57011419ad9fdd0567"
+  },
+  "Bernoulli/AsymptoticEnvironment.lean": {
+    "sha256": "c007f4e19eda557187b98a3f6fb0d93bbcf77c39ade5f16f9555d4546c98615b",
+    "executable_token_sha256": "73182eddf7b6f20b9118b4e02b951a6d1576792ea39cdf03bd323e2b4e59357f"
+  },
+  "Bernoulli/AxiomAudit.lean": {
+    "sha256": "7402ff5183eda55777902ae15b1dc16673f2b35f2e16e322d0a732e9c7e64cde",
+    "executable_token_sha256": "998c8211719e7fa35e838614af255a7cfb7136e5e08c51620d318de88be39c0b"
+  },
+  "Bernoulli/BoundedTupleSum.lean": {
+    "sha256": "7f88df925d5a6313efa08574f3d9b8a2a33f285ec6c198806e21dad1551877ce",
+    "executable_token_sha256": "1f115f2eb1dd45c3097d2f4dff218ef25e97d5e29ca114f0f2761db00ad397e9"
+  },
+  "Bernoulli/ChamberVandermonde.lean": {
+    "sha256": "8d19ef16ea58d7945e0e67c22c032af7db69e134fdb41f0734969310d9949beb",
+    "executable_token_sha256": "e166ac557567021a2852b050dd10cbfa49e9daffa8ddc8319c048e212e9c7551"
+  },
+  "Bernoulli/CharacteristicComparison.lean": {
+    "sha256": "8cffa2d2434bf3c03d43a20604b2deb5b9f87b4e31a6096544f10964d2f031b1",
+    "executable_token_sha256": "7928fcf5d0123336dc00b5b8fb21a5287f757bd6c1be61c6c0b8dabce4ff1f75"
+  },
+  "Bernoulli/CharacteristicExponential.lean": {
+    "sha256": "b3489d679845aeee48e6639d5c615f893c03540f90ac60b345e284e7dfa0ca76",
+    "executable_token_sha256": "0009efd1d41af790b2c1a1427743bb26b336654b624e794ab1ade15f2895a9fd"
+  },
+  "Bernoulli/CharacteristicIntegral.lean": {
+    "sha256": "0deedb2e1a7ae5f835a5e1bef9485888eda3ba1b6f9dde0902f78008d2744600",
+    "executable_token_sha256": "881bbea701decb6120f6cc35183797c36a421ddc414b6bd376726a4f3472bd0c"
+  },
+  "Bernoulli/CharacteristicModel.lean": {
+    "sha256": "7f52b0501ccb29a6b1d2c67f9af26fddb23c3269edadbcf015f3442b9e0fab17",
+    "executable_token_sha256": "0e3c3626b6ba5f517da976cc029f869a105fd66a20a4463c9ab3c5ba08736a62"
+  },
+  "Bernoulli/CharacteristicPhase.lean": {
+    "sha256": "9456487b18dcee1f4bce7c2e26449c5e4f92efd22f07faafc30511c4df1b9d0b",
+    "executable_token_sha256": "f73795b34bad9ce859f75db954169fd5f6f0b0b259184491bf8d82e1bd328f25"
+  },
+  "Bernoulli/CharacteristicPolynomial.lean": {
+    "sha256": "d138852893e68e60b99ab705bcb7a2e314d643795365d67bb9393b13b2247b02",
+    "executable_token_sha256": "6e4f4075b15b208caa281891799ae30651239b49fd0a13d0e891e01893625a37"
+  },
+  "Bernoulli/CharacteristicSquareMoment.lean": {
+    "sha256": "b7b96a445100833f6b1a43d482dac876c22df28150ae61aee5914592d5e8be20",
+    "executable_token_sha256": "a83a9474f5217027847b59f6564da151d00dea17ba8279126d2a89d12b3de3be"
+  },
+  "Bernoulli/CharacteristicWindow.lean": {
+    "sha256": "0a9df64d8f3d38b87bd049308101c639f8059b5e4a621e523be82c07f9dfee23",
+    "executable_token_sha256": "b46ee03ff56be7c32f9c840cdfe24924ded29d0e6b644bec43583d9fad3af8f0"
+  },
+  "Bernoulli/CircleCurve.lean": {
+    "sha256": "97e56fedbfacee76265df58f4d71ba65bc3e6a7a9aca74b91ff91af8f1b49231",
+    "executable_token_sha256": "75a927e1ec21f85a79240c6306cea4ae0412d26395b18732dc4ea252890d24c1"
+  },
+  "Bernoulli/CircleDescent.lean": {
+    "sha256": "29f10b21f4db17d30ec463fc9e52f69ade1c61d9ed2f1ff445b91c408ad7d969",
+    "executable_token_sha256": "d3f46bf8da6d4780a6ccfd587457e6301191f1fba67211712d7e8f4b5beb0682"
+  },
+  "Bernoulli/CoefficientCurvatureEstimate.lean": {
+    "sha256": "c16bb6394169c6d9847eb26a6720f3cfeeaa089e4b76c859ec6d18f164e9be25",
+    "executable_token_sha256": "7aaa64ede36beee113a0c7f8d00d1b2b6b45e4a5e45f453c9a2392438631e0fa"
+  },
+  "Bernoulli/CoefficientEstimates.lean": {
+    "sha256": "1e48d25f30176d7efa7791e2da4541533b380f40900ee569153a4073fef76165",
+    "executable_token_sha256": "d34e025e3563bf7a0d0ed9b42fce7157492400bf75aad92cb1d56c60d235538d"
+  },
+  "Bernoulli/CollisionConstant.lean": {
+    "sha256": "126b62cef7220e247214cb1b841aef868143f5d34e11f0b694e5f710c947c695",
+    "executable_token_sha256": "0f437a9ec5bac2b33724b1c9ebbe5d9951e28b7b8c7440fa52e7682a80216357"
+  },
+  "Bernoulli/CompactDescent.lean": {
+    "sha256": "e4c9bedb9c26fcfaea0dc80d2a103c030a0c9d30a205a8654c7d30e604154a46",
+    "executable_token_sha256": "3d0b67e1c3ddb476286770cea05120b8f6ab47468357b51498743fb988b90474"
+  },
+  "Bernoulli/ComplementDecay.lean": {
+    "sha256": "0fbe6fd356fcf79d6a5a506b11725592b90a9454dff7415a7accb8c29d3a5347",
+    "executable_token_sha256": "4d015160e4f2e43d28a5895151ffd67456ec4daa3a4b5a5da86a640cbea8ceda"
+  },
+  "Bernoulli/ComplementIntegralBound.lean": {
+    "sha256": "39ecd4423e2a5a9ce461c09b0d298b6b179c4de49126bfd49de8064296ea1f5d",
+    "executable_token_sha256": "a6cefa507fedf8268be860798f086576a844ab760472b50cc065cebfbcec2f16"
+  },
+  "Bernoulli/ConditionalPathAtoms.lean": {
+    "sha256": "80939736dc506db6a9a0ecc2e4ae0496bcd8d7992a4c7ffd3cd8e2fd82a15849",
+    "executable_token_sha256": "6be86331d1db7c761b0232d602f1eab390f39ec2012f36b75fd80397d0cf419d"
+  },
+  "Bernoulli/ConditionalRatioEstimate.lean": {
+    "sha256": "4dcd7b6332a2856ddb82a89cf2de9bffd8c5d578f4e95e812f1939ef45e7021a",
+    "executable_token_sha256": "74477bacc2ae6d34c55265f4b592d791e6ddb46793b6f772d1d4929789de173c"
+  },
+  "Bernoulli/ConditionedEndpointLaw.lean": {
+    "sha256": "c3cbcfe2ebb7fe58bde959431d434c6698fe9bf67451492c0b2e538fe3a36f01",
+    "executable_token_sha256": "4cfaf70a8d5ccaa471aa71334a8aee181a97f851d5a745b16b626395d4d2815b"
+  },
+  "Bernoulli/ContinuousPathLocalization.lean": {
+    "sha256": "785312cfce81bf1816be1c17699bc888671ec89937bc592f5500cd279ddd1eff",
+    "executable_token_sha256": "d44d4951284349427d6d94eda4c4ef45ebadd0ae4edf6387157c34ba163129da"
+  },
+  "Bernoulli/ContinuousTime.lean": {
+    "sha256": "28beacb40268eea30569c02e36a232bc34da5237aa1b1d6dff01329dc97b79b0",
+    "executable_token_sha256": "ddb7f6d9ecaf1eb6c5965f9e388f64e294788e4dc6b9a8db62271f4920bc9dbe"
+  },
+  "Bernoulli/ContourDecomposition.lean": {
+    "sha256": "216ccf110505b5cde1d6089d38680de847a7570c9910ad51fb382e13bf6f5930",
+    "executable_token_sha256": "3eb8343818937b0bc3660fdbae540ec2b92dc350d95a9b3f561c04c7516a88ea"
+  },
+  "Bernoulli/ContourKernel.lean": {
+    "sha256": "e58f1474c42f6f7736dc9505d0458e93d55dd2a50c419283beba6b8fc2fc5e44",
+    "executable_token_sha256": "cd0577cb2a9709474c1a488ec76bcf1ec0e31e2b4c2d870deae365a3fdd70413"
+  },
+  "Bernoulli/ContourPoles.lean": {
+    "sha256": "d6c56706c436c34d3bb315da4ad6fa750573052da91fd3f164ca1a9a394f4a66",
+    "executable_token_sha256": "f442b5e16b21c8d685355c367bf6e941802bd0544c5c74a8643488c656d52061"
+  },
+  "Bernoulli/ContourRows.lean": {
+    "sha256": "f6126a00ce9bd1131f0ae4902fc1cec7b06cb21e67e71e1d52ec795cf858c280",
+    "executable_token_sha256": "756fe9978f3ee56f017d09ac85f8b9f61ebe2df8d69d22a64a61c713c790c7ec"
+  },
+  "Bernoulli/ContourSeries.lean": {
+    "sha256": "b9ad6f32b5adcbce3a5a97a396c712a303d3356546f9fa72a52452572742b26b",
+    "executable_token_sha256": "42e17be4e12bc66447767b824ee3bfdeddd338ddbaed9bbbe7e6d23a7478d615"
+  },
+  "Bernoulli/ContourSizeBounds.lean": {
+    "sha256": "0a28cbd93882bf6d5759f069d194b126d1d0afaf37f7e70ee36ebb592ea1b57c",
+    "executable_token_sha256": "1c86c33f748bc583ee06e11a933a7df11c2d167d24fe408f8c1b82ab6e1d2bed"
+  },
+  "Bernoulli/CoordinateKernelTransfer.lean": {
+    "sha256": "b275c5e44e2fd25d3e962085cb211983a42d9d56162cd04f1cecf836c8deb505",
+    "executable_token_sha256": "6cb1b1712f03df4a38ebe6ac5e4d045c1920ce4644d6ba01ac6c6b6f68da17bf"
+  },
+  "Bernoulli/CoordinateLimits.lean": {
+    "sha256": "39425d1bdbb50855c4c882800039a359d71ea7e2eaf382100b4ac469bd6abe58",
+    "executable_token_sha256": "89caaa37cab2fd4693bbc17b1445710c2005cf1369d9a6eb59fcd49b6090e2e8"
+  },
+  "Bernoulli/Corollary121Paper.lean": {
+    "sha256": "37eefcf39229ba29aa9e4f2d979244c25719cb9b9dfd2563ec01440f803ecc78",
+    "executable_token_sha256": "353a1ff0b8da625215678580f050fc965b6d7086f0c389b808cfe1a55c2833ea"
+  },
+  "Bernoulli/Corollary213Paper.lean": {
+    "sha256": "baa332e7e2cda14d30b3129626a31c6abe0fd9fa28feda1aa115696bdf301f84",
+    "executable_token_sha256": "b513001fd367da3f739cc78b1cdc057dcf86375e975b01e110670c2166206f12"
+  },
+  "Bernoulli/CountableCauchyBinet.lean": {
+    "sha256": "fe4d8c19da4015ac659d0f83e6d2ab1d84ea3c1dda04264305c0bbf8e33ab992",
+    "executable_token_sha256": "b7bf35b9389a613fa356c37ac347c08863de86574d37524a2d71e91a1207f591"
+  },
+  "Bernoulli/CurvaturePowers.lean": {
+    "sha256": "f85c23677c906483905616aa4490918f6d789979356f761ff732f6d8837badf0",
+    "executable_token_sha256": "84e75a5108ee04a635a76fd69e8d3a8d14e10ef69844aac4a3028cd8f7223b39"
+  },
+  "Bernoulli/CurvatureReplacement.lean": {
+    "sha256": "c5ce89b885b8fb11b4deed31b42e7bce812e8255b663801835dba3fc3cac6daf",
+    "executable_token_sha256": "7aecc3f425816e517f8f73a68676459408d3e80012285bb7b6b78e5b24910696"
+  },
+  "Bernoulli/CurveComparison.lean": {
+    "sha256": "32ada225d3a05065dcd8e720d9dbc8ca9cabda662de4e9bc775cc66112d534e1",
+    "executable_token_sha256": "4ecb3d0b33d4ff7242d2188c7f02e4eb31af53e40736887e9a471a0a96626330"
+  },
+  "Bernoulli/CurveIntegral.lean": {
+    "sha256": "7d5900c33fb9d7f14819867fe84646e6c6247489580b3da1858d9e64864d9f34",
+    "executable_token_sha256": "5ffdc4de59d1442c426877799f0147560f36f2f4e1207fd33620d851bd09a5fb"
+  },
+  "Bernoulli/CurveKernel.lean": {
+    "sha256": "4a6aae975188598214ebd2777039389f8a01bc293bfb20c212763bf304bbe30e",
+    "executable_token_sha256": "9991d93af61aa1fb7f5aaf8568d048501256ba23c8fb0d4c1cdd70cd424b8867"
+  },
+  "Bernoulli/CurvePoles.lean": {
+    "sha256": "71ae9a7e32a0e27049e9c92cb8da57fb02b33d4ff7c0c66307ca8734a3ba10eb",
+    "executable_token_sha256": "6a98d5346ffdd300c8d6abf047db84cdf724a0f7fe8df023021e6cf284563b63"
+  },
+  "Bernoulli/DeBruijnIntegral.lean": {
+    "sha256": "36e685e8d0fa0fbb8c48f7f3e9de968c377aa77ffc27226ec33e465ce1796880",
+    "executable_token_sha256": "27051bbc6f25c0d3a3adfb747ef35d75a2149989c7cfc58c2f4c89f9e9a45e92"
+  },
+  "Bernoulli/DecouplingEstimate.lean": {
+    "sha256": "4d8f662124a2a95bae6e1096643b0b8142e8b30fa0449bdfceaa4821769dd377",
+    "executable_token_sha256": "1fa6c86ae7a1032cdc5d6af33d7ff22c31a7ba9859171ff7eb685aef2cda24a5"
+  },
+  "Bernoulli/DecouplingGeometry.lean": {
+    "sha256": "00d059b84bd37162cddccf1e37b48717161c4fa0f6b295888e3a116913c8ed03",
+    "executable_token_sha256": "cab0350c2a0232b5710bb6e257c93fabfe8edf48343168ad7f1ade7f60a1341e"
+  },
+  "Bernoulli/DecouplingIdentities.lean": {
+    "sha256": "3a76c78f90c0b534116c261428bc5f815184850c56a41693645013b7d0483515",
+    "executable_token_sha256": "cbcd6bccb697a0caa2880c9269cf693bfd81b93f4cf64c0db583f986331c045d"
+  },
+  "Bernoulli/DecouplingModel.lean": {
+    "sha256": "9cec57de72a7aaae5f581bbc128547808e8faef472d9034915fc21c27983ab88",
+    "executable_token_sha256": "4e12acce291b5f656ea0f7b87351e485b1fbfd09be9992f8f14830d0ba329096"
+  },
+  "Bernoulli/DensityConvergence.lean": {
+    "sha256": "457f84dae12f2e993531905ee0153303c6e3347e85d98d4e88c80eb96898b084",
+    "executable_token_sha256": "f9c02e8abed1ce9d45b73919f4e44de677e207d1d1d723a5184a8af728465003"
+  },
+  "Bernoulli/DerivativeTaylor.lean": {
+    "sha256": "5ed035d7d69bab2479a9d706ab310cf4784d2b1e3c8bb7f23c50cd5f5368f34c",
+    "executable_token_sha256": "9d843f7d628ed1fc3d58b0d2057c314ac03f42ecce335ca0f5236e486ce44f55"
+  },
+  "Bernoulli/DescentCircleGeometry.lean": {
+    "sha256": "0d50346a780b91772261ef3c783279097c32d1ff882f64c6e1435856aec4ab45",
+    "executable_token_sha256": "33701553b1d92f9b8f2bc067191a906bf0f56070a7e13f9e76abc3882cb25452"
+  },
+  "Bernoulli/DescentCircleRegimes.lean": {
+    "sha256": "6aff3acb5ab51a064070f48e4a9fbc2e16e082367c4f48086569f7c23df84f91",
+    "executable_token_sha256": "1f796fb411c827cf722ca19cc918767249dca6e12fbffd763a07edc47770fc55"
+  },
+  "Bernoulli/DescentCurve.lean": {
+    "sha256": "c52d2b559bab10c30e67524ad6036c6210884ea691533df9076fee2663fda7b7",
+    "executable_token_sha256": "634d996316d71d7673b04717f287966f48ffe1e75696eeb625bef2e4f87c3592"
+  },
+  "Bernoulli/DescentLogNorm.lean": {
+    "sha256": "39a266047382ff6d902cc11ae11458caa08a16acac1c4668d37b5ef61a569307",
+    "executable_token_sha256": "e3eadef7c1c9a73f8776d1230aad7da5cbb53e26e2222bca25807ac06ab0eba2"
+  },
+  "Bernoulli/DeterminantError.lean": {
+    "sha256": "2326534488b44f6dfa72e364e048bb9aae776a9b797b77ba9da832bb22fdf4d6",
+    "executable_token_sha256": "bda54f54b3270f8d49a4e6c9d9551f859c98cce9cb40a7597148f80a4f737378"
+  },
+  "Bernoulli/DeterminantNormalization.lean": {
+    "sha256": "867a0f0c007d2629c5b5058cf1e7422822b278f3c327f43f09b761771b848e7b",
+    "executable_token_sha256": "150938dd07e4ea9c62792bea6fdc9c0f4a2579ae6dcd27ac1c6880d67d03f77c"
+  },
+  "Bernoulli/DeterminantSymmetrization.lean": {
+    "sha256": "f16b8f5dbd5471257636c10259162cedb95d91c2f0eda941074d8a66c17046f7",
+    "executable_token_sha256": "6fdc58f0dd10c078e4d689eb52cfe01c2420571ad92bd53482ad4de325cc539c"
+  },
+  "Bernoulli/DeterministicScales.lean": {
+    "sha256": "d8d3a4cdf4b2f4c243c5b149e470981ee408c36f2f106db850e61fbaad3db6bc",
+    "executable_token_sha256": "7fc12470627c6a97e7257c47260737b47fa7d83a5b7d8ac87035e27cc716ee37"
+  },
+  "Bernoulli/DiscreteConditioning.lean": {
+    "sha256": "64765ca24f8cca522ec39b42fd0a0b276c1a46c989265e8b61cf0a5b2f704c8c",
+    "executable_token_sha256": "942559ba8cdb4218ceb7ec9f4d4069e4f91f25785748bf767b19bdf8c3f6d0f4"
+  },
+  "Bernoulli/DiscreteConditioningLimit.lean": {
+    "sha256": "acf1c414ab8f48ffd0158cdb4b509aa3da27a079fd9377dd1d9bd7b3c499f1cd",
+    "executable_token_sha256": "eb413eace9cf00be1824f30e8d77c1bed19618e73dfe4f6a2706a5ce774c6a84"
+  },
+  "Bernoulli/DiscreteConsistency.lean": {
+    "sha256": "cd202b8ce46ed571c0c646eeccb4e4100fb0c908153e6f3b2876cec5c0719376",
+    "executable_token_sha256": "53fbffc98d68a6c855402eb33c584afd9e6059a2b17b4747cb184d386225dd37"
+  },
+  "Bernoulli/DiscreteCorollary114.lean": {
+    "sha256": "f12a8ec9e398d84ea6b502890996b86de28125f82013d9b086cd7e62e0552490",
+    "executable_token_sha256": "6b9455a1c03dad74dff6f7b1e0c75a6647b675d5717ed756e1c662b6d7674e76"
+  },
+  "Bernoulli/DiscreteDoobLaw.lean": {
+    "sha256": "1c6654186c9fe1a9ee07c16803eca4d57d1284a40f0d22fb3e7696a62dfda20b",
+    "executable_token_sha256": "5570a6b422eba8a8cbd625098439cbb52eeebeaef6f0197dd41b31b239e61452"
+  },
+  "Bernoulli/DiscreteHarmonicity.lean": {
+    "sha256": "76ca8332ee3414b91e92f8ab6c15799f7ad49c0da0968baf7b3d5ca7907c36ff",
+    "executable_token_sha256": "81c12bfc5778fa6b3d1961014bef02bb0c776a674136a15c969a39d6737a9fb7"
+  },
+  "Bernoulli/EndpointEnvelope.lean": {
+    "sha256": "5ffc840bc21a8e1ede5fa9e4d013682e849164c8cf0663884c8643bd8ef4a8a0",
+    "executable_token_sha256": "efadf2629d5faca079e55bc824465085720f1549d37405f6279a24df06c151c0"
+  },
+  "Bernoulli/EndpointReduction.lean": {
+    "sha256": "3f5786b70196e46571bd4d8cb4583ae4194ebcde483ddd9b5db0e4dd410179bd",
+    "executable_token_sha256": "4a5fea4be6ed32e462086e259f926dcb3107a75ed3d9fba749bcd5b2c3eb15d0"
+  },
+  "Bernoulli/EndpointRegimes.lean": {
+    "sha256": "ffcb38b8fade98e4ec0dd32ef495228aa1167a58de882527be70d3cb091bdfdf",
+    "executable_token_sha256": "cd7ab7e5f622cf4136c4a1ed3c074f62706bbda74bfdd3761ceb6341995c9df2"
+  },
+  "Bernoulli/ExactSaddleLocalLimit.lean": {
+    "sha256": "e82e06b775f0b2f42cf25e8f37a896e09d254eca4ade4df1b6d32d1fdcbd2c1f",
+    "executable_token_sha256": "c90f313188e749f5c689ee60239ba0021e81927bbfca0785d6770f4fba70cf61"
+  },
+  "Bernoulli/FiniteCauchyBinet.lean": {
+    "sha256": "cc2885d185af325ca50765b242f2ff25e0582f3868b9fc0b9c574707eb853f3a",
+    "executable_token_sha256": "9ae90fdcb700a5deb3c8e90b88afd5b946188195709062a5e739473a08b7c28d"
+  },
+  "Bernoulli/FiniteDeterminantAsymptotics.lean": {
+    "sha256": "4eeb24d7b9ad9f805740d58191bdfa9f64d93c6b80ecbd3743e900c17859ce91",
+    "executable_token_sha256": "592e3bcf64e1406810a085bd6d97a461859ad2ae48b76570d0b21e19f358204f"
+  },
+  "Bernoulli/FinitePaths.lean": {
+    "sha256": "414cde17c8020de6d946876cb3fdeff6a970627878ae7b00f7d5fd806763dd2b",
+    "executable_token_sha256": "0740d17a164caefe4c2bc358b7a99f110f1ef726d4e42f2eb367f8e4b36f664d"
+  },
+  "Bernoulli/FiniteSemigroup.lean": {
+    "sha256": "b6d8128399d2c1f13c4781b9e62af873f1521ec21e70d26a0ed1a36539e71cab",
+    "executable_token_sha256": "30054fc9109dbf9654da49b6b2765ed44fc1c46840eb9376aee85e52b10d03cf"
+  },
+  "Bernoulli/FreeGaussianLimit.lean": {
+    "sha256": "6666617c561c26db6a062b2a5cb2c187c8fe77a0e831164f9d548232330600cb",
+    "executable_token_sha256": "c239d8b6d0f4566a0365917783d877358dd6636e04296e1d2b7b723fc0f45d77"
+  },
+  "Bernoulli/GOELaw.lean": {
+    "sha256": "8f4d9bae67629f64d9374d0f879b033d883e3e0292f1f58fc94621faffaaebc7",
+    "executable_token_sha256": "6a1cb41e1f212a937180643fb0030764b3c3ed4e2a6081ccd9497c5c863d8308"
+  },
+  "Bernoulli/GaussianAugmentedDeterminant.lean": {
+    "sha256": "f260d897b86ca13a02ab021e36328abbfc7874818cb17178d0f196e9ec7dead7",
+    "executable_token_sha256": "24c2005aa61652b3965c41f5c4cff176ae5fb167132ff6c5447206a22d3bbbdc"
+  },
+  "Bernoulli/GaussianChamberEvaluation.lean": {
+    "sha256": "37ff001da773074baa4bee9a3baa68ccc2dbb5835642543f1abffe5f8b16432c",
+    "executable_token_sha256": "21dd9c6f3c89c736a943da5d8969b1195f1e737772c5866f5f7ee4c939edf474"
+  },
+  "Bernoulli/GaussianCharacteristicBound.lean": {
+    "sha256": "91a6911474a7c64cfaa27a228999341ba81760a95184a1902cffc55bd7a12c32",
+    "executable_token_sha256": "98759b9c2c53319b6a21a333750d5d3b4dc6ed8c826c2e3539a7315e37f5267a"
+  },
+  "Bernoulli/GaussianCharacteristicLimit.lean": {
+    "sha256": "7c9c1347502f9e8fe9e031d27393b75dd3f0b4df341093377969a8f3f9926c99",
+    "executable_token_sha256": "6f3edacd460eb8d91c66fa305634b03bf2fc1c87039ce31c11c66ce58ab809fa"
+  },
+  "Bernoulli/GaussianCollisionConstant.lean": {
+    "sha256": "80e8a657b9502b777f767fd44d6aec1e8fd04c4fcd69bf2cbdd3af69cb4478f9",
+    "executable_token_sha256": "b954e1f1ad3a7127f4b353d85b7c4169da9fbf15a11b0052da7117e9b05b84d8"
+  },
+  "Bernoulli/GaussianCollisionTwo.lean": {
+    "sha256": "5981a3262160448654230037650492e0e34c5b4a6b7a7dd82e6fab01bcf80041",
+    "executable_token_sha256": "2436bcda4e7133cfe8f4812bf5774ea1d9a476659e894b2d53218910d5a9ded1"
+  },
+  "Bernoulli/GaussianCutoffConvergence.lean": {
+    "sha256": "0a1c525f6fde0ed3ca48499aa3291eb47233a46e71f33152e0bc54e0095c9623",
+    "executable_token_sha256": "9cf30706e0bc432109d49b8f25c52908a0abc5fc27629885b5cc601a9d63b117"
+  },
+  "Bernoulli/GaussianCutoffRemoval.lean": {
+    "sha256": "8373eeaca08dd14303edabdff1d349ddf71bd945e6c3a472f91fef5b40b964ec",
+    "executable_token_sha256": "718e8026a867088d3f5e5e81d033a8005c0fc7aca6850a5218fdfc910efdfb95"
+  },
+  "Bernoulli/GaussianCutoffScales.lean": {
+    "sha256": "2eee11c7b465f0f4ea1ade7e56d62d9dee9e1c5dd9361585660b9c5155a986b8",
+    "executable_token_sha256": "a4ee26b3e3d283dbfb6f9428c912b77a516981630d0f5a48f1bc7b621c273ea1"
+  },
+  "Bernoulli/GaussianCutoffSmoothing.lean": {
+    "sha256": "3ff9e4acdde52aee32e2559469283c1d234dd1d57e7c245a96ad863187eac72b",
+    "executable_token_sha256": "7a49e280a206ed14db3f771e1b79c195988fee4f3f32c34d36e405ae784c5a08"
+  },
+  "Bernoulli/GaussianCutoffTail.lean": {
+    "sha256": "0eeb33f937e78d00334732a93acae96d8be263ef3b338e790ea64bba69965a20",
+    "executable_token_sha256": "acc4613a8f031270eadafb873f5c0d21be20cf3ceee1b01e91d3565877a21257"
+  },
+  "Bernoulli/GaussianDensity.lean": {
+    "sha256": "ed9c5852a7b9e928fe94fddd0c5acfbd4f01e4cd2f34604d6a31efb11a6d88e8",
+    "executable_token_sha256": "7e1df0082fc674cf218727fd8ed807e50ba5844b08bfa6beefc04ea210b068ab"
+  },
+  "Bernoulli/GaussianDensityCharacteristic.lean": {
+    "sha256": "4de2809d1764baab14a585cd37f6aae38c594604dde8f803db898b8914f46f87",
+    "executable_token_sha256": "d44941409e5e220c351e1b2e6560405821721826da3fa635df205d5d06288ea3"
+  },
+  "Bernoulli/GaussianEndpointLaw.lean": {
+    "sha256": "18071aed573e2a911902809bce6321e286eed245f57d95c25622e3782ec93630",
+    "executable_token_sha256": "281c777d0f1aa157618dab01b2fa01ef4cd060bb6a2c89ddf3a4f88b857f05ca"
+  },
+  "Bernoulli/GaussianExceptionalProbability.lean": {
+    "sha256": "03eccf8430bd58be2c8826b01439582ef070ede4af6ee9f848ebf1c5db11e55c",
+    "executable_token_sha256": "4eccfeebf347511a0c56d445a0f6b4b7f99de294ab622cf8fe986b26cd76c9ec"
+  },
+  "Bernoulli/GaussianExponentialTail.lean": {
+    "sha256": "f85b96d31c0f9f0753bc006a64f1423d439b1a922f4e10e61e0ea8dc8b775a1a",
+    "executable_token_sha256": "d08c1e7c92f7c942c0fa977ef97c6274ca192fa3d30b5d9d131ac241a931cf2d"
+  },
+  "Bernoulli/GaussianExteriorArea.lean": {
+    "sha256": "c1ba5707b9cb894eee3e064b4ed451b573ce752163e1a4a09b5b4bb5a0d3ab24",
+    "executable_token_sha256": "281b403be1b1b40c65d916f53dbe1ed29d40e2dddee23cad1822517fc08f2ec8"
+  },
+  "Bernoulli/GaussianFourierComparison.lean": {
+    "sha256": "af84915996cb569c8bda3cd6412e0e0e1beac29b42a369d7e524073aac53d9a5",
+    "executable_token_sha256": "66cea81a16119618330e0eb766149970bd485141eae9e15cad787dc7da5f871a"
+  },
+  "Bernoulli/GaussianFrequencyTail.lean": {
+    "sha256": "abf16de363fb2828c563f85167e187fcd6f2aef8a2605423a429a65b8b0d9c41",
+    "executable_token_sha256": "6b8753045a2ca839a795abb016395b0fa12489f7e5aea0c6a96514d6e48f4ea6"
+  },
+  "Bernoulli/GaussianGrowingCharacteristic.lean": {
+    "sha256": "84ad7c00ea2048bd475bd28af62469ea767b323fd3040e008be1e547125de2d1",
+    "executable_token_sha256": "8b5f8f10f12e90bf1e1681b1241ec73f10181066db71ed44abc081be46ff3155"
+  },
+  "Bernoulli/GaussianGrowingScales.lean": {
+    "sha256": "23f6e6676b71d0c80ffac8a6e80af3b59c767f9b6c9a744a32c066c09c25cbd5",
+    "executable_token_sha256": "2f3dd7fafdea82fcd5279bc8fa5e26a68f686f442069e5d603a64a899afe8ddb"
+  },
+  "Bernoulli/GaussianHankelDeterminant.lean": {
+    "sha256": "50deedd80ba77fe4c00ece0e31b4c00b1872f0a18b608251b1aad44aeada81ab",
+    "executable_token_sha256": "05c37e5476c560db6a03cdeb9c7f138ed654b38a9e6ce3ef5270b7c8555ee5ec"
+  },
+  "Bernoulli/GaussianJointCharacteristic.lean": {
+    "sha256": "18aa8895aad3fce3ea37ec26ef1dd39d626063d9e68f1a8c63c3f8f174080ff2",
+    "executable_token_sha256": "8673646454aa6518a6cfb7fc8328fd7acdffe4e80d6574f512b748e1f2b99e9a"
+  },
+  "Bernoulli/GaussianLimitStatement.lean": {
+    "sha256": "de775967e9f40e3b81a4b3ff830426349dbf791693f3c540611a1d491099bb0d",
+    "executable_token_sha256": "35d57a62fb91598b9ad1d58a8b4d3a1ce98258a05bdfb07bcc736bedec26d4c2"
+  },
+  "Bernoulli/GaussianLocalLimit.lean": {
+    "sha256": "796cb0df9b030227f46b1785c51bd764a4a5e3a21a520081aae76de2da7e030b",
+    "executable_token_sha256": "36f73e6c713fa55a8cd6ecd5e430a0b67457ead060c53edd1ae73cc2c8cdf410"
+  },
+  "Bernoulli/GaussianModel.lean": {
+    "sha256": "4627a138e50870efb1b35cf1a24e11a2e1caa9e66d13e117ea2d67aa84991be3",
+    "executable_token_sha256": "d90baa082b551bff5a63b940bc484e706c7f09100b09eb3b1924b49ebca218ed"
+  },
+  "Bernoulli/GaussianMomentRatios.lean": {
+    "sha256": "caf2a1826b3e14ec028ccadcaad3ce1f166f67ad40ac4438a640b053c5a1bd4e",
+    "executable_token_sha256": "a8383301675cfdf58e4e05fba74c0b27e3f64d93078333be086239103500c172"
+  },
+  "Bernoulli/GaussianMoments.lean": {
+    "sha256": "3bb79ae92f15c4c51c955bb651d6641c11d9e0a5b6f7acfdbadfca99b0185e6b",
+    "executable_token_sha256": "13447c8a8ac43c3dd3e31631dfc3ee62caee6321e939a0b61f418c49f3dc9376"
+  },
+  "Bernoulli/GaussianParityBasis.lean": {
+    "sha256": "4a32352baaaa56d4824ffa2adbc084b8d76472da4b50c8a0faf359a08ceceae2",
+    "executable_token_sha256": "e4aa2e12bbcfad0711dc0119f7261b7c4bfce06b732cdc98ea64946b4cd32a7f"
+  },
+  "Bernoulli/GaussianPhysicalCutoff.lean": {
+    "sha256": "ba527ee7f7ada1d7cc084acd265ff972017032f770c54163093b24f8b42ff494",
+    "executable_token_sha256": "e55c874e479d5163fa992838561c796870a3b29b6e80d5a2a2174775ec549d10"
+  },
+  "Bernoulli/GaussianPointwise.lean": {
+    "sha256": "3a1a96755e6a799150df999ffca85b803e5932cdde891bb9324b1fb72645bd4f",
+    "executable_token_sha256": "e39983d440b2cb0be73f457f84366335a0d8f2597d40507b85825991e5fd131a"
+  },
+  "Bernoulli/GaussianPrefactor.lean": {
+    "sha256": "d6f06b13c2d6705ff17a46a997f85a96141b50f7f1b978f3061af86a31a8829b",
+    "executable_token_sha256": "6f9d3fc99f6b61989a4d931a2d4271bd89691072b2162b8ffe76aa4bdd91a139"
+  },
+  "Bernoulli/GaussianQuantitativeSmoothing.lean": {
+    "sha256": "9f32998e042bb6550db6b09060ece68e9a33371e79a269fab8605b11fc0fa30b",
+    "executable_token_sha256": "30d8dd568f5a2f72c99878486800b9178245db724e634e0dff0ffbea2b353eec"
+  },
+  "Bernoulli/GaussianRateScales.lean": {
+    "sha256": "ec5e2a892bbf62c502cd919b52f999ebe0f6049c403a1ada8c7e402c9c969c80",
+    "executable_token_sha256": "dfd0239db8de2840b1b6e3b9f277ba6b68a7b9129685f0ec7761fb1dc71a3267"
+  },
+  "Bernoulli/GaussianShiftMoment.lean": {
+    "sha256": "f0a48588e3428b3e909329cd80a1217fe337e7bbca9f46abdc47f810bc6734e4",
+    "executable_token_sha256": "81db48eb3076e74cb6fc3309a12b83bedc279ceeac347c58a429d34b21fc6728"
+  },
+  "Bernoulli/GaussianSkewMoments.lean": {
+    "sha256": "92d68fdcf1154ba66388fdd2a13b8a5328edd494610baab732e8312ec1120433",
+    "executable_token_sha256": "c378757b0a42c23ab2f9003e579ad338aeecafd692fc9f994fdb461385117af5"
+  },
+  "Bernoulli/GaussianSkewPairing.lean": {
+    "sha256": "618af35a65b1a89afbf8ee2cefed11601b6aa49ea7a547448ecd53657a267a29",
+    "executable_token_sha256": "e1568ac42b9d683ed1f814dcaab1668258a35bb0283ccbaf73980eb94fb09a60"
+  },
+  "Bernoulli/GaussianSmoothingError.lean": {
+    "sha256": "cb0a1ef68cd38184c07754433325fc3083ac454f33b9f47545cdcdeb99cdb893",
+    "executable_token_sha256": "3f5acd82d32b3bc9bf264c78540cdad3d48f6919dd0848c18f8fff37966d7908"
+  },
+  "Bernoulli/GaussianSmoothingKernel.lean": {
+    "sha256": "fd21a093f66abf41b9badff80e10c33decd4748aa3eb580dada5505cb868c114",
+    "executable_token_sha256": "0f730c77783653d8abacadbd52d2777667fc52bc32acecf0fa3a421e64c9b735"
+  },
+  "Bernoulli/GaussianTail.lean": {
+    "sha256": "f368a5d5199c569c171b023812d66ddbfc1ba33b5636b9478cb26d9cec552bff",
+    "executable_token_sha256": "47eca932b3129416fa4ee394b849ed2a4ebce1ba6604d3fe34a01c0f32526e03"
+  },
+  "Bernoulli/GaussianTestIntegrability.lean": {
+    "sha256": "a5483fb6cb11ef483f4871a1943abe030da04809fa0b78852dc72aad1cec178a",
+    "executable_token_sha256": "f10195709c80a960c3ef5337dfa9151027f7c0e508ae8722dbe214186509f081"
+  },
+  "Bernoulli/GaussianVandermondeLimit.lean": {
+    "sha256": "844e45547e52d4f5281e47f46b7d81060fbbbd80d89e2905508d714cc09ddac7",
+    "executable_token_sha256": "b76a7f06b22c5c0f4a33fcb1ec1607caecfcd7ff23cacabcb7af888a345dc36a"
+  },
+  "Bernoulli/GaussianVandermondeNormalization.lean": {
+    "sha256": "169fbb2eab719d71cedabbdb24fd638063c44d28d3b3d896a33df706734a908f",
+    "executable_token_sha256": "7326835787fd88eefde77c45d6db32bf1355aedb1020f607a48ccd3c4c24641d"
+  },
+  "Bernoulli/GaussianWindowIntegral.lean": {
+    "sha256": "dbaaf412f9d29099b6e14ab88573bf116b84e15a9fda1f2a580fb95973989adb",
+    "executable_token_sha256": "b6e85c441de343f536a66b668ec864ee38a95fb8e7086953be9699cdebaad035"
+  },
+  "Bernoulli/GaussianWindowLaw.lean": {
+    "sha256": "01fab14fc054fd73ef2090ac70bee4617ffe45e2ef6234ced1e3f5acacf98582",
+    "executable_token_sha256": "e1894a0d6f75c05fd5e250d351f31cced25f44119097b9dc5807a3287641ae29"
+  },
+  "Bernoulli/GeneralContours.lean": {
+    "sha256": "b521284632c161d4bc75a35d9635ecc98d78bc19d8a90d8a417adc827307c7cd",
+    "executable_token_sha256": "4f75993f80759c367757fd715d17a9d03a57f69ab6055bcef04a6e20c036fac5"
+  },
+  "Bernoulli/Geometric.lean": {
+    "sha256": "fd325bec1473af065849ac8dd074b896ca093255193740915dae90fadf1b43d1",
+    "executable_token_sha256": "7c8f7b6797d014ad8fb2a5b2fdb3793b92db49c9b4716f5e0daea15fba862add"
+  },
+  "Bernoulli/GeometricNoncollision.lean": {
+    "sha256": "ca33cf6fe8e357df0ef06797eeee06896821b152cc153f27f48d80f543d5e029",
+    "executable_token_sha256": "d1983bf694dfaec999d53d6c3ca3d4ec171bbc5f7def2912522e913144c50089"
+  },
+  "Bernoulli/GeometricProbability.lean": {
+    "sha256": "769421424c4f201cebadcb3c826dfb52033cbc290bbe280ca4ee0e33c7cdb374",
+    "executable_token_sha256": "402b21e2048a44e8f958723e28ac405ad9819d5302b2b48e3c9c454220868cc2"
+  },
+  "Bernoulli/GlobalPhaseWeight.lean": {
+    "sha256": "5d4d1296ee165599ff59cb5a2d6861e632f3f79ef36d08e2d60c390bdcfff7ac",
+    "executable_token_sha256": "57d4297469069859293e52ecc301639c456f1d64e74e9184d0e5ca0b6d3ad015"
+  },
+  "Bernoulli/GrassmannDividedPowers.lean": {
+    "sha256": "4b869b1937fc5c13b99f957ce2d6090a4000d62beb8e8b7ba619297728552312",
+    "executable_token_sha256": "df6de7fcec7f21d2bb0d1b0dbd6a74e947278585dc93dde51a35783e70c39886"
+  },
+  "Bernoulli/GrassmannIntegration.lean": {
+    "sha256": "b491b5c1bc514b69db3a4b7f8df7af6108b9d8de0f30a58cac5c305bcd1827cc",
+    "executable_token_sha256": "be96d44507558978da207cc2d641213a7675b45ef7f56db5ea92ed6762bd84a7"
+  },
+  "Bernoulli/GrassmannMatrix.lean": {
+    "sha256": "195e62a4b1b8941e037d7432ae2bbdc127d95dd9012fc7c3b7cf933b3ad36498",
+    "executable_token_sha256": "2a9752bcddb7311e67237487e3063aa319589fc77e379fbfe732f3adcb992833"
+  },
+  "Bernoulli/GrassmannOrderedIntegrals.lean": {
+    "sha256": "7f7e6438e76caae48a0ef5e16bbd07440808f31e30109cc2bc13a9f0e78e5a0d",
+    "executable_token_sha256": "7981267265f8f2baf014f1e26e6ba109b36ecbdca3a24521f18c24b99b22c07d"
+  },
+  "Bernoulli/GrassmannVolume.lean": {
+    "sha256": "465add7a664ad216b6d4425f5aed87ababd258df0cd264c60860733044af55b3",
+    "executable_token_sha256": "5a612fcbd6d38bf8ffbd13b21ec1fdab01e026dca5088d6b405f38b840af37a1"
+  },
+  "Bernoulli/HalfplaneDisk.lean": {
+    "sha256": "22290324ab21bd531a8ea7452f05a5dda782c145444f612968167b27f9a79c58",
+    "executable_token_sha256": "dd171f0dac26d333838a73041eebce3aa6f46f36365820f0c56411cab7ce13dc"
+  },
+  "Bernoulli/HarmonicGenerator.lean": {
+    "sha256": "b9027f179a758a3ba5903bf0843b17225d9155223790062a4b8c1b7fe3d338ac",
+    "executable_token_sha256": "0876f999b20c5aa3396e98b3d610c30d871ce8125bb98cca0ce9344e9785c9f1"
+  },
+  "Bernoulli/HarmonicPathSum.lean": {
+    "sha256": "a72bce38206abe83d6118f2a5df369a3ce0ba17c5988750b7a1ed41fe70dd8cb",
+    "executable_token_sha256": "159df9b8b189e832dd67831d81b247d1669e47560ac8b507b3c29a698f25a475"
+  },
+  "Bernoulli/HarmonicPolynomialMoments.lean": {
+    "sha256": "e45865ffd940def9e9b6c7256ed33b23dc90f9cfdf2211121f09f17209bd0abb",
+    "executable_token_sha256": "0095a1befece242017b16ca6a5e4f543f2aa61aa79a7a02a75a4a6ce548db8f0"
+  },
+  "Bernoulli/HarmonicPositivity.lean": {
+    "sha256": "ab9fa28cca5923e8841c55949a9b8b80e1e8dcbd68d0bfea03fbc1a20442559f",
+    "executable_token_sha256": "d83c0887cf49d98b57390c037b60e921f2c439a91bfa1ba21dbb36e01371c263"
+  },
+  "Bernoulli/HistoryConcatenation.lean": {
+    "sha256": "07cb5dbb332628bd817705db89a96493564c1e2a79c3f21e5b169a28898ef3ad",
+    "executable_token_sha256": "ba8276b163e98a81a302431e9a0d0be6afca1d15e0f5dd12c6ab45896ccc28ed"
+  },
+  "Bernoulli/ImaginaryRho.lean": {
+    "sha256": "0ca79cb1fc72cfabefba3328de4f94aa4caff11ea045317dc81460e1024ee673",
+    "executable_token_sha256": "7d6ea251e6a394d5a2d07de50d6e92290bad64139d234a53db891992e7d34ea5"
+  },
+  "Bernoulli/InverseRateExponential.lean": {
+    "sha256": "0c66df7686944d98126d9bab225e962367c92685241367d774c39bbeea8adff9",
+    "executable_token_sha256": "09cd20d37ed203c589e2ee3de5705224765d4f7b09a969995fbd6df258b3ff91"
+  },
+  "Bernoulli/InverseRateExponentialMoment.lean": {
+    "sha256": "cb640bf7a334eebfadb1dc523f24638a20e28650fa8f30c585789cfaae0926c9",
+    "executable_token_sha256": "9f54ff5c39a32b4505150f0f8f544cb33ad956cf4ba7fd592746f01b42118b16"
+  },
+  "Bernoulli/InverseRateMomentModel.lean": {
+    "sha256": "d22d97ac7f8fb8f0c785adfa1006640a8c5e46a0e5eca24c8eb021f449c15280",
+    "executable_token_sha256": "a5d652d1e8d0cab4dce2acfe9bdd586d50615477e48113d781d4a5661df74644"
+  },
+  "Bernoulli/InverseRateMoments.lean": {
+    "sha256": "8caa3e7312b9b2e58d2a7c14877c263e004ee2506ec7dc5df3487e706b2cf2b9",
+    "executable_token_sha256": "aac24ebbf14a4560f776dbe6bd143c0ba878242f89346824caac5004c5a681bb"
+  },
+  "Bernoulli/JointStationaryMoments.lean": {
+    "sha256": "de3dffe3d22426f0dfe6d3cd02a200464e1e29b9961e89df85c2cd486aa46bdf",
+    "executable_token_sha256": "922fa5725addcf28a3fafdaa8b30bc7971a77ca4effd77e36380a0d0b64f6ff8"
+  },
+  "Bernoulli/KarlinMcGregorModel.lean": {
+    "sha256": "c53bbcc8ddfe80b1af4e963ff1b26bb1ff887ccc0abe4d6ed6651f083783ede9",
+    "executable_token_sha256": "c6e2a0c116bb801a69f8bc14c01b3ed3ac242b3fcaa5a9bbda6253ac2435b05b"
+  },
+  "Bernoulli/KernelDeterminantError.lean": {
+    "sha256": "5a5714e3372f14955bce5fe2f6bef88ca037920f0323cbcaa6d46bcc0f8d966e",
+    "executable_token_sha256": "33f2a695dcd4cb02cef0b52ff8c7bd195d0da46223802a72479a0d36d228a6dc"
+  },
+  "Bernoulli/KernelDeterminantLimit.lean": {
+    "sha256": "285879a4d4e5ba59684bbdbdb4f662bb9ad940acb3f05e344b9507a1eaf5ca7a",
+    "executable_token_sha256": "a70070f618d5c32e9d79bd4b8cb2f7b2d63f0e2015493b1a18fce1a088e386c2"
+  },
+  "Bernoulli/KilledDomination.lean": {
+    "sha256": "fe34e04207888497b26a22eee6befa57f60520d8e54e0ff82210a52dc06f4186",
+    "executable_token_sha256": "3e54975d1a9df43f66e106fb4e9eb6f6f63927fa565b7ddd6b70c9ce0e55e5ce"
+  },
+  "Bernoulli/KilledExpectation.lean": {
+    "sha256": "ec24a4f33be0b69b80f0c4014909798f00cc9876a76a36f1ed0cc8b250dbebc1",
+    "executable_token_sha256": "1d4cfb3f07923bb194ed93fb5a14ca94e76580b5e3bae0859d046f1f73ae5e42"
+  },
+  "Bernoulli/KilledExtensionComparison.lean": {
+    "sha256": "98194224602599d0b73ac52b679b6e73b3fe54af2fd30b64efa4cb309f7cd700",
+    "executable_token_sha256": "7e4abd3b06e59c93d0a03bfa845606fadb2d3b87296663b5d52d9fd95c42e322"
+  },
+  "Bernoulli/KilledTailBound.lean": {
+    "sha256": "f761b7aa971bc5f7fdf45108f34f658511e7d555fc02a9fc2ddef9f71af392a0",
+    "executable_token_sha256": "db8ad1bce0930c976e1fbab4f0093ce703a6ebf67379489c9aa73d46cf19720a"
+  },
+  "Bernoulli/KilledWindowTransfer.lean": {
+    "sha256": "2fe1413310cabd2a3a542c52805e35c68c1dec6a6525f34bff3a27a16a53e896",
+    "executable_token_sha256": "8669ebfa1d86115287b2b9196edbc58c98e99fa9871255b6632d9c6d44f99e50"
+  },
+  "Bernoulli/LeadingIndexFamilies.lean": {
+    "sha256": "ef47d91dfaf38b0bae6f8db6ac36c48abf882af92b5bc907eeec92a5b5c2c8e4",
+    "executable_token_sha256": "cc49e17525da4ea4063a6168e08816668c485d11e20532b30f5143e91bda0ea7"
+  },
+  "Bernoulli/LeadingVandermonde.lean": {
+    "sha256": "72bb0b00b127d2f254fda474c849cc7f81cc6913ff8653f6a2542da6e8ed3013",
+    "executable_token_sha256": "69af6078c8aa8d10e53a2408e2dfcfafd7755409e65cd264e370f9deaccacd8e"
+  },
+  "Bernoulli/Lemma39.lean": {
+    "sha256": "30bdee182dd12b83fdb7c11bf27e00c09695fe98fb0c7a5ffc006df098d6b71a",
+    "executable_token_sha256": "dc76864eb717091aa054706058e08f408f75c5ca3608989d138163ddd6aa1a82"
+  },
+  "Bernoulli/Lemma39Regimes.lean": {
+    "sha256": "bbe4c435daf38f23eed20b8b7245e8c2042854bb5c7b914abc3dbc93ba1f9e0d",
+    "executable_token_sha256": "106f5a9d796b8aead1d7920c8557eaecb70e7119b59143b2966d6f358c8718d9"
+  },
+  "Bernoulli/Lemma41.lean": {
+    "sha256": "bcaca88a5a9a35dfaf9bb792b1c2173e1829e6e4c9664e5791779cb3e03a58bc",
+    "executable_token_sha256": "f8b1ccda8630fa51da6479c5a667613cd2ce8063742c631c60edcf6fdac023a3"
+  },
+  "Bernoulli/LocalContourMoments.lean": {
+    "sha256": "e97dd91ae831f66956a3644fe7f04c7910823654c5e193b9c0afb387ecbc3249",
+    "executable_token_sha256": "3811814775bdb76c001ddf29018b5936fed2f9bfa25c39da6d9e53f6e6bfe9d1"
+  },
+  "Bernoulli/LocalCorrection.lean": {
+    "sha256": "fa2de191e07e925eae2b91e2f5ce904aee72bdc163535a5471acf4c8c6051121",
+    "executable_token_sha256": "ac9739f595d4198f465701b8a539f1a54c24d9729dca8bbd1e570b8c55b77272"
+  },
+  "Bernoulli/LocalCorrectionBounds.lean": {
+    "sha256": "25784f0dfa3831cc19126bb1a7cb2698da2b7aa614d2d263e2959335dc416528",
+    "executable_token_sha256": "4c66ee5cea17e983dcdecec734ceccbacfb3d1ae5ebc5621f979b80ecc85fef9"
+  },
+  "Bernoulli/LocalDescentCurve.lean": {
+    "sha256": "56340d412fa9b3b6fc262cc88a416c6755058e7e8b1bc3cf788934d46bb5c1fe",
+    "executable_token_sha256": "cda04fb1276508331a66d95bbe87508c7aa2129656a24a7629c3951d41c9cad2"
+  },
+  "Bernoulli/LocalDescentEstimate.lean": {
+    "sha256": "c3ca3477e4e96638fc43b67dd2d2be4727e7ada8be1012807fe689d7ac94fdf5",
+    "executable_token_sha256": "2f68acf3984a28268654043bb67cac8d43bcdf9f0d9a578f4d0a6ea6e66feea2"
+  },
+  "Bernoulli/LocalDescentProperties.lean": {
+    "sha256": "8d882e94dc2de5d0f37a7c9ba48f8ac667eb9613f64f0674204c15c677621d40",
+    "executable_token_sha256": "b3f1eaa16ee8cdb530e27c4f6e1211998816f6e2872b0c406c0be3a6822c6d32"
+  },
+  "Bernoulli/LocalDescentRegimes.lean": {
+    "sha256": "dfbdf5db652f03d594e628c7f2ef67dc14b887023a83c2d8a6aa1fd0a3ff6181",
+    "executable_token_sha256": "211f32bc868aae9c3bc27474555520a1d8c18ea8717cb0cb81bda2894a39e508"
+  },
+  "Bernoulli/LocalDeterminantLimit.lean": {
+    "sha256": "ca321488c5bc3f1fb6b68818ca01b8dbc727c96957ad778bde7c5679d84f7c8c",
+    "executable_token_sha256": "7d347f3852f2dcd6b92557cbd498b4ad7c2054ef76672c19ca20d61c8b420b69"
+  },
+  "Bernoulli/LocalEntryBounds.lean": {
+    "sha256": "20feb50f76777eefdb8bb95a80e2dd69cb443b0ad57c2ab231e9a64220c9c62b",
+    "executable_token_sha256": "8f3023de241a1dac27199dfda7efb2dbab0b0c7b21f859d98f8d861c91ab5868"
+  },
+  "Bernoulli/LocalGaussianIntegral.lean": {
+    "sha256": "c3a4fbad3cdd9eba4e311490223af1f0b89c33dcbb0a76b2c4754873bce8053c",
+    "executable_token_sha256": "b34f3c814e1d56c11044a00245ab66a922df6ddd3f11febffa4b4f7b6854b2e2"
+  },
+  "Bernoulli/LocalMomentEstimates.lean": {
+    "sha256": "c1b8a8a195a57c1458fd9c9ad69b5b519e9a0283eaafbcf2de1e7e959dd7851f",
+    "executable_token_sha256": "68ccbf790d5226279174070b3a6d87300058ad7e0a9487786788985ba5157cb1"
+  },
+  "Bernoulli/LocalPrefactorEstimate.lean": {
+    "sha256": "307fed194b16735e0b4096dec87f0dda2f47f732a0068b277465dac92459f806",
+    "executable_token_sha256": "b0d1d65b675d307b5e6c27501c4af7b7db5272540bb3bf3caad1b5c2c7cf1e8a"
+  },
+  "Bernoulli/LocalizationBoundaries.lean": {
+    "sha256": "2cd2acaba7663fbb51106782de4a2c986b07faad8fe3069b86e544dfc413cbfc",
+    "executable_token_sha256": "5d45e832e1c3bbc33273696724d31981c752d1ca8b048825a061f9fa55afe3fa"
+  },
+  "Bernoulli/LocalizationChernoff.lean": {
+    "sha256": "e75ccd1562d99604fb4c4d54f67405156715c1c171ab54883321ef3b0b03afa2",
+    "executable_token_sha256": "19e099d85613730f79f3bc47a4203bed6ec1955d873a8ec1fb93e64fb0bdfe8f"
+  },
+  "Bernoulli/LocalizationEvents.lean": {
+    "sha256": "d9fa3bfee043ebf466c677247e1e2984ef89f44636df6b7e7c555b9337e45e98",
+    "executable_token_sha256": "fc6f5cdfef12c1ae41f58620cd80ee1097c6367a2e062cbf73cdd46a7c4cb099"
+  },
+  "Bernoulli/LocalizationModel.lean": {
+    "sha256": "4f6a12f542002a73475b3298391fbabcc84d445bf1e9c224f1162eb75bdeaff9",
+    "executable_token_sha256": "5a511e2961cfbd898399f1d1bd9a7410e4d4cdb4189862109b0306250569d9e8"
+  },
+  "Bernoulli/LocalizationPhaseDecay.lean": {
+    "sha256": "1a0d1b9a4c53d5d502a379b820f0237b6e82cff2ca6e86fe1728e843f1a26b0f",
+    "executable_token_sha256": "6638733a4f8b5d19d9c09ffa50920e5200a4cad95a5ba87d50aa25cb7ff2edf8"
+  },
+  "Bernoulli/LocalizationScales.lean": {
+    "sha256": "0d35eef76873a1554e036bbee62918055260489ea509a02e0c3a4fca58f64a58",
+    "executable_token_sha256": "c0b7f78b2372da675c3ecbd9a79c548fa62e3931383adc47a310f46a80dd3ac0"
+  },
+  "Bernoulli/LocalizationSummability.lean": {
+    "sha256": "7c49a2f13826f010f4112cdf61ddaa595156671617e8d0638f924342ef0e0176",
+    "executable_token_sha256": "bf3c684be01396687f479c3988be631e924b7318d872091447f73ea14f9b7609"
+  },
+  "Bernoulli/LocalizationTaylor.lean": {
+    "sha256": "fe2089f6cbee9df23ad117f213b567c46456cc0e548988d237795612fef812c7",
+    "executable_token_sha256": "7c43c22c229efe25155953902ae84db90539bef146a26bea7a83680cb1c1c4f5"
+  },
+  "Bernoulli/LogPhase.lean": {
+    "sha256": "69553088b6f7bbda1722894945c2ec23a68109cfa4c50324a81cf8aa67b90def",
+    "executable_token_sha256": "7c38bf3c1ebc3f4e67c177ce4a8eb24c204d6f2e68891593887fe66fa8d4154d"
+  },
+  "Bernoulli/MinimalDeterminantSum.lean": {
+    "sha256": "ec7b5e1c809e11cc9e9695b4fa54100fcbd6d4417ae79f502abb0dc467cfb2d6",
+    "executable_token_sha256": "6d3bc860ba3769bccd6392407f640e77786134435a20f80bad395b001b71bc8a"
+  },
+  "Bernoulli/MinorSemigroup.lean": {
+    "sha256": "07c2d334abc00fc082f9a26b160e97ab3120f55fb295bee0af61cd9536dd37dd",
+    "executable_token_sha256": "5c6e6c45522c07964b7f5c1ea3cd829995f6d914acbe40f1929d73edf418c0de"
+  },
+  "Bernoulli/MixedContour.lean": {
+    "sha256": "93890a141f3372fafd393091fca3e2b7b61b18b3b76cc904a760b8cc7138b7b5",
+    "executable_token_sha256": "6b03f208bfd14aae39a5f4ca29a580d5f920622b7d5d7dc5fb7e2b626134b60c"
+  },
+  "Bernoulli/MixedEigenfunction.lean": {
+    "sha256": "18a8f837cd095f3566d1103ca9a0fe6926e334819052cfc325b0367fee91a1c5",
+    "executable_token_sha256": "7300a5c6ce34d4ff9480ce22095b3e3d2a70d8385917e2bc6a37515437c94bc4"
+  },
+  "Bernoulli/MixedEigenfunctionRows.lean": {
+    "sha256": "93628016ca2054960a130425c7903050a20481cbecf000c3afaf02624a19ad44",
+    "executable_token_sha256": "161068f7e1cbb6dc1c571070501f01b0db402ff435ec7a5b00efcc15a0408f38"
+  },
+  "Bernoulli/MixedEndpointProbability.lean": {
+    "sha256": "e214d4220cf98e6c8fd98a26b77a20b4e4cc6b721da98d9396ef799f8f214208",
+    "executable_token_sha256": "31914b027f3d6b8e54da2610207af9f82423b24d2968714bd060459f5a7b5b4b"
+  },
+  "Bernoulli/MixedNoncollision.lean": {
+    "sha256": "1b66fabdaed91ee8f742e26526e41fd18778838f370955ddaed07877c34b2adb",
+    "executable_token_sha256": "b71703b9e3751b3b18d6f9586ee026a373820ec28e3c9d8405a9483cae7343c3"
+  },
+  "Bernoulli/MixedPaths.lean": {
+    "sha256": "54bee073ceedeaeabe0403888842195910be0619337c874244d72f09df59db1b",
+    "executable_token_sha256": "03a6680c2bb83e6d81a0f7a73427e60029cb3612ab011bb613b09dc7f9096536"
+  },
+  "Bernoulli/MixedProbability.lean": {
+    "sha256": "41cb8db2b21e4bf116fe205b6a8d20eb6f1da3be2c249250426c42dba1ce32d9",
+    "executable_token_sha256": "3580deedee10631e8d18252880d08a8df572fb4528a6b1dc0c5b0c794628d983"
+  },
+  "Bernoulli/MixedStep.lean": {
+    "sha256": "f60e131ffbe9239e89eda07775ffa18dbde016cf6b4d38e49cd0714c5ed2c468",
+    "executable_token_sha256": "66466e896ffc51a5963bbba9a0b79f33113d58e0c23a4afa6be0c12602c1b3fb"
+  },
+  "Bernoulli/MomentNormalization.lean": {
+    "sha256": "969fbdbc8a80ede6df426767ef0e1da39e033795861a352170cdba67cb730cb9",
+    "executable_token_sha256": "27352b0d28f00c9c2021e751220558edb85cc2b09d0f48ec21176a61a2adf43a"
+  },
+  "Bernoulli/NewtonScale.lean": {
+    "sha256": "d41b12ef764c70cd244ec1fcf8d5c92ffbfc6cc54a8fb5b67a42d08432f8a3af",
+    "executable_token_sha256": "d9436d3e0e2e4dfb7dc377d4ffcabd3c593bd07612e76a4add5c3a243f91af8b"
+  },
+  "Bernoulli/NilpotentPairPowers.lean": {
+    "sha256": "08022040e246f00b5e3e783c70dad0b1342a208c31b3b6d03bac2f9c780ff69e",
+    "executable_token_sha256": "d1685f1fd353ebedee8e9a6edab7510ff732adc93f34202a1e42a1b16bc42ebd"
+  },
+  "Bernoulli/Noncollision.lean": {
+    "sha256": "ff5cae59a6315a2a64e49738b7c034e0385413510c028b8a9183d2f811abadf4",
+    "executable_token_sha256": "ba497184b91e047b950350a716cfcab1d3759e36efdf7281f8a87b8265887280"
+  },
+  "Bernoulli/NormalizedDeterminantExpansion.lean": {
+    "sha256": "da6e74cc79892b69d65ad0e13ce7f3d69b0d65fa3f4fd83f75551bfeb3bc21f3",
+    "executable_token_sha256": "d66bb70f815207c89bcd2a4af70d8369f05f5a88c3918a3af118f4209862ccfd"
+  },
+  "Bernoulli/NormalizedTermError.lean": {
+    "sha256": "6f20569a5f27eb57f5e1ddf06642371124979d72ff9b08594a94281daffb07fe",
+    "executable_token_sha256": "bd93713537ab9c1e4c66028632403fbe7d6e89ef9569aab5db53653a8d22bd1e"
+  },
+  "Bernoulli/OneStepHarmonicity.lean": {
+    "sha256": "59c3a42a119336a2d6ecbc4e4e3cbcc1a3837f45c4215368b722104670c0b2f9",
+    "executable_token_sha256": "549f02ac18b63a126520a55769255b2f352855667df6f120cb45291c7d1a80f4"
+  },
+  "Bernoulli/OrderedChamberIntegral.lean": {
+    "sha256": "242d030b6beed370e1c5f98cc986bc74dfa05a2d9fadb4d527a1f0231ac3e369",
+    "executable_token_sha256": "cc4b8399312865ce1459ba71f3b7f71331442f2507625c42704a43018bfd24f3"
+  },
+  "Bernoulli/OrderedGaussianBasis.lean": {
+    "sha256": "23032add97be177cb7abfa8bbee1864fa96b57cd62392fadc4238167a8cbb81b",
+    "executable_token_sha256": "86616e6d7c22eb4c428e8069e33de4aaeda8de4502ee210d2d1654fa432d08d7"
+  },
+  "Bernoulli/PairedBlockDeterminant.lean": {
+    "sha256": "97a3656eefe345cd0c849f737af0fcddd912f28d409d43149c574833e2b0e5b3",
+    "executable_token_sha256": "7cfcc97279a20326585ab8648fcb95892b4fa0ddfb53f5c5f86ce997b28e50db"
+  },
+  "Bernoulli/PairedCreationDeterminant.lean": {
+    "sha256": "5e91ca10e4d689a891d11568dd26477d01d52ce8512ac3c2f0e3a18bff82b3fa",
+    "executable_token_sha256": "7cd7c654d05e601f26caff32ea00c47bc1ac7442e4fdb254074041ba4c449e47"
+  },
+  "Bernoulli/PathEigenfunction.lean": {
+    "sha256": "bcc5ec21d992f6a552ca90342cb36d4573febe5e4c390d765e32c44ebfe56774",
+    "executable_token_sha256": "4145eccc9ae068ec057bc2ebe32d3386a3788ce34461691bafb1fe52c5a49a7d"
+  },
+  "Bernoulli/PathLocalizationScales.lean": {
+    "sha256": "61cfa28d228884131689d539fa23c1f5a1f3a4bbec231426dcd7e37a05fb1471",
+    "executable_token_sha256": "270e1f23060d7551f8c9d0d217a0dbf0ce4ad6b8c22c1006e8a57b798a022a20"
+  },
+  "Bernoulli/PathProbability.lean": {
+    "sha256": "bc4a03890ab823fa3521e00faa3aba00581440a0a5adc92d2397db6361af731a",
+    "executable_token_sha256": "bd2f412cf0174b3365ba0e13ddb1169d96157cae75812f6480c1f8b012f5ecfe"
+  },
+  "Bernoulli/PathRealization.lean": {
+    "sha256": "68192caff463290a9a3479d6a746a661b7a1db01029881599a6719354ba596a0",
+    "executable_token_sha256": "f64da2fa50689711b95a232b46412fac678719de39aee96b1041f908cbc3d675"
+  },
+  "Bernoulli/PhaseExponential.lean": {
+    "sha256": "5cf0afb733cbe5265c1f42175db6f1d411099697e523d9eeb1211d187dfd8ae5",
+    "executable_token_sha256": "be309935b661c06d6dbc0caf53526548a1bef17b442dcabe55bcd75728a3848f"
+  },
+  "Bernoulli/PhaseFunctions.lean": {
+    "sha256": "149047f9c7b1a64a02a844a08092d473985bdd04bab0ab6f26882927bf350753",
+    "executable_token_sha256": "ca55f4bcde0e39255ec11f472ce6786039ab4ad9dfaf1d3bf0a692c0101835e8"
+  },
+  "Bernoulli/PhaseHeightComparison.lean": {
+    "sha256": "5fbffc83d6f91cae02f8cff74abb7a6e24012d814b90ff9a6027787711540c08",
+    "executable_token_sha256": "1d5f256abc85fc6b402f3618cd95e845eddeda27ac958d5616c6e5fc42953c15"
+  },
+  "Bernoulli/PhaseProperties.lean": {
+    "sha256": "02ccb8e1b25810f445727b1e0eb80c2e05f99c216ba1952461659480cd998bf4",
+    "executable_token_sha256": "9e2eeb26affce87b4c44706975ce46b3c9615d998c56919db0305ad60039520f"
+  },
+  "Bernoulli/PhaseRegimes.lean": {
+    "sha256": "0b10886d2b91ad6b388efec627df1e87661d98e6725e5297aa7d787d4f2a8735",
+    "executable_token_sha256": "f634765c84f0554427d7ef0b13ca3d21e295390dfe7459b4aa105de20a724aa0"
+  },
+  "Bernoulli/PhaseScaleBounds.lean": {
+    "sha256": "3994cbd08c1761df42aad25ad5ceb7e133023f867d967d71229a094c9cbc64b8",
+    "executable_token_sha256": "af2a866053cbae4fb702c4dccacd635047d11b93d74f6854d74bc3849b478182"
+  },
+  "Bernoulli/PochhammerAugmentedDeterminant.lean": {
+    "sha256": "3d7860dde15d52c599d954cca8b27c9905f640948f024bd30465196213045639",
+    "executable_token_sha256": "d33601deccfa6596c5a942bdafa33460f762894b304d34c551232107150f75d6"
+  },
+  "Bernoulli/PolynomialGaussianTest.lean": {
+    "sha256": "5d6490ae63ee6cdec6a7f1405da88c0369e48a6870e7f5f05d2331589606593d",
+    "executable_token_sha256": "7106fd4e900ac4de5f30a91d955dfdb25e7d8be2757075f27aa9daa78e94c19f"
+  },
+  "Bernoulli/PrefactorTaylor.lean": {
+    "sha256": "5df076f2fe1539b34a2f1ba9b553036974b1656fe2fe6c67d059a533bc3a1a30",
+    "executable_token_sha256": "78d213f98691ca2b09ab3ad4dad18b4f4bad3cc5ac1689aa62c96f97d3f5c39f"
+  },
+  "Bernoulli/PrefixBounds.lean": {
+    "sha256": "2578eaf2e78f26e5c3c9ea92ad59d9114da50176e3d2935982190f0a908b984b",
+    "executable_token_sha256": "77410700f114c0b56b0d54076b2669ddafceb4ebd6f68cb377ac911c549d4b59"
+  },
+  "Bernoulli/ProbabilityMassConvergence.lean": {
+    "sha256": "56352477f0a81011f0dd5a674158ba810b9739c0901dc490d242d50b9df2bf4f",
+    "executable_token_sha256": "502ba2ea69a8c2a257c4e64a3c48fd67109a0bb35c1a38fd8e9a5c204fcd890f"
+  },
+  "Bernoulli/ProductSemigroup.lean": {
+    "sha256": "5bcfe066cc9bcc81dbbda27b777c44e6701142a54316d4b214b791292f24b1d9",
+    "executable_token_sha256": "34411a9fda240ac9030e8c1a5d277ff9b773d27bbbe4b8b92aada723f5dbaa53"
+  },
+  "Bernoulli/Proposition211.lean": {
+    "sha256": "897b5f8d06c83cfadc8dbdd49d4d4e77afd8156285c6859254f1f1acbc939699",
+    "executable_token_sha256": "f1bec464a833f1d02b9e1c887d45b9c679d3464afb4aa97436510d8ed6ce3c9a"
+  },
+  "Bernoulli/Proposition310.lean": {
+    "sha256": "3a6d1bab104fa7e68bebfea2a6bdda6de6359f594d7050e4c1016c1f383a4cf4",
+    "executable_token_sha256": "53ed16232052e0c8617bd119cdd3c371bad6ef67b89cead24ef95ff7e295676e"
+  },
+  "Bernoulli/Proposition310Paper.lean": {
+    "sha256": "b6680e655dabc704d3c69a98ebc31514119b7a8d389e3f740d43a0f889c5966a",
+    "executable_token_sha256": "5bc038368cd91c9ee151c1f9859dda5731bf5ff0ed049e17541dc81609272b91"
+  },
+  "Bernoulli/Proposition32.lean": {
+    "sha256": "49bae3e61f44d2a992b5afe747be2be9e20d457751b153dad234f96c57a3e603",
+    "executable_token_sha256": "6e90ad035d22eae60ba2d0c65536dbe76d54de95eda0a4808fafc2bbb9ab3fed"
+  },
+  "Bernoulli/Proposition33.lean": {
+    "sha256": "5c94a801a8a9d320d4fe057ca6c8ded4c97ee9df666623e37f7016c3337adbf9",
+    "executable_token_sha256": "b6bdd9ba2503e5d8efc85adb4209d4e2123c697fce624584f11005c08d00eef8"
+  },
+  "Bernoulli/Proposition34.lean": {
+    "sha256": "cbf452fbc16b4a38bd27175d379caa8f892b156cb8e73f21667193cf8535f655",
+    "executable_token_sha256": "e0936e01ba18ac56eaf654cf83d8da01b0428640c160e503b0688e31590afec2"
+  },
+  "Bernoulli/Proposition35.lean": {
+    "sha256": "cb914f30d3eeee7142ce28b7119a22c4f17ee8f52ab4c0cd132358242ce91964",
+    "executable_token_sha256": "f14dbda91261a74dd799f50404f7e5a938c289ca9b05ef455d722fb86153a467"
+  },
+  "Bernoulli/Proposition36.lean": {
+    "sha256": "d056530891694c2c59cf276cdb58e32579830cbf324f8de7f0499ce1bd2277fc",
+    "executable_token_sha256": "cfafed6f7529ad3ec19bf53cf42a5d7c1e097cdbcbb12451a5e4d01eff3e6794"
+  },
+  "Bernoulli/Proposition42.lean": {
+    "sha256": "54024227ce0c02f166b1ab20eadaf582377916718f6a09e947253af7d7065a64",
+    "executable_token_sha256": "87821c2694e21eb6913ca9e875d91088e0afc7051c2dbc75664626a7be85d757"
+  },
+  "Bernoulli/Proposition42Paper.lean": {
+    "sha256": "66396826cd5fbb0df189ce12996282f3dc56680dfb84f46eac84e449421e3159",
+    "executable_token_sha256": "1155f4680b24d5fd80698f4acbf83228451357768b1fad6582312b0889c6db5d"
+  },
+  "Bernoulli/PureBirthContour.lean": {
+    "sha256": "94d52f65c6bb7cf617517604be3c8c862858dff7286258e15095bbc84b19da12",
+    "executable_token_sha256": "0645b808657444a328dd9f5150e8d1ffb05a0a544fb1732c410c11dcba85331c"
+  },
+  "Bernoulli/PureBirthIndependence.lean": {
+    "sha256": "5417bff3c76a87663e22b8abaf4d373fbaa161a51c5555e1c10de3933a2ce2a8",
+    "executable_token_sha256": "b63832d86c50663e49815b3b2256b0f8170b48a209e21177007f6dab7bbf4788"
+  },
+  "Bernoulli/PureBirthKilled.lean": {
+    "sha256": "05304a82848681a5f0b57157c1a2a8083aea1b061f0669864fa1d0681a43ae0b",
+    "executable_token_sha256": "032bfaf7f63ae7dffe3ec95bf8d6284801d795e965f793754357b221caf9b6c8"
+  },
+  "Bernoulli/PureBirthMinor.lean": {
+    "sha256": "39ec6fa2af6cb4e32184e3ffe329818e3e88665200fbd17a73d9e2db4b4973cf",
+    "executable_token_sha256": "efa7992beb0c82dd604e012d51f9334e6f53620f3b3fc154fd6b5c6eed38355f"
+  },
+  "Bernoulli/PureBirthPaths.lean": {
+    "sha256": "5a39d8fce31b7be27e01fac0f5e4f059c8e2beb5e6b6df665ec4abfedd146157",
+    "executable_token_sha256": "b0ebe3fc184c09edbcd20a996ba848108bf515a442518e98a12f664629ae4631"
+  },
+  "Bernoulli/PureBirthSemigroup.lean": {
+    "sha256": "2989c703b3bbb6824e490375ce7f25c10d7a26cdcd44484887617ee9fe732cec",
+    "executable_token_sha256": "d44a8163bb9b92af40397cb38c1fc23c6d95815ebc271a5a5463f55e230ccbf9"
+  },
+  "Bernoulli/PureBirthTimes.lean": {
+    "sha256": "3a005b505186c13dfefba63b6c0212f3de142535af2a62143ad2c1c4cc04f941",
+    "executable_token_sha256": "43db10c7e2c581273732139936c1f03000c9c8f23d60e19b8ec740f4c2b34679"
+  },
+  "Bernoulli/QuantitativeRoot.lean": {
+    "sha256": "b794630e282710eeea0ef1858983d6f1251a29bdd466ce3e3919e1876fe04670",
+    "executable_token_sha256": "069551f3324f1676269def76b9b254730b30e26a494be7fd209b134fab1ff163"
+  },
+  "Bernoulli/ReciprocalCoordinates.lean": {
+    "sha256": "a1d9ecb9521c2a2f3857922a1de6fe00c205f9f61ea580865438bc4c5771a615",
+    "executable_token_sha256": "1f0c90258976d907a881f46bec9233c1258a3db3998eb9ee06a53d26208d5530"
+  },
+  "Bernoulli/RhoMarkov.lean": {
+    "sha256": "d7e986c5646aa85de7e4f59d3ee2aa4afd2d88cc9762ccf6e761efad643b2a43",
+    "executable_token_sha256": "bb4519a294d6101ed675f187e5d8bc43eff6afc824dd3be88cd082a795b8ffeb"
+  },
+  "Bernoulli/RhoOriginBound.lean": {
+    "sha256": "1b598fae8d91cdbc8771af5a803c3611fdc906a4110916a66680c143c2ba0eeb",
+    "executable_token_sha256": "7d4fdc6ce31cc69ea6b09683d1a28c35edb114102682493b4ffb0fd622003dc0"
+  },
+  "Bernoulli/SaddleAsymptotics.lean": {
+    "sha256": "f1f4e8fccd92fab821d5bb28076fbfd539e754fe0ba39cc47985ec2015f9eb8a",
+    "executable_token_sha256": "9744f49200104e56d3a713ccbd43666f26580c912307d1e2ee237cb949ba09da"
+  },
+  "Bernoulli/SaddleCutoff.lean": {
+    "sha256": "645f49529a65d2f7f6480d5cc335430650685acf19a3d49f102be098b881a851",
+    "executable_token_sha256": "700a4ac19769bc654b40c90dc5b59be542ecfc7133db1c92420e6b02fce4096e"
+  },
+  "Bernoulli/SaddleProperties.lean": {
+    "sha256": "3edac020b6b0a0ba7f4447e67a3f09cc59fe893fa7133374d77e9f8f6e4f3a5c",
+    "executable_token_sha256": "60edd255b76eba16c6a891b22d9e071898d06eba80ba564406340239b15f7cee"
+  },
+  "Bernoulli/SaddleRegimes.lean": {
+    "sha256": "bc217b58d020c9c928df1afed172cefc71c4c2b39c92b0d110288702ae9f0b6c",
+    "executable_token_sha256": "172f397cef7f928b4cc272b6181e4e3af32700c717761c8f420d2920bf4c8278"
+  },
+  "Bernoulli/SaddleTaylor.lean": {
+    "sha256": "e9aac3a9eb41581673daa7f0feaebc43e3319cfad6c493930cf3a2b1f10f80fe",
+    "executable_token_sha256": "b7f948b5e069602180419f046f77e33da35172a0cbd1f76e2485210cd8013dd6"
+  },
+  "Bernoulli/ScaleDifference.lean": {
+    "sha256": "48e00c02572de7233d0263c87f5be6d7b66b395b76228e844c042900f2b1594c",
+    "executable_token_sha256": "1c3bdd66e18ea61b9648e3bac16e112e916ac7a0c3c709f568d9b7cc3a81fcd7"
+  },
+  "Bernoulli/ScaleRegimes.lean": {
+    "sha256": "6439eed024bf153e7762c0b0b226d56693c33b6943b893dc97b1cefb4517ed42",
+    "executable_token_sha256": "dc2f592e606ef51a983585273c7c4029ab2151741094e9f59fffe523ccadf94e"
+  },
+  "Bernoulli/ScaledCoefficientLimit.lean": {
+    "sha256": "d00648aa9d06cdf8288c53951d5abf772fb944082e9fc6d32ef47a2740f9c6f9",
+    "executable_token_sha256": "974b28b269c4000178b9558174dcfa62002ace7877bfe85a37f330a16a8f6d35"
+  },
+  "Bernoulli/ScanHarmonicity.lean": {
+    "sha256": "7b5dd38c11d3b4008bd307595e65af2021aeb5acb852ae3d8caed50197cb679b",
+    "executable_token_sha256": "7ae0a511e5e8751f3f1f17d05f814900ead4320ca2659ae92113d050d90a632c"
+  },
+  "Bernoulli/ShiftedKernels.lean": {
+    "sha256": "4250255be98bb0cd49f33f047590af066fac1e0e0bf62e35e3ff9b662401cbab",
+    "executable_token_sha256": "51c0d2b1dd63d73a6f8c905095b9dde87934470505cf12a0ae35acc9f65c7f66"
+  },
+  "Bernoulli/ShiftedScales.lean": {
+    "sha256": "1c6fadcb462db6b81cec24fea7747b3fac6ac39db05e4b454ddb41d64a893480",
+    "executable_token_sha256": "2406d416608af18ba2afc26ad43d6fff9d590aeecb198c60ee06f98491263d05"
+  },
+  "Bernoulli/Single.lean": {
+    "sha256": "17c919ee7f716d764a5a392c538473aadb87cc524c12aff7968e2bf8bf92a8e9",
+    "executable_token_sha256": "80bfd5d6be88c8c4cfe6c886846449b6e3559cb1f7cc1430d75842424d31865d"
+  },
+  "Bernoulli/Spatial.lean": {
+    "sha256": "a444ee4708e7dad792232a5cc78815494f7c94a22617ca5b669962302a554720",
+    "executable_token_sha256": "13beef6111681906f2188a717f8359fd97cabd8517ba37af4c1e4d49f3203912"
+  },
+  "Bernoulli/SpatialConditioning.lean": {
+    "sha256": "ccd2cd5a806794f1fb2f5aea022b24dd201e90a0e96e0ce65ba776260e11cc5e",
+    "executable_token_sha256": "b29604150f952edb8a3b6b2f20c6c25132bd37ed92e6483d43d32bb840563558"
+  },
+  "Bernoulli/SpatialCorollary114.lean": {
+    "sha256": "b563ba42e69c724676e5e16f9c439b2dd70104c90c3365e37c45d6eb4188185a",
+    "executable_token_sha256": "27c0e81aab3ff56ef0cd02d931a6824345bfb95dc42c1b86d4a4d6067f24d615"
+  },
+  "Bernoulli/SpatialDoobConsistency.lean": {
+    "sha256": "33ca91204751d56b7b76bfdc7fb2925c583458bcf09e211e0dd8b242b3b8b6f3",
+    "executable_token_sha256": "b02f939d731e1c2a72cb9a262f013892318d314695f0f7495ca42b493abc2ab3"
+  },
+  "Bernoulli/SpatialDoobLaw.lean": {
+    "sha256": "c1f28dd96a12c2afc4c457650e726106d0f510bc0400985e8b038f379ccbddb1",
+    "executable_token_sha256": "cb918ab76e57f6f0fd1ff5fa0698cd4e3606667400aca461dd571124af2d2f60"
+  },
+  "Bernoulli/SpatialHarmonicity.lean": {
+    "sha256": "9b488ca8b863018ad626fdfd33c3dbeb6b61be49ccde960900d56bfcb201208e",
+    "executable_token_sha256": "e44ac965ddb88cce595e32d5970aadf4e9e2dbdd85bac33accbcbab988ee17c5"
+  },
+  "Bernoulli/SpectralMomentBound.lean": {
+    "sha256": "05949ba2d6f385789be4eef1a5795ef40128e37c22e3751f8329b1550a52b5a5",
+    "executable_token_sha256": "0b9386225bc85efecce126c815cd6e024d14de4929eb7942aeab2cb416092ee9"
+  },
+  "Bernoulli/SpliceAnalyticData.lean": {
+    "sha256": "57a698770ccb73c21d3d7fb2ad90481f2fc843225ff5c57238351da73abc16b4",
+    "executable_token_sha256": "2787c9de55243fe29b180cc9998561a189186261228951329f03db52e545c96a"
+  },
+  "Bernoulli/SpliceBounds.lean": {
+    "sha256": "8ba04889da8c5cbc3f9c5960e9be03d895ecebbdc63a132224b0c0d4912ef1f2",
+    "executable_token_sha256": "4adea13b53c7a23d2c3c8618738df4fda0a6dd5997192cd8820a6d1397bfb9d9"
+  },
+  "Bernoulli/SpliceCertificate.lean": {
+    "sha256": "fd23b779f034203fd6f09a7ba04d7bfc51ee227ab44c6c11f9e9144d0323aa22",
+    "executable_token_sha256": "91b5e531b512ec59a0b378e2ba13cab778a278744b6e2480ac9f8efbd32b745b"
+  },
+  "Bernoulli/SpliceComplementParameters.lean": {
+    "sha256": "56a9ea7bd6f57bf9a88459ef662d94ba0b6ec5648775c418607decfff28a54ca",
+    "executable_token_sha256": "0f03eb959e3706c7837005133000596d52f50c3000f7b988b3028184cf3d652f"
+  },
+  "Bernoulli/SpliceDescent.lean": {
+    "sha256": "004bc00044041ba7183f7352aaeac9471078a2deb7a3afad374ed25c69d8335a",
+    "executable_token_sha256": "c849484e927382bbca04a97b085a866e8cfe812d39a6c9e9dea939d301968188"
+  },
+  "Bernoulli/SpliceEndpointReduction.lean": {
+    "sha256": "5a9e7162dd54727e4ff58d237249c721be1d4a517d1b5e3cab2bd5bbd5cce9ea",
+    "executable_token_sha256": "d765947b22b627ec3b33725a6c1fa79ffeec323991a616727f4954cee940e354"
+  },
+  "Bernoulli/SpliceGeometry.lean": {
+    "sha256": "d934a51571cf86cf284408098e3cdf4ba6ea32449d8a30922f1540a35bdb735f",
+    "executable_token_sha256": "df2ea9a1ee871fd769de62cf33d0e8bd1bd85c2bfaff896afd33238783258dc9"
+  },
+  "Bernoulli/SpliceInjective.lean": {
+    "sha256": "3749e6e2508ba311756cf0238afff19ea36014ccf94ce11dff7b665465cc00ce",
+    "executable_token_sha256": "e08fe88e2f9f26bbbfc47732fd6abf1bce4263c0479434282948213ec84358b2"
+  },
+  "Bernoulli/SpliceKernelDecomposition.lean": {
+    "sha256": "a0566ece4daa11befe9abc0e68f9204ba1674de50e9e6b131cc609fbd8b6dce5",
+    "executable_token_sha256": "ae204ce3a839b8fbe0026f3339fea1b13abec0e1894906b6c2c7f3468ccba46b"
+  },
+  "Bernoulli/SplicePatch.lean": {
+    "sha256": "9d083459989b5a153d358a20e9c1602a884d1b9a50922f102a0a14b5b269028a",
+    "executable_token_sha256": "71a7522cf1b0b39295464ab13bf6b3c1a5210788d31623354bcc6dc1a7df3c02"
+  },
+  "Bernoulli/SpliceRegimes.lean": {
+    "sha256": "a519a9aa45e1ef79a91a605c969e8d4ebb87b93c1cc5259eac799a32c091b192",
+    "executable_token_sha256": "b82d4971248f7923883aadf62f0aec4ad05f560a5402ee3e619dd210e7b01423"
+  },
+  "Bernoulli/SpliceSegments.lean": {
+    "sha256": "954c84ddeaba7521d307d72fc89c2b878b3c6ee56e5d6d82c0cc07ce0a4ab19b",
+    "executable_token_sha256": "409b10ac6cee2293319c2d5dc34f2203f88b363068354ee069a5cebef706f437"
+  },
+  "Bernoulli/SpliceTrace.lean": {
+    "sha256": "54c11c1d0e159cd24689beb0998de654598c5b74a5014840f7b4b57ed80c38ab",
+    "executable_token_sha256": "40170d1ca6959b2c5ed94841066145cdec74821ee50216777830b7fd8403f7f0"
+  },
+  "Bernoulli/SpliceWinding.lean": {
+    "sha256": "b2087cdd7a803d6fb13fed9fd3a3b5849202b8bc360f6e157dafe1f1b32d16de",
+    "executable_token_sha256": "2c8c70a1e7cf783c65ea3391875e6b2b69d2b999fba048761f2755bf37bf0e90"
+  },
+  "Bernoulli/StationaryDescentCircle.lean": {
+    "sha256": "9b265ede07fcb7d7d67726ec5bec5a3e3ef360e7d2e1d8e99ffe7a46451d0baf",
+    "executable_token_sha256": "72f40595e9fc163bf021d13b3c0d901af7dbbc193be011a985a82306ea80659f"
+  },
+  "Bernoulli/StationaryEventualUniqueness.lean": {
+    "sha256": "5f2a794bd4d021d5a9b45e5e9910f98f4763c26c479cdb7faa68b5d1092eb714",
+    "executable_token_sha256": "3eac7904a1c636f0f8df3fc75a7713527120c5ffa26a5401d7fa527bd155eeed"
+  },
+  "Bernoulli/StationaryGlobalReality.lean": {
+    "sha256": "86c9eb2b370c39f9ab4a851d7b621fa53a0383fea4ec444b86d27dcae33f739f",
+    "executable_token_sha256": "85adabb1cb5385e4df87afae64ea63675fd1943b0be7df1cfd80a533d66fc68d"
+  },
+  "Bernoulli/StationaryMomentBound.lean": {
+    "sha256": "ccce97f292ed3641095a1807459c777641454936a8ce0d0185d6026df5e414d9",
+    "executable_token_sha256": "e519b94ff13aa0631caaa476972afe4aecfd37ef014aa2c6631605f018618786"
+  },
+  "Bernoulli/StationaryOrdering.lean": {
+    "sha256": "47942308acce2531b6f312509aa69152405e4adef9e3f96f61e157fab96c06bc",
+    "executable_token_sha256": "316a539a4cc4c6c8a0d2e2b1dd7135e9d514f918199e38f162befc2991db3cab"
+  },
+  "Bernoulli/StationaryPaperSelection.lean": {
+    "sha256": "6a4a0ba1a5aa6445fd32986855c1b52f8d6e3daf0916dae8c27cae036bd01645",
+    "executable_token_sha256": "6e8712c03f6fe805f7f7337865c276aca860c6ef4bd72b95e5880337535c6db1"
+  },
+  "Bernoulli/StationaryPoint.lean": {
+    "sha256": "ed841df410146eed8f316631258463a0b51ccfdeab731b7d2c9b2822aa2eb8da",
+    "executable_token_sha256": "16413c512afba86f97777935aa0a9908fde5f2aeb72ac470a801e61ebc971cd0"
+  },
+  "Bernoulli/StationaryRegimes.lean": {
+    "sha256": "3b0cf46fa48030c5d3645fd80c4bfd6ee2ac2bbef06700253e719cf2e2dcb876",
+    "executable_token_sha256": "996b4e4bbddb5256811b42403b679a09a43ba66d3824038ed1e1bf736902cd2c"
+  },
+  "Bernoulli/StationarySelection.lean": {
+    "sha256": "d94c00837f292583381f0fa5a18fd2007994b69ba409632673bd510079d60b43",
+    "executable_token_sha256": "8d9b2e9f31d5aae2283e653f5f9fec08e49fd4c4d9d62f9c740db67a2dd466b5"
+  },
+  "Bernoulli/SurvivalIntegralAsymptotics.lean": {
+    "sha256": "4611b2638300c3a29f552874ceb4db6ab5d6f53bbd04a29874b240a6cee368c7",
+    "executable_token_sha256": "aa41e24fd3a7f698bbad3edc4803b9f9007fd396478261deb47197ba53e31526"
+  },
+  "Bernoulli/SurvivalMass.lean": {
+    "sha256": "f98683953eec83c86bc059c3d0f753c0069caf4b938741c91b7f429206efe164",
+    "executable_token_sha256": "3acf0ffb43c4958eacbbdd54cfec4b260bfb952b67c267d87a594eddb89b3c37"
+  },
+  "Bernoulli/SurvivalPrefix.lean": {
+    "sha256": "8b91967240fff52eabc8d5532236e67bcaa5f03cc7bb10923b3dcba6a7b4663d",
+    "executable_token_sha256": "cc2af7bfa9b7be95a36a7a038fbe35680f5af220361ec6e6174ff830636891dd"
+  },
+  "Bernoulli/SurvivalRatio.lean": {
+    "sha256": "3b6ba62c662b6592089436a5ef3287e3a3aba3bf7436f8a663350e8621a8c326",
+    "executable_token_sha256": "85821d70641784250e0f033e30f16afa5b238d1d6798d0551ed35c558e56c60a"
+  },
+  "Bernoulli/Theorem113Paper.lean": {
+    "sha256": "3eaf0b8b2af4444472d1a3aeaf0cef8743be4c34ef36214c6df3428c98454328",
+    "executable_token_sha256": "883a475420892b023f3ed9622b95baa02e3524c0c7068a51d2292f0d73bfc9f2"
+  },
+  "Bernoulli/Theorem113Small.lean": {
+    "sha256": "94d34ec10ea8cbea328743c6cc78127e91fb608d8d747f19c1abecb74378909c",
+    "executable_token_sha256": "d7d2d9693e1d1e6358c64a257d563036c7618c7eae272ab7b7013607c574e8f6"
+  },
+  "Bernoulli/Theorem120Paper.lean": {
+    "sha256": "901c7895edd0c46118968c5761394040218c3ea7ddb1d38624dd6dd397c96938",
+    "executable_token_sha256": "70159ce9fb01d898e7bf9538ffb6a3dbef944a2200ab51352e3392332954c870"
+  },
+  "Bernoulli/TwoPieceCurve.lean": {
+    "sha256": "b400c03f6ab9272ae270b8eea5da1740edfa78a5795ab9158db39f51fd4513cc",
+    "executable_token_sha256": "6a71e2ad4d206668c9d0d30b7650dc6c0c2199bb7c8496e59560bd08242cb10c"
+  },
+  "Bernoulli/UnitBirthTail.lean": {
+    "sha256": "decaed00c54538f3dd747d0e98a0fdcae5c9c241d126652dff59d1b4caa6f73f",
+    "executable_token_sha256": "87542e1e85b47623a7d198301723467d3d9a634647353e28fa61c0a83fe8ac37"
+  },
+  "Bernoulli/UnitInterpolation.lean": {
+    "sha256": "11b31c67e095ecb41962d4493a441ef73db0c4b320cf71ac3cbc721d4d6a2fad",
+    "executable_token_sha256": "ad32960f37eb7a2698d9f099147f9f55ce8e539a35ed2bd26e47b8f21c53d3b0"
+  },
+  "Bernoulli/WeightedGrassmannCurve.lean": {
+    "sha256": "6ab95fb006b6b908725085a22d8b39fbcb331a6556479123b7a3f5d4b1fc6bcd",
+    "executable_token_sha256": "a8f77cda1bb755b3f81088de77f7c90596291181059f376fea6429ea03afc1db"
+  },
+  "Bernoulli/WindowExpectationComparison.lean": {
+    "sha256": "628b454f64e690e171f260508978d39edeb9ba504c106711c0808d3b9fb2e012",
+    "executable_token_sha256": "5ea2e66ab9f69b2851e2a593958878b9687e60fdcceee6054fffa27e83fb0411"
+  },
+  "Bernoulli/WindowKernelComparison.lean": {
+    "sha256": "752f508753bfd7f8cc9c0a38af024fa38061a38bb46cc0d8abde14cb2c69efe5",
+    "executable_token_sha256": "b26e38c46222c5f4c6d1c9cf210f73f9a867920b5d4b2735104355e15146b821"
+  },
+  "Bernoulli/WindowPolynomialMoment.lean": {
+    "sha256": "39494faf2d4609e26be3dda38bb1ee3728948b72e5f57c9b26904762c4ab82e4",
+    "executable_token_sha256": "f44cc497180ac0c2d5f9cdd472687632ace5db52243e2d65febaa2a697386dad"
+  },
+  "Bernoulli.lean": {
+    "sha256": "cd56d44de80970bf62190a00730b02bb96e2c783593017d75d9ed9d836e0e476",
+    "executable_token_sha256": "9542fad2f57c2b342433a1e236eb5440499c3919506fb3ca6e9f55795d4fd140"
+  },
+  "comparators/Collision/Challenge.lean": {
+    "sha256": "3d7a6465ed77ba8792b52b6fe09e98ff32ca383cbcb4f34a0ca77b50d5cc14bf",
+    "executable_token_sha256": "4e47e70477fb952273745e49c04d5ddb032b7ff2633e5ebba505fe8d02b4897b"
+  },
+  "comparators/Collision/Solution.lean": {
+    "sha256": "4533d263ae6f6682553c6e2ba61504bb8d91b83efcfa93e45fed608674d62261",
+    "executable_token_sha256": "5dcfb9fa7a311627af88493fa81ba597f0de71f3d2f7c15fe07dd8349e65a437"
+  },
+  "comparators/Doob/Challenge.lean": {
+    "sha256": "2879cfd504ff63aa0c4bb97693598b7c9abd305b20cc71f4cf803f41d6c8cbd4",
+    "executable_token_sha256": "350ffb0edae54b0c623de6d8bc6e0e1fd9335163eee0c14f309572aaff9d6176"
+  },
+  "comparators/Doob/Solution.lean": {
+    "sha256": "75b191f2ae5f43be62ee936b02e4db36bac9c23a33f31ac785dcb5f7a4066676",
+    "executable_token_sha256": "7e5cbcbd8682ba6a215c558696e56e3c42bdb69cb76fbc89f419ca8f23003225"
+  },
+  "comparators/Limits/Challenge.lean": {
+    "sha256": "eae25fd5c15704a30eb667d19ea8b5d9a483c27572e8d82fd1a44e70adc84c54",
+    "executable_token_sha256": "8a46f61be690505c997f99af4a9a09efd738ff6b57ff1e07ea3867c300283282"
+  },
+  "comparators/Limits/Solution.lean": {
+    "sha256": "ddbebc638bc20aec54d1b322bef3d667bd0492da4df6c84cd524e59819590842",
+    "executable_token_sha256": "4907d4d543415467a760278eca8bdd92c526d092847f56b6da0f7a9d907c2b5d"
+  },
+  "verification/Check.lean": {
+    "sha256": "e4e8395771723146da4fb9e7b249cfdeddc9b9c641ee78f6408504c818e7f392",
+    "executable_token_sha256": "06bef77b9a97c6bca1e04a65f8385bd5182f773fc846f322508aac751335d2d3"
+  }
+}

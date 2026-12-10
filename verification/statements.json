@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "paper": "Theorem 1.13",
+      "declaration": "CollisionTail.PaperCheck.spatialCollisionTail",
+      "signature": "theorem spatialCollisionTail (E : Spatial) (C : Cesaro E.rate)\n    {N : ℕ} (x : Fin N → ℕ) (hx : StrictMono x) :\n    ∃ T₀ : ℝ≥0, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |PureBirth.survivalProbability E.toPureBirth t x - ((N.factorial : ℝ)⁻¹ * ∏ i : Fin N,\n          Real.Gamma (1 + ((i.val + 1 : ℕ) : ℝ) / 2) / Real.Gamma (3 / 2)) * h E.rate x *\n        (E.scales C).sigma t ^ (-((∑ i : Fin N, i.val : ℕ) : ℝ))| ≤\n        K * (E.scales C).sigma t ^ (-((∑ i : Fin N, i.val : ℕ) : ℝ)) * (E.scales C).psiG t",
+      "signature_token_sha256": "7d22cc37598ae258ff1ec867d923c327da08ace538eb9677d0ca4d009e9e6168",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Theorem 1.13",
+      "declaration": "CollisionTail.PaperCheck.discreteCollisionTail",
+      "signature": "theorem discreteCollisionTail (E : Discrete) (C : Cesaro E.rate)\n    {N : ℕ} (x : Fin N → ℕ) (hx : StrictMono x) :\n    ∃ T₀ : ℕ, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |Mixed.survivalProbability E.toMixed 0 t x - ((N.factorial : ℝ)⁻¹ * ∏ i : Fin N,\n          Real.Gamma (1 + ((i.val + 1 : ℕ) : ℝ) / 2) / Real.Gamma (3 / 2)) * h E.rate x *\n        (E.scales C).sigma t ^ (-((∑ i : Fin N, i.val : ℕ) : ℝ))| ≤\n        K * (E.scales C).sigma t ^ (-((∑ i : Fin N, i.val : ℕ) : ℝ)) * (E.scales C).psiG t",
+      "signature_token_sha256": "82494409f9fe28543692cc51843a3f85ee517083e806ee23cdcbd1fe3b2bb866",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Corollary 1.14",
+      "declaration": "CollisionTail.PaperCheck.discreteDoobLimit",
+      "signature": "theorem discreteDoobLimit (E : Discrete) (C : Cesaro E.rate)\n    {N : ℕ} (T : ℕ) (x : Fin N → ℕ) (hx : StrictMono x)\n    [MeasurableSpace (Bernoulli.History (Fin N → ℕ) T)]\n    [MeasurableSingletonClass (Bernoulli.History (Fin N → ℕ) T)]\n    (F : Bernoulli.History (Fin N → ℕ) T → ℝ) (B : ℝ) (hF : ∀ p, |F p| ≤ B) :\n    (∫ p, F p ∂(E.doobPathLaw 0 T x hx).toMeasure) =\n      (∫ p, if WeightedPaths.Survives StrictMono (Mixed.SurvivesStep E.toMixed) id 0 x p then\n        (h E.rate (WeightedPaths.endpoint id x p) / h E.rate x) * F p else 0\n        ∂(Mixed.jointPathLaw E.toMixed 0 T x).toMeasure) ∧\n    Tendsto (fun s => ∫ p, F p ∂(E.conditionedPrefixLaw 0 T (s - T) x hx).toMeasure)\n      atTop (𝓝 (∫ p, F p ∂(E.doobPathLaw 0 T x hx).toMeasure))",
+      "signature_token_sha256": "9b7508d0c6eb806ff5134c9bd4448733c408e0f134dd9dfd88ce2bde22dc4f27",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Corollary 1.14",
+      "declaration": "CollisionTail.PaperCheck.spatialDoobLimit",
+      "signature": "theorem spatialDoobLimit (E : Spatial) (C : Cesaro E.rate) {N : ℕ}\n    (T : ℝ≥0) (x : Fin N → ℕ) (hx : StrictMono x) {Ω Ξ : Type*}\n    [MeasurableSpace Ω] [MeasurableSpace Ξ] (P : E.ConditioningRealization T x Ω Ξ)\n    (F : Ω → ℝ) (hFm : Measurable F) (B : ℝ) (hF : ∀ ω, |F ω| ≤ B) :\n    IsProbabilityMeasure P.toPathRealization.doobMeasure ∧\n    (∫ ω, F ω ∂P.toPathRealization.doobMeasure) =\n      (∫ ω, if ω ∈ P.survives then (h E.rate (P.endpoint ω) / h E.rate x) * F ω else 0 ∂P.law) ∧\n    Tendsto (fun s => ∫ ω, F ω ∂P.conditionedLaw s) atTop\n      (𝓝 (∫ ω, F ω ∂P.toPathRealization.doobMeasure))",
+      "signature_token_sha256": "b38497b1954eacdc21b171b68b7883a47f5eb050ad0aaaccdd958890a857391c",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": [
+        "Spatial.ConditioningRealization"
+      ]
+    },
+    {
+      "paper": "Theorem 1.20",
+      "declaration": "CollisionTail.PaperCheck.spatialStationaryLimits",
+      "signature": "theorem spatialStationaryLimits {Ω : Type} [MeasurableSpace Ω]\n    (E : Spatial) (C : Cesaro E.rate) {N : ℕ} (x : Fin N → ℕ) (hx : StrictMono x)\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (X : ℝ≥0 → Ω → Fin N → ℕ)\n    (P : ∀ i, HasEndpointLaws μ (fun t ω => X t ω i) (fun t => PureBirth.law E.toPureBirth t (x i)))\n    (J : ∀ i, HasUnitBirthTransitions E μ (fun t ω => X t ω i))\n    (hmono : ∀ i, ∀ᵐ ω ∂μ, Monotone (fun t => X t ω i))\n    (F : EuclideanSpace ℝ (Fin N) → ℝ)\n    (B : ℝ) (L : ℝ≥0) (hB : 0 ≤ B) (hF : ∀ u, ‖F u‖ ≤ B) (hL : LipschitzWith L F) :\n    (μ {ω | ∃ T₀ : ℝ≥0, ∀ t ≥ T₀, ∀ i, E.uniquePaperStationaryPoint t (X t ω i)} = 1) ∧\n    (∃ T₀ : ℝ≥0, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x) -\n        (1 / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n          ∫ u, F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤ K * (E.scales C).psiG t) ∧\n    (∃ T₀ : ℝ≥0, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (E.paperStationaryVector C t y)\n          ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x) -\n        ((N.factorial : ℝ) / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n        (∏ i : Fin N, Real.Gamma (3 / 2) / Real.Gamma (1 + ((i.val + 1 : ℕ) : ℝ) / 2)) *\n        ∫ u in realChamber N, F u * vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤\n          K * (E.scales C).psiG t)",
+      "signature_token_sha256": "3babf28b64c171fec0d3b0beaf7f83954fa12f582b96350f15a9340882dfb9e2",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": [
+        "HasEndpointLaws",
+        "HasUnitBirthTransitions",
+        "almost-sure monotonicity"
+      ]
+    },
+    {
+      "paper": "Theorem 1.20",
+      "declaration": "CollisionTail.PaperCheck.discreteStationaryLimits",
+      "signature": "theorem discreteStationaryLimits {Ω : Type} [MeasurableSpace Ω]\n    (E : Discrete) (C : Cesaro E.rate) {N : ℕ} (x : Fin N → ℕ) (hx : StrictMono x)\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (X : ℕ → Ω → Fin N → ℕ)\n    (P : ∀ i, HasEndpointLaws μ (fun t ω => X t ω i)\n      (fun t => (Mixed.endpointLaw E.toMixed 0 t (x i)).toMeasure))\n    (F : EuclideanSpace ℝ (Fin N) → ℝ)\n    (B : ℝ) (L : ℝ≥0) (hB : 0 ≤ B) (hF : ∀ u, ‖F u‖ ≤ B) (hL : LipschitzWith L F) :\n    (μ {ω | ∃ T₀ : ℕ, ∀ t ≥ T₀, ∀ i, E.uniquePaperStationaryPoint t (X t ω i)} = 1) ∧\n    (∃ T₀ : ℕ, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (E.paperStationaryVector C t y) ∂(E.gaussianModel C).productLaw t x) -\n        (1 / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n          ∫ u, F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤ K * (E.scales C).psiG t) ∧\n    (∃ T₀ : ℕ, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (E.paperStationaryVector C t y)\n          ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x) -\n        ((N.factorial : ℝ) / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n        (∏ i : Fin N, Real.Gamma (3 / 2) / Real.Gamma (1 + ((i.val + 1 : ℕ) : ℝ) / 2)) *\n        ∫ u in realChamber N, F u * vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤\n          K * (E.scales C).psiG t)",
+      "signature_token_sha256": "5b939edb03960c88e5923c1befe5f052d03db175cdd4a297a9c40ef178ed50d2",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": [
+        "HasEndpointLaws"
+      ]
+    },
+    {
+      "paper": "Corollary 1.21",
+      "declaration": "CollisionTail.PaperCheck.spatialReciprocalLimits",
+      "signature": "theorem spatialReciprocalLimits (E : Spatial) (C : Cesaro E.rate) {N : ℕ}\n    (x : Fin N → ℕ) (hx : StrictMono x) (F : EuclideanSpace ℝ (Fin N) → ℝ)\n    (B : ℝ) (L : ℝ≥0) (hB : 0 ≤ B) (hF : ∀ u, ‖F u‖ ≤ B) (hL : LipschitzWith L F) :\n    (∃ T₀ : ℝ≥0, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (reciprocalCoordinate (E.scales C) t y) ∂(E.gaussianModel C).productLaw t x) -\n        (1 / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n          ∫ u, F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤ K * (E.scales C).psiG t) ∧\n    (∃ T₀ : ℝ≥0, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (reciprocalCoordinate (E.scales C) t y)\n          ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x) -\n        ((N.factorial : ℝ) / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n        (∏ i : Fin N, Real.Gamma (3 / 2) / Real.Gamma (1 + ((i.val + 1 : ℕ) : ℝ) / 2)) *\n        ∫ u in realChamber N, F u * vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤\n          K * (E.scales C).psiG t)",
+      "signature_token_sha256": "265dfc0af91f0d64427da26ec8fac1b40ac2ea9e0104dee8538ef20caa6f1e45",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "paper": "Corollary 1.21",
+      "declaration": "CollisionTail.PaperCheck.discreteReciprocalLimits",
+      "signature": "theorem discreteReciprocalLimits (E : Discrete) (C : Cesaro E.rate) {N : ℕ}\n    (x : Fin N → ℕ) (hx : StrictMono x) (F : EuclideanSpace ℝ (Fin N) → ℝ)\n    (B : ℝ) (L : ℝ≥0) (hB : 0 ≤ B) (hF : ∀ u, ‖F u‖ ≤ B) (hL : LipschitzWith L F) :\n    (∃ T₀ : ℕ, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (reciprocalCoordinate (E.scales C) t y) ∂(E.gaussianModel C).productLaw t x) -\n        (1 / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n          ∫ u, F u * Real.exp (-‖u‖ ^ 2 / 2)| ≤ K * (E.scales C).psiG t) ∧\n    (∃ T₀ : ℕ, ∃ K : ℝ, 0 < K ∧ ∀ t > T₀,\n      |(∫ y, F (reciprocalCoordinate (E.scales C) t y)\n          ∂(E.karlinMcGregorModel C).conditionedEndpointMeasure t x) -\n        ((N.factorial : ℝ) / (2 * Real.pi) ^ ((N : ℝ) / 2)) *\n        (∏ i : Fin N, Real.Gamma (3 / 2) / Real.Gamma (1 + ((i.val + 1 : ℕ) : ℝ) / 2)) *\n        ∫ u in realChamber N, F u * vandermonde u * Real.exp (-‖u‖ ^ 2 / 2)| ≤\n          K * (E.scales C).psiG t)",
+      "signature_token_sha256": "8c9c7c52ca63c24790917de4561415ee4542b72ce9ac923b8d44fc6cb4c297f3",
+      "proof_status": "proved at historical verification",
+      "external_mathematical_hypotheses": []
+    }
+  ]
+}

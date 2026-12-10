@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Collision.Challenge",
+  "solution_module": "Collision.Solution",
+  "theorem_names": [
+    "CollisionTail.PaperCheck.spatialCollisionTail",
+    "CollisionTail.PaperCheck.discreteCollisionTail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

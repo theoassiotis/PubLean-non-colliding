@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Doob.Challenge",
+  "solution_module": "Doob.Solution",
+  "theorem_names": [
+    "CollisionTail.PaperCheck.discreteDoobLimit",
+    "CollisionTail.PaperCheck.spatialDoobLimit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

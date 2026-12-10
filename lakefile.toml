@@ -1,0 +1,35 @@
+name = "bernoulli"
+version = "0.1.0"
+defaultTargets = ["Bernoulli"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "a647c99f21c43714e7f4e1d445927e31721a22a7"
+
+[[lean_lib]]
+name = "Bernoulli"
+
+[[lean_lib]]
+name = "Collision.Challenge"
+srcDir = "comparators"
+
+[[lean_lib]]
+name = "Collision.Solution"
+srcDir = "comparators"
+
+[[lean_lib]]
+name = "Doob.Challenge"
+srcDir = "comparators"
+
+[[lean_lib]]
+name = "Doob.Solution"
+srcDir = "comparators"
+
+[[lean_lib]]
+name = "Limits.Challenge"
+srcDir = "comparators"
+
+[[lean_lib]]
+name = "Limits.Solution"
+srcDir = "comparators"

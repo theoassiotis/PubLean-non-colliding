@@ -1,0 +1,42 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+$ lake env lake comparator --config comparators/Collision/config.json
+Building Collision.Challenge
+warning: comparators/Collision/Challenge.lean:15:8: declaration uses `sorry`
+warning: comparators/Collision/Challenge.lean:24:8: declaration uses `sorry`
+Build completed successfully (8152 jobs).
+Building Collision.Solution
+warning: comparators/Collision/Solution.lean: imports `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: comparators/Collision/Solution.lean: imports `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (8260 jobs).
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status: 0
+$ lake env lake comparator --config comparators/Doob/config.json
+Building Doob.Challenge
+warning: comparators/Doob/Challenge.lean:13:8: declaration uses `sorry`
+warning: comparators/Doob/Challenge.lean:26:8: declaration uses `sorry`
+Build completed successfully (8342 jobs).
+Building Doob.Solution
+Build completed successfully (8348 jobs).
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status: 0
+$ lake env lake comparator --config comparators/Limits/config.json
+Building Limits.Challenge
+warning: comparators/Limits/Challenge.lean:19:8: declaration uses `sorry`
+warning: comparators/Limits/Challenge.lean:41:8: declaration uses `sorry`
+warning: comparators/Limits/Challenge.lean:62:8: declaration uses `sorry`
+warning: comparators/Limits/Challenge.lean:78:8: declaration uses `sorry`
+Build completed successfully (8264 jobs).
+Building Limits.Solution
+Build completed successfully (8286 jobs).
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Exit status: 0
+$ lake build
+Build completed successfully (8362 jobs).
+Exit status: 0
+Verification script exit: 0

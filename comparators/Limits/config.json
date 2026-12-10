@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Limits.Challenge",
+  "solution_module": "Limits.Solution",
+  "theorem_names": [
+    "CollisionTail.PaperCheck.spatialStationaryLimits",
+    "CollisionTail.PaperCheck.discreteStationaryLimits",
+    "CollisionTail.PaperCheck.spatialReciprocalLimits",
+    "CollisionTail.PaperCheck.discreteReciprocalLimits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

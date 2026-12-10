@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "paper": {
+    "title": "Non-colliding space-time inhomogeneous Markov chains",
+    "arxiv": "2606.27261v1",
+    "url": "https://arxiv.org/html/2606.27261v1"
+  },
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "external_packages": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "a647c99f21c43714e7f4e1d445927e31721a22a7"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "c61286b7b63cbfd563b28e11e81d0a18233a044a"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "e5d5639bedc7feecfbcb98e30b3bf26463d9f722"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "16259c0d07d61ee37d999d05b5cf96338b8daa11"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "7d11bfa88558f8d3d90afdf6bd877ed70001498d"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "b0256621cb88178e9ad932a53633077b3029e621"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "4af7237d146261353907b06a01b6f3fc06cfa067"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b"
+    }
+  ],
+  "local_packages": [],
+  "mathematical_source_sha256": "e8fef572cc5f08132c063f014fc19ca98b51ba5712baba51fcf634ce219cc759"
+}

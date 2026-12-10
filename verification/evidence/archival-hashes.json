@@ -1,0 +1,26 @@
+[
+  {
+    "file": "verification/evidence/comparator-and-build.txt",
+    "original_sha256": "20a65384347f65e7c9e564b2a74e953f51e1f641206d8441c0d3dab1e43935ab",
+    "excerpt_sha256": "81ea0d675fdbd25b36c822ece153dfde8f2a43d41484eb4c743d37db5c37fda3",
+    "excerpting": "Version, target, build, warning, verdict and exit lines. Relative comparator/ path rendered comparators/."
+  },
+  {
+    "file": "verification/evidence/collision-nanoda.txt",
+    "original_sha256": "5c6f7f5ebac3f52a36ff96b17c65156427d0a650ba978d4d11a3b5ed0a797948",
+    "excerpt_sha256": "443b2dcdc700a1ca06157a481852ef8f4f32a3daaad8eb0a28f6b6e93127e43a",
+    "excerpting": "Version, target, build, warning, verdict and exit lines. Relative comparator/ path rendered comparators/."
+  },
+  {
+    "file": "verification/evidence/axioms.txt",
+    "original_sha256": "e60b2c6b64db45a09bd95b77e3422a44b79c6b7a0d8136d0572624e19a9a9577",
+    "excerpt_sha256": "498f9c44ed9001e6b96b5a8b20539cab106cf7db29a62a46332697c4e1d8fd95",
+    "excerpting": "Selected axiom reports with wrapped axiom lists joined."
+  },
+  {
+    "file": "verification/evidence/kernel-replay.txt",
+    "original_sha256": "f501d4f4c9da09e190e9543679fff4949d4cd6351afada571b331a017f21cf31",
+    "excerpt_sha256": "f501d4f4c9da09e190e9543679fff4949d4cd6351afada571b331a017f21cf31",
+    "excerpting": "Retained module replay lines."
+  }
+]
